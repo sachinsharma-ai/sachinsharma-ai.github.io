@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Sachin Sharma — B.Tech Computer Science and Engineering student at Jaipur National University, seeking a Software Engineering internship. Portfolio, CV and resume." />
+<link rel="icon" href="data:," />
+<title>Sachin Sharma — Portfolio, CV &amp; Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f4f6fa; --surface:#ffffff; --surface-2:#eef1f7;
+    --ink:#0e1626; --ink-2:#3d4a63; --muted:#66738d;
+    --line:#dde3ee; --line-strong:#c3cddd;
+    --accent:#1d4ed8; --accent-ink:#ffffff; --accent-soft:#e3ebfd;
+    --teal:#0f766e; --teal-soft:#dcf2ef;
+    --hero-bg:#0c1526; --hero-ink:#f2f6ff; --hero-muted:#a9b8d4; --hero-line:#24334f;
+    --shadow:0 18px 44px rgba(14,28,56,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0f1a; --surface:#111a2b; --surface-2:#162136;
+      --ink:#eef3fd; --ink-2:#c2cfe4; --muted:#8fa0bd;
+      --line:#22304c; --line-strong:#30425f;
+      --accent:#6ea8fe; --accent-ink:#081226; --accent-soft:#1a2c4d;
+      --teal:#2dd4bf; --teal-soft:#123b3a;
+      --hero-bg:#0c1526; --shadow:0 18px 44px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px; line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Sora","Manrope",system-ui,sans-serif; line-height:1.12; margin:0; letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--accent)}
+  button{font:inherit; cursor:pointer; min-height:40px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 22px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex; align-items:center; gap:18px; padding-top:10px; padding-bottom:10px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink); min-height:40px}
+  .brand-mark{
+    width:38px; height:38px; border-radius:11px; flex:none;
+    background:var(--hero-bg); color:#fff; display:grid; place-items:center;
+    font-family:"Sora",sans-serif; font-weight:800; font-size:15px; letter-spacing:.02em;
+  }
+  @media (prefers-color-scheme: dark){ .brand-mark{background:var(--accent); color:var(--accent-ink)} }
+  .brand-name{font-family:"Sora",sans-serif; font-weight:700; font-size:16.5px; line-height:1.15}
+  .brand-sub{font-size:12px; color:var(--muted); font-weight:600; line-height:1.2}
+  .nav-links{display:flex; gap:4px; margin-left:auto; flex-wrap:wrap}
+  .nav-links a{
+    color:var(--ink-2); text-decoration:none; font-weight:700; font-size:14.5px;
+    padding:9px 11px; border-radius:10px; min-height:40px; display:inline-flex; align-items:center;
+  }
+  .nav-links a:hover{background:var(--surface-2); color:var(--ink)}
+  .view-switch{
+    display:flex; gap:3px; background:var(--surface-2); border:1px solid var(--line);
+    padding:3px; border-radius:12px;
+  }
+  .view-switch button{
+    border:0; background:transparent; color:var(--ink-2); font-weight:800; font-size:14px;
+    padding:7px 14px; border-radius:9px; min-height:36px;
+  }
+  .view-switch button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:0 2px 8px rgba(10,20,40,.12)}
+  @media (max-width:860px){ .nav-links{display:none} .view-switch{margin-left:auto} }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--hero-bg); color:var(--hero-ink); position:relative; overflow:hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background:
+      linear-gradient(var(--hero-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--hero-line) 1px, transparent 1px);
+    background-size:56px 56px; opacity:.35;
+    mask-image:linear-gradient(180deg, black 55%, transparent 100%);
+    -webkit-mask-image:linear-gradient(180deg, black 55%, transparent 100%);
+  }
+  .hero-in{position:relative; padding:64px 22px 0}
+  .hero-grid{display:grid; grid-template-columns:1.25fr .85fr; gap:44px; align-items:start}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr; gap:32px} .hero-in{padding-top:44px} }
+  .status{
+    display:inline-flex; align-items:center; gap:9px; font-size:13.5px; font-weight:700;
+    color:#bfe3dd; border:1px solid #1f4a47; background:#0e2a2e; padding:7px 13px; border-radius:999px;
+  }
+  .status .dot{width:8px; height:8px; border-radius:50%; background:#2dd4bf; flex:none}
+  .hero h1{font-size:clamp(44px,7.2vw,76px); font-weight:800; margin:22px 0 6px}
+  .hero-role{font-family:"Sora",sans-serif; font-size:clamp(19px,2.6vw,25px); font-weight:600; color:#c9d8f5; line-height:1.35}
+  .hero-role .sep{color:#5b74a3; padding:0 2px}
+  .hero-lede{color:var(--hero-muted); font-size:17.5px; max-width:36em; margin-top:18px}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:20px; color:var(--hero-muted); font-size:15px; font-weight:600}
+  .hero-meta span{display:inline-flex; align-items:center; gap:7px}
+  .hero-meta svg{flex:none}
+  .hero-meta a{color:#dbe7ff; text-decoration:none; border-bottom:1px solid #3a5484; padding:2px 0}
+  .hero-meta a:hover{border-color:#dbe7ff}
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    font-weight:800; font-size:15.5px; padding:12px 20px; border-radius:13px;
+    border:1px solid transparent; min-height:48px; transition:transform .15s ease, background .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:#2f6bff; color:#fff}
+  .btn-primary:hover{background:#1d57e8}
+  .btn-ghost{background:transparent; color:var(--hero-ink); border-color:#33486e}
+  .btn-ghost:hover{background:#14223c}
+  .btn-solid{background:var(--accent); color:var(--accent-ink)}
+  .btn-outline{background:transparent; color:var(--ink); border-color:var(--line-strong)}
+  .btn-outline:hover{background:var(--surface-2)}
+
+  .glance{
+    background:#101d33; border:1px solid var(--hero-line); border-radius:var(--radius);
+    padding:24px 24px 10px;
+  }
+  .glance h2{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#7f96bd; font-weight:700; margin-bottom:8px}
+  .glance dl{margin:0}
+  .glance .row{display:flex; justify-content:space-between; gap:18px; padding:12px 0; border-top:1px solid var(--hero-line)}
+  .glance dt{color:var(--hero-muted); font-size:14px; font-weight:600; flex:none}
+  .glance dd{margin:0; text-align:right; font-weight:700; font-size:15px; color:var(--hero-ink)}
+  .stats{
+    position:relative; display:grid; grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--hero-line); margin-top:52px;
+  }
+  .stat{padding:22px 18px 26px 0}
+  .stat + .stat{padding-left:18px; border-left:1px solid var(--hero-line)}
+  .stat b{font-family:"Sora",sans-serif; font-size:30px; font-weight:800; display:block; line-height:1.1}
+  .stat span{color:var(--hero-muted); font-size:13.5px; font-weight:600}
+  @media (max-width:640px){
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){padding-left:0; border-left:0}
+    .stat{border-top:1px solid var(--hero-line)}
+    .stat:nth-child(-n+2){border-top:0}
+  }
+
+  /* ---------- Sections ---------- */
+  section.block{padding:72px 0 8px}
+  .sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:30px; flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(28px,4vw,38px); font-weight:800}
+  .sec-head .no{font-family:"JetBrains Mono",monospace; font-size:14px; color:var(--accent); font-weight:600}
+  .sec-head p{color:var(--muted); font-weight:600; margin-left:auto; max-width:26em; font-size:15px}
+  @media (max-width:640px){ .sec-head p{margin-left:0} section.block{padding-top:52px} }
+
+  .about-grid{display:grid; grid-template-columns:1.3fr .9fr; gap:28px; align-items:start}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr} }
+  .about-copy{font-size:18.5px; color:var(--ink-2); line-height:1.75}
+  .about-copy strong{color:var(--ink)}
+  .focus-list{list-style:none; margin:26px 0 0; padding:0; display:grid; gap:12px}
+  .focus-list li{display:flex; gap:12px; align-items:flex-start; color:var(--ink-2); font-weight:600; font-size:16px}
+  .focus-list .tick{
+    flex:none; width:24px; height:24px; border-radius:8px; margin-top:1px;
+    background:var(--teal-soft); color:var(--teal); display:grid; place-items:center;
+  }
+  .fact-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:8px 24px; box-shadow:var(--shadow)}
+  .fact-card .row{display:flex; justify-content:space-between; gap:18px; padding:15px 0; border-top:1px solid var(--line)}
+  .fact-card .row:first-child{border-top:0}
+  .fact-card dt{color:var(--muted); font-size:14px; font-weight:700; flex:none}
+  .fact-card dd{margin:0; text-align:right; font-weight:700; font-size:15.5px}
+  .fact-card dl{margin:0}
+
+  /* Skills */
+  .skills{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden}
+  .skill-row{display:grid; grid-template-columns:230px 1fr; gap:20px; padding:22px 26px; border-top:1px solid var(--line); align-items:start}
+  .skill-row:first-child{border-top:0}
+  @media (max-width:640px){ .skill-row{grid-template-columns:1fr; gap:12px; padding:20px} }
+  .skill-row h3{font-size:16px; font-weight:700}
+  .skill-row h3 small{display:block; font-family:"Manrope",sans-serif; font-weight:600; color:var(--muted); font-size:13.5px; margin-top:3px; letter-spacing:0}
+  .chips{list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0}
+  .chips li{
+    font-weight:700; font-size:14.5px; padding:7px 13px; border-radius:999px;
+    background:var(--surface-2); border:1px solid var(--line); color:var(--ink);
+  }
+  .chips li.core{background:var(--accent-soft); border-color:transparent; color:var(--accent)}
+  @media (prefers-color-scheme: dark){ .chips li.core{color:#bcd4ff} }
+
+  /* Projects */
+  .project{
+    display:grid; grid-template-columns:84px 1fr 210px; gap:26px;
+    padding:30px 6px; border-top:1px solid var(--line-strong); align-items:start;
+  }
+  .project:last-child{border-bottom:1px solid var(--line-strong)}
+  .project .num{font-family:"JetBrains Mono",monospace; font-size:15px; color:var(--muted); padding-top:7px}
+  .project h3{font-size:clamp(23px,3vw,29px); font-weight:800}
+  .project .sub{font-weight:700; color:var(--accent); font-size:15.5px; margin-top:3px}
+  .project .desc{color:var(--ink-2); margin-top:11px; max-width:38em; font-size:16.5px}
+  .project-actions{margin-top:16px; display:flex; flex-wrap:wrap; gap:10px}
+  .btn-live{
+    display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+    font-weight:800; font-size:15px; padding:10px 18px; border-radius:12px;
+    background:var(--accent); color:var(--accent-ink); min-height:44px;
+    transition:transform .15s ease, opacity .15s ease;
+  }
+  .btn-live:hover{opacity:.9}
+  .btn-live:active{transform:translateY(1px)}
+  .btn-github{
+    display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+    font-weight:800; font-size:15px; padding:10px 18px; border-radius:12px;
+    background:transparent; color:var(--ink); border:1px solid var(--line-strong); min-height:44px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-github:hover{background:var(--surface-2)}
+  .btn-github:active{transform:translateY(1px)}
+  .sheet .live-demo{
+    display:inline-flex; align-items:center; gap:7px; margin-top:8px;
+    font-family:"Manrope",system-ui,sans-serif; font-weight:800; font-size:14.5px;
+    color:#ffffff; background:#1d4ed8; text-decoration:none;
+    padding:8px 16px; border-radius:10px; min-height:40px;
+  }
+  .sheet .live-demo:hover{background:#1e40af}
+  .sheet .github-demo{
+    display:inline-flex; align-items:center; gap:7px; margin-top:8px; margin-left:8px;
+    font-family:"Manrope",system-ui,sans-serif; font-weight:800; font-size:14.5px;
+    color:#0c1526; background:#ffffff; border:1.5px solid #c3cddd; text-decoration:none;
+    padding:8px 16px; border-radius:10px; min-height:40px;
+  }
+  .sheet .github-demo:hover{background:#eef1f7}
+  .project .kind{
+    justify-self:end; text-align:right; font-size:13px; font-weight:800; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--teal); background:var(--teal-soft);
+    padding:7px 12px; border-radius:999px; white-space:nowrap; margin-top:6px;
+  }
+  @media (max-width:760px){
+    .project{grid-template-columns:44px 1fr; gap:14px; padding:26px 2px}
+    .project .kind{grid-column:2; justify-self:start; text-align:left}
+  }
+
+  /* Education / certs / languages */
+  .edu-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:28px; align-items:start}
+  @media (max-width:860px){ .edu-grid{grid-template-columns:1fr} }
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow)}
+  .card h3{font-size:21px; font-weight:800}
+  .card .where{color:var(--accent); font-weight:800; font-size:15px; margin-top:4px}
+  .edu-facts{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+  .edu-facts span{background:var(--surface-2); border:1px solid var(--line); border-radius:11px; padding:8px 13px; font-size:14px; font-weight:700; color:var(--ink-2)}
+  .edu-facts b{color:var(--ink)}
+  .cert-list{list-style:none; margin:0; padding:0}
+  .cert-list li{display:flex; gap:14px; padding:16px 0; border-top:1px solid var(--line); align-items:flex-start}
+  .cert-list li:first-child{border-top:0; padding-top:4px}
+  .cert-ic{flex:none; width:38px; height:38px; border-radius:11px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center}
+  .cert-list b{display:block; font-size:16px; line-height:1.35}
+  .cert-list span{color:var(--muted); font-size:14.5px; font-weight:600}
+  .lang-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
+  .lang{flex:1 1 160px; background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:16px 18px}
+  .lang b{font-family:"Sora",sans-serif; font-size:18px; display:block}
+  .lang span{color:var(--muted); font-weight:700; font-size:14px}
+
+  /* Contact */
+  .contact{
+    margin:72px 0 0; background:var(--hero-bg); color:var(--hero-ink);
+    border-radius:26px; padding:52px 44px; position:relative; overflow:hidden;
+  }
+  @media (max-width:640px){ .contact{padding:38px 24px} }
+  .contact h2{font-size:clamp(28px,4.4vw,42px); font-weight:800; max-width:16em}
+  .contact p{color:var(--hero-muted); margin-top:14px; max-width:38em; font-size:17px}
+  .contact .cta-row{margin-top:28px}
+  .copy-note{font-size:14px; color:#8fd8ce; font-weight:700; align-self:center; min-height:20px}
+  footer{padding:34px 0 44px; color:var(--muted); font-size:14.5px; font-weight:600}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:8px 26px; justify-content:space-between}
+  footer a{color:var(--ink-2); text-decoration:none; padding:6px 0; display:inline-block}
+  footer a:hover{color:var(--ink)}
+
+  /* ---------- CV & Resume views ---------- */
+  .view[hidden]{display:none}
+  .doc-toolbar{
+    display:flex; flex-wrap:wrap; gap:12px; align-items:center;
+    padding:34px 0 22px;
+  }
+  .doc-toolbar h2{font-size:clamp(26px,4vw,36px); font-weight:800; margin-right:auto}
+  .doc-toolbar .hint{width:100%; color:var(--muted); font-weight:600; font-size:15px}
+  .sheet{
+    background:#ffffff; color:#14203a; border-radius:10px;
+    box-shadow:0 24px 60px rgba(10,20,40,.18);
+    padding:56px 60px; margin-bottom:56px;
+    font-size:15.5px; line-height:1.6;
+  }
+  @media (max-width:640px){ .sheet{padding:34px 24px} }
+  .sheet h1{font-size:34px; font-weight:800; color:#0c1526; text-align:center}
+  .sheet .doc-role{text-align:center; font-weight:700; color:#33507f; margin-top:5px; font-size:15.5px}
+  .sheet .doc-contact{text-align:center; color:#4a5a76; font-size:14.5px; font-weight:600; margin-top:6px}
+  .sheet .doc-contact a{color:#1d4ed8; text-decoration:none}
+  .sheet h2{
+    font-size:14px; letter-spacing:.16em; text-transform:uppercase; color:#0c1526;
+    border-bottom:2px solid #0c1526; padding-bottom:6px; margin:30px 0 14px; font-weight:800;
+  }
+  .sheet h3{font-size:16.5px; font-weight:800; color:#0c1526}
+  .sheet .item{margin-bottom:16px}
+  .sheet .item-head{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:baseline}
+  .sheet .when{color:#5a6a88; font-weight:700; font-size:14px; white-space:nowrap}
+  .sheet .sub{color:#33507f; font-weight:700; font-size:14.5px}
+  .sheet p{color:#2c3a55}
+  .sheet ul{margin:6px 0 0; padding-left:20px; color:#2c3a55}
+  .sheet li{margin:3px 0}
+  .sheet .skill-line{margin:5px 0; color:#2c3a55}
+  .sheet .skill-line b{color:#0c1526}
+  .sheet.resume{max-width:850px; margin-left:auto; margin-right:auto; font-size:14.5px; padding:44px 50px}
+  @media (max-width:640px){ .sheet.resume{padding:30px 22px} .sheet h1{font-size:27px} }
+  .sheet.resume h2{margin:22px 0 10px}
+  .sheet.resume .item{margin-bottom:11px}
+
+  /* ---------- Print: clean one-page resume ---------- */
+  @media print{
+    @page{ size:A4; margin:12mm; }
+    body{background:#fff; padding:0; font-size:12pt}
+    .nav, footer, .doc-toolbar, #view-portfolio, #view-cv{display:none!important}
+    #view-resume{display:block!important}
+    #view-resume .wrap{max-width:none; padding:0}
+    .sheet.resume{box-shadow:none; border-radius:0; padding:0; margin:0; max-width:none; font-size:10.5pt; line-height:1.45}
+    .sheet.resume h1{font-size:22pt}
+    .sheet.resume h2{margin:14pt 0 6pt; font-size:10.5pt}
+    .sheet.resume .item{margin-bottom:7pt}
+    a{color:#14203a; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" data-view-link="portfolio" aria-label="Sachin Sharma — portfolio home">
+      <span class="brand-mark" aria-hidden="true">SS</span>
+      <span>
+        <span class="brand-name">Sachin Sharma</span><br>
+        <span class="brand-sub">Software Engineering Intern Candidate</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Portfolio sections">
+      <a href="#about" data-section-link="about">About</a>
+      <a href="#skills" data-section-link="skills">Skills</a>
+      <a href="#projects" data-section-link="projects">Projects</a>
+      <a href="#education" data-section-link="education">Education</a>
+      <a href="#contact" data-section-link="contact">Contact</a>
+    </nav>
+    <div class="view-switch" role="group" aria-label="Choose document view">
+      <button type="button" data-view-btn="portfolio" aria-pressed="true">Portfolio</button>
+      <button type="button" data-view-btn="cv" aria-pressed="false">CV</button>
+      <button type="button" data-view-btn="resume" aria-pressed="false">Resume</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= PORTFOLIO ================= -->
+<div class="view" id="view-portfolio">
+
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-grid">
+        <div>
+          <span class="status"><span class="dot" aria-hidden="true"></span> Open to Software Engineering internships</span>
+          <h1>Sachin Sharma</h1>
+          <p class="hero-role">B.Tech Computer Science and Engineering <span class="sep">|</span> Software Engineering Intern Candidate</p>
+          <p class="hero-lede">Computer Science undergraduate at Jaipur National University (Class of 2028) with a strong foundation in data structures and algorithms, web development, and systems programming in C++ — building full-stack web applications and backend APIs.</p>
+          <div class="hero-meta">
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Jaipur, India
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              <a href="mailto:sachinsharma3723@gmail.com">sachinsharma3723@gmail.com</a>
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              <a href="https://github.com/sachinsharma-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              <a href="https://www.linkedin.com/in/sachinsharmaai" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </span>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects" data-section-link="projects">View projects</a>
+            <button class="btn btn-ghost" type="button" data-view-btn="resume">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+              Download resume
+            </button>
+            <button class="btn btn-ghost" type="button" data-view-btn="cv">View CV</button>
+          </div>
+        </div>
+
+        <aside class="glance" aria-label="Profile at a glance">
+          <h2>At a glance</h2>
+          <dl>
+            <div class="row"><dt>University</dt><dd>Jaipur National University</dd></div>
+            <div class="row"><dt>Degree</dt><dd>B.Tech, Computer Science &amp; Engineering</dd></div>
+            <div class="row"><dt>Currently</dt><dd>5th semester</dd></div>
+            <div class="row"><dt>CGPA</dt><dd>7.8 / 10</dd></div>
+            <div class="row"><dt>Expected</dt><dd>Class of 2028</dd></div>
+            <div class="row"><dt>Focus</dt><dd>DSA · Web development · C++</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="stats" aria-label="Highlights">
+        <div class="stat"><b>2028</b><span>Expected graduation</span></div>
+        <div class="stat"><b>7.8/10</b><span>Current CGPA</span></div>
+        <div class="stat"><b>5</b><span>Projects built</span></div>
+        <div class="stat"><b>3</b><span>Certifications</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">01</span><h2>About</h2></div>
+      <div class="about-grid">
+        <div>
+          <p class="about-copy">I am a <strong>B.Tech Computer Science undergraduate (Class of 2028)</strong> with a strong foundation in <strong>data structures and algorithms, web development, and systems programming (C++)</strong>. I am seeking a <strong>Software Engineering internship</strong> to apply and grow my technical skills in a global engineering team.</p>
+          <ul class="focus-list">
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Full-stack web platforms — e-commerce, food ordering, and real estate</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Backend systems — secure authentication and RESTful APIs</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Certified in web development, cybersecurity, and C++</li>
+          </ul>
+        </div>
+        <div class="fact-card">
+          <dl>
+            <div class="row"><dt>Based in</dt><dd>Jaipur, India</dd></div>
+            <div class="row"><dt>Studying at</dt><dd>Jaipur National University</dd></div>
+            <div class="row"><dt>Semester</dt><dd>5th semester</dd></div>
+            <div class="row"><dt>Looking for</dt><dd>Software Engineering internship</dd></div>
+            <div class="row"><dt>Languages</dt><dd>English (Fluent) · Hindi (Native)</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">02</span><h2>Technical skills</h2><p>Languages, core computer science, frameworks, tools, and databases.</p></div>
+      <div class="skills">
+        <div class="skill-row">
+          <h3>Languages<small>Programming &amp; web</small></h3>
+          <ul class="chips"><li class="core">C++</li><li class="core">Python</li><li class="core">JavaScript</li><li>HTML</li><li>CSS</li></ul>
+        </div>
+        <div class="skill-row">
+          <h3>Core<small>Computer science fundamentals</small></h3>
+          <ul class="chips"><li class="core">Data Structures &amp; Algorithms</li><li class="core">Object-Oriented Programming</li></ul>
+        </div>
+        <div class="skill-row">
+          <h3>Frameworks / Libraries<small>Backend &amp; data</small></h3>
+          <ul class="chips"><li>Django</li><li>FastAPI</li><li>Node.js</li><li>Pandas</li></ul>
+        </div>
+        <div class="skill-row">
+          <h3>Tools / Platforms<small>Development workflow</small></h3>
+          <ul class="chips"><li>Git</li><li>GitHub</li><li>Linux</li><li>VS Code</li></ul>
+        </div>
+        <div class="skill-row">
+          <h3>Databases<small>Data storage</small></h3>
+          <ul class="chips"><li>MySQL</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">03</span><h2>Projects</h2><p>Five applications spanning e-commerce, ordering, real estate, authentication, and task management.</p></div>
+
+      <article class="project">
+        <span class="num">01</span>
+        <div>
+          <h3>FurniCart</h3>
+          <p class="sub">Online Furniture Marketplace</p>
+          <p class="desc">An e-commerce platform for browsing, comparing, and purchasing furniture online, solving the challenge of convenient furniture shopping from home.</p>
+          <div class="project-actions">
+            <a class="btn-live" href="https://sachinsharma-ai.github.io/furnicart/" target="_blank" rel="noopener noreferrer">
+              Live Demo
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <a class="btn-github" href="https://github.com/sachinsharma-ai/furnicart" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+        <span class="kind">E-commerce</span>
+      </article>
+
+      <article class="project">
+        <span class="num">02</span>
+        <div>
+          <h3>SweetBites</h3>
+          <p class="sub">Food &amp; Sweets Ordering Platform</p>
+          <p class="desc">A web application enabling users to discover, order, and track sweets and food online, reducing the hassle of traditional phone or in-store ordering.</p>
+          <div class="project-actions">
+            <a class="btn-live" href="https://sachinsharma-ai.github.io/sweetbites/" target="_blank" rel="noopener noreferrer">
+              Live Demo
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <a class="btn-github" href="https://github.com/sachinsharma-ai/sweetbites" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+        <span class="kind">Food ordering</span>
+      </article>
+
+      <article class="project">
+        <span class="num">03</span>
+        <div>
+          <h3>HomeHeaven</h3>
+          <p class="sub">Property Listing &amp; Sales Portal</p>
+          <p class="desc">A real estate platform where buyers can search, compare, and contact sellers for houses, simplifying the property search process.</p>
+          <div class="project-actions">
+            <a class="btn-live" href="https://sachinsharma-ai.github.io/homeheaven/" target="_blank" rel="noopener noreferrer">
+              Live Demo
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <a class="btn-github" href="https://github.com/sachinsharma-ai/homeheaven" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+        <span class="kind">Real estate</span>
+      </article>
+
+      <article class="project">
+        <span class="num">04</span>
+        <div>
+          <h3>SecureAuth</h3>
+          <p class="sub">User Authentication System (Backend)</p>
+          <p class="desc">A backend application providing secure user registration, login, and authentication, protecting user accounts and sensitive data.</p>
+          <div class="project-actions">
+            <a class="btn-live" href="https://sachinsharma-ai.github.io/secureauth/" target="_blank" rel="noopener noreferrer">
+              Live Demo
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <a class="btn-github" href="https://github.com/sachinsharma-ai/secureauth" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+        <span class="kind">Backend · Auth</span>
+      </article>
+
+      <article class="project">
+        <span class="num">05</span>
+        <div>
+          <h3>TaskFlow API</h3>
+          <p class="sub">Task Management Backend</p>
+          <p class="desc">A RESTful backend API for creating, updating, and tracking tasks, improving organization and collaboration through centralized task management.</p>
+          <div class="project-actions">
+            <a class="btn-live" href="https://sachinsharma-ai.github.io/taskflow-api/" target="_blank" rel="noopener noreferrer">
+              Live Demo
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <a class="btn-github" href="https://github.com/sachinsharma-ai/taskflow-api" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+        <span class="kind">Backend · API</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">04</span><h2>Education &amp; certifications</h2></div>
+      <div class="edu-grid">
+        <div>
+          <div class="card">
+            <h3>Jaipur National University</h3>
+            <p class="where">B.Tech in Computer Science and Engineering · Jaipur, India</p>
+            <div class="edu-facts">
+              <span>Currently in <b>5th semester</b></span>
+              <span>CGPA <b>7.8 / 10</b></span>
+              <span>Expected <b>2028</b></span>
+            </div>
+          </div>
+          <div class="card" style="margin-top:28px">
+            <h3>Languages</h3>
+            <div class="lang-row">
+              <div class="lang"><b>English</b><span>Fluent</span></div>
+              <div class="lang"><b>Hindi</b><span>Native</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:14px">Certifications</h3>
+          <ul class="cert-list">
+            <li>
+              <span class="cert-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></span>
+              <span><b>Certification in Web Development</b><span>Samyak Institute of Computer and Technology</span></span>
+            </li>
+            <li>
+              <span class="cert-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/></svg></span>
+              <span><b>Certification in Cybersecurity</b><span>Samyak Institute of Computer and Technology</span></span>
+            </li>
+            <li>
+              <span class="cert-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg></span>
+              <span><b>Certification in C++</b><span>Jaipur National University</span></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="contact" id="contact">
+        <h2>Looking for a Software Engineering internship</h2>
+        <p>I would love to join a global engineering team where I can apply my skills in web development, backend systems, and data structures — and keep growing as an engineer. The fastest way to reach me is email.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:sachinsharma3723@gmail.com?subject=Software%20Engineering%20Internship%20—%20Sachin%20Sharma">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            sachinsharma3723@gmail.com
+          </a>
+          <button class="btn btn-ghost" type="button" id="copy-email">Copy email</button>
+          <a class="btn btn-ghost" href="https://github.com/sachinsharma-ai" target="_blank" rel="noopener noreferrer">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            GitHub
+          </a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/sachinsharmaai" target="_blank" rel="noopener noreferrer">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+          <button class="btn btn-ghost" type="button" data-view-btn="resume">Download resume</button>
+          <span class="copy-note" id="copy-note" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CV ================= -->
+<div class="view" id="view-cv" hidden>
+  <div class="wrap">
+    <div class="doc-toolbar">
+      <h2>Curriculum Vitae</h2>
+      <button class="btn btn-outline" type="button" data-view-btn="portfolio">← Back to portfolio</button>
+      <button class="btn btn-solid" type="button" data-view-btn="resume">One-page resume</button>
+      <p class="hint">The detailed CV — education, technical skills, projects, certifications, and languages.</p>
+    </div>
+
+    <article class="sheet" aria-label="Curriculum vitae of Sachin Sharma">
+      <h1>Sachin Sharma</h1>
+      <p class="doc-role">B.Tech Computer Science and Engineering | Software Engineering Intern Candidate</p>
+      <p class="doc-contact"><a href="mailto:sachinsharma3723@gmail.com">sachinsharma3723@gmail.com</a> &nbsp;|&nbsp; <a href="https://github.com/sachinsharma-ai" target="_blank" rel="noopener noreferrer">GitHub</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/sachinsharmaai" target="_blank" rel="noopener noreferrer">LinkedIn</a> &nbsp;|&nbsp; Jaipur, India</p>
+
+      <h2>Profile</h2>
+      <p>B.Tech Computer Science undergraduate (Class of 2028) with a strong foundation in data structures and algorithms, web development, and systems programming (C++), seeking a Software Engineering internship to apply and grow technical skills in a global engineering team.</p>
+
+      <h2>Education</h2>
+      <div class="item">
+        <div class="item-head"><h3>Jaipur National University</h3><span class="when">Expected 2028</span></div>
+        <p class="sub">B.Tech in Computer Science and Engineering · Jaipur, India</p>
+        <ul>
+          <li>Currently in 5th semester</li>
+          <li>CGPA: 7.8 / 10</li>
+        </ul>
+      </div>
+
+      <h2>Technical Skills</h2>
+      <p class="skill-line"><b>Languages:</b> C++, Python, JavaScript, HTML, CSS</p>
+      <p class="skill-line"><b>Core:</b> Data Structures &amp; Algorithms, Object-Oriented Programming</p>
+      <p class="skill-line"><b>Frameworks / Libraries:</b> Django, FastAPI, Node.js, Pandas</p>
+      <p class="skill-line"><b>Tools / Platforms:</b> Git, GitHub, Linux, VS Code</p>
+      <p class="skill-line"><b>Databases:</b> MySQL</p>
+
+      <h2>Projects</h2>
+      <div class="item">
+        <h3>FurniCart — Online Furniture Marketplace</h3>
+        <ul><li>Built an e-commerce platform for browsing, comparing, and purchasing furniture online, solving the challenge of convenient furniture shopping from home.</li></ul>
+        <a class="live-demo" href="https://sachinsharma-ai.github.io/furnicart/" target="_blank" rel="noopener noreferrer">Live Demo
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+        <a class="github-demo" href="https://github.com/sachinsharma-ai/furnicart" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> GitHub</a>
+      </div>
+      <div class="item">
+        <h3>SweetBites — Food &amp; Sweets Ordering Platform</h3>
+        <ul><li>Developed a web application enabling users to discover, order, and track sweets and food online, reducing the hassle of traditional phone or in-store ordering.</li></ul>
+        <a class="live-demo" href="https://sachinsharma-ai.github.io/sweetbites/" target="_blank" rel="noopener noreferrer">Live Demo
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+        <a class="github-demo" href="https://github.com/sachinsharma-ai/sweetbites" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> GitHub</a>
+      </div>
+      <div class="item">
+        <h3>HomeHeaven — Property Listing &amp; Sales Portal</h3>
+        <ul><li>Built a real estate platform where buyers can search, compare, and contact sellers for houses, simplifying the property search process.</li></ul>
+        <a class="live-demo" href="https://sachinsharma-ai.github.io/homeheaven/" target="_blank" rel="noopener noreferrer">Live Demo
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+        <a class="github-demo" href="https://github.com/sachinsharma-ai/homeheaven" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> GitHub</a>
+      </div>
+      <div class="item">
+        <h3>SecureAuth — User Authentication System (Backend)</h3>
+        <ul><li>Built a backend application providing secure user registration, login, and authentication, protecting user accounts and sensitive data.</li></ul>
+        <a class="live-demo" href="https://sachinsharma-ai.github.io/secureauth/" target="_blank" rel="noopener noreferrer">Live Demo
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+        <a class="github-demo" href="https://github.com/sachinsharma-ai/secureauth" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> GitHub</a>
+      </div>
+      <div class="item">
+        <h3>TaskFlow API — Task Management Backend</h3>
+        <ul><li>Built a RESTful backend API for creating, updating, and tracking tasks, improving organization and collaboration through centralized task management.</li></ul>
+        <a class="live-demo" href="https://sachinsharma-ai.github.io/taskflow-api/" target="_blank" rel="noopener noreferrer">Live Demo
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+        <a class="github-demo" href="https://github.com/sachinsharma-ai/taskflow-api" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> GitHub</a>
+      </div>
+
+      <h2>Certifications</h2>
+      <ul>
+        <li>Certification in Web Development — Samyak Institute of Computer and Technology</li>
+        <li>Certification in Cybersecurity — Samyak Institute of Computer and Technology</li>
+        <li>Certification in C++ — Jaipur National University</li>
+      </ul>
+
+      <h2>Languages</h2>
+      <p><b>English:</b> Fluent &nbsp;|&nbsp; <b>Hindi:</b> Native</p>
+    </article>
+  </div>
+</div>
+
+<!-- ================= RESUME ================= -->
+<div class="view" id="view-resume" hidden>
+  <div class="wrap">
+    <div class="doc-toolbar">
+      <h2>Resume</h2>
+      <button class="btn btn-outline" type="button" data-view-btn="portfolio">← Back to portfolio</button>
+      <button class="btn btn-solid" type="button" id="download-resume">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        Download resume
+      </button>
+      <p class="hint">One-page resume. Download it as a file, or use your browser's Print → “Save as PDF” on this view for a clean PDF copy.</p>
+    </div>
+
+    <article class="sheet resume" id="resume-sheet" aria-label="Resume of Sachin Sharma">
+      <h1>SACHIN SHARMA</h1>
+      <p class="doc-role">B.Tech Computer Science and Engineering | Software Engineering Intern Candidate</p>
+      <p class="doc-contact"><a href="mailto:sachinsharma3723@gmail.com">sachinsharma3723@gmail.com</a> &nbsp;|&nbsp; <a href="https://github.com/sachinsharma-ai" target="_blank" rel="noopener noreferrer">GitHub</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/sachinsharmaai" target="_blank" rel="noopener noreferrer">LinkedIn</a> &nbsp;|&nbsp; Jaipur, India</p>
+
+      <h2>Profile</h2>
+      <p>B.Tech Computer Science undergraduate (Class of 2028) with a strong foundation in data structures and algorithms, web development, and systems programming (C++), seeking a Software Engineering internship to apply and grow technical skills in a global engineering team.</p>
+
+      <h2>Education</h2>
+      <div class="item">
+        <div class="item-head"><h3>Jaipur National University</h3><span class="when">Expected 2028</span></div>
+        <p class="sub">B.Tech in Computer Science and Engineering · Currently in 5th Semester · CGPA: 7.8 / 10 · Jaipur, India</p>
+      </div>
+
+      <h2>Technical Skills</h2>
+      <p class="skill-line"><b>Languages:</b> C++, Python, JavaScript, HTML, CSS</p>
+      <p class="skill-line"><b>Core:</b> Data Structures &amp; Algorithms, Object-Oriented Programming</p>
+      <p class="skill-line"><b>Frameworks / Libraries:</b> Django, FastAPI, Node.js, Pandas</p>
+      <p class="skill-line"><b>Tools / Platforms:</b> Git, GitHub, Linux, VS Code &nbsp;&nbsp;<b>Databases:</b> MySQL</p>
+
+      <h2>Projects</h2>
+      <div class="item">
+        <h3>FurniCart — Online Furniture Marketplace</h3>
+        <ul><li>Built an e-commerce platform for browsing, comparing, and purchasing furniture online, solving the challenge of convenient furniture shopping from home.</li></ul>
+      </div>
+      <div class="item">
+        <h3>SweetBites — Food &amp; Sweets Ordering Platform</h3>
+        <ul><li>Developed a web application enabling users to discover, order, and track sweets and food online, reducing the hassle of traditional phone or in-store ordering.</li></ul>
+      </div>
+      <div class="item">
+        <h3>HomeHeaven — Property Listing &amp; Sales Portal</h3>
+        <ul><li>Built a real estate platform where buyers can search, compare, and contact sellers for houses, simplifying the property search process.</li></ul>
+      </div>
+      <div class="item">
+        <h3>SecureAuth — User Authentication System (Backend)</h3>
+        <ul><li>Built a backend application providing secure user registration, login, and authentication, protecting user accounts and sensitive data.</li></ul>
+      </div>
+      <div class="item">
+        <h3>TaskFlow API — Task Management Backend</h3>
+        <ul><li>Built a RESTful backend API for creating, updating, and tracking tasks, improving organization and collaboration through centralized task management.</li></ul>
+      </div>
+
+      <h2>Certifications</h2>
+      <ul>
+        <li>Certification in Web Development — Samyak Institute of Computer and Technology</li>
+        <li>Certification in Cybersecurity — Samyak Institute of Computer and Technology</li>
+        <li>Certification in C++ — Jaipur National University</li>
+      </ul>
+
+      <h2>Languages</h2>
+      <p><b>English:</b> Fluent &nbsp;|&nbsp; <b>Hindi:</b> Native</p>
+    </article>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Sachin Sharma · Jaipur, India</span>
+    <span>
+      <a href="mailto:sachinsharma3723@gmail.com">sachinsharma3723@gmail.com</a>
+      &nbsp;·&nbsp; <a href="https://github.com/sachinsharma-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+      &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/sachinsharmaai" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      &nbsp;·&nbsp; B.Tech CSE, Jaipur National University (Class of 2028)
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var views = {
+    portfolio: document.getElementById('view-portfolio'),
+    cv: document.getElementById('view-cv'),
+    resume: document.getElementById('view-resume')
+  };
+  var current = 'portfolio';
+
+  function showView(name, scrollTop){
+    if(!views[name]) name = 'portfolio';
+    current = name;
+    Object.keys(views).forEach(function(k){ views[k].hidden = (k !== name); });
+    document.querySelectorAll('.view-switch [data-view-btn]').forEach(function(btn){
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-view-btn') === name ? 'true' : 'false');
+    });
+    try { history.replaceState(null, '', name === 'portfolio' ? '#top' : '#' + name); } catch(e){}
+    if(scrollTop !== false) window.scrollTo({top:0, behavior:'auto'});
+  }
+
+  document.querySelectorAll('[data-view-btn]').forEach(function(btn){
+    btn.addEventListener('click', function(){ showView(btn.getAttribute('data-view-btn')); });
+  });
+  document.querySelectorAll('[data-view-link]').forEach(function(link){
+    link.addEventListener('click', function(e){ e.preventDefault(); showView(link.getAttribute('data-view-link')); });
+  });
+  document.querySelectorAll('[data-section-link]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      var id = link.getAttribute('data-section-link');
+      if(current !== 'portfolio') showView('portfolio', false);
+      var target = document.getElementById(id);
+      if(target){
+        var y = target.getBoundingClientRect().top + window.pageYOffset - 76;
+        window.scrollTo({top:y, behavior:'smooth'});
+      }
+    });
+  });
+
+  // Open directly on CV / resume when the link carries #cv or #resume.
+  var hash = (location.hash || '').replace('#','');
+  if(hash === 'cv' || hash === 'resume') showView(hash, false);
+
+  // Copy email
+  var copyBtn = document.getElementById('copy-email');
+  var copyNote = document.getElementById('copy-note');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var email = 'sachinsharma3723@gmail.com';
+      function done(){ copyNote.textContent = 'Email copied ✓'; setTimeout(function(){ copyNote.textContent=''; }, 2600); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(done, function(){ copyNote.textContent = email; });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = email; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch(e){ copyNote.textContent = email; }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  // Download the one-page resume as a standalone file (opens cleanly, prints to PDF).
+  var dlBtn = document.getElementById('download-resume');
+  if(dlBtn){
+    dlBtn.addEventListener('click', function(){
+      var sheet = document.getElementById('resume-sheet');
+      var css = 'body{font-family:Georgia,"Times New Roman",serif;color:#14203a;max-width:800px;margin:40px auto;padding:0 28px;line-height:1.55;font-size:15px}'
+        + 'h1{font-family:Helvetica,Arial,sans-serif;font-size:30px;text-align:center;margin:0;color:#0c1526;letter-spacing:.02em}'
+        + 'h2{font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid #0c1526;padding-bottom:5px;margin:24px 0 10px;color:#0c1526}'
+        + 'h3{font-family:Helvetica,Arial,sans-serif;font-size:15.5px;margin:0;color:#0c1526}'
+        + '.doc-role{text-align:center;font-weight:bold;color:#33507f;margin:5px 0 0}'
+        + '.doc-contact{text-align:center;color:#4a5a76;margin:5px 0 0}'
+        + '.doc-contact a{color:#1d4ed8;text-decoration:none}'
+        + '.item{margin-bottom:10px}.item-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}'
+        + '.when{color:#5a6a88;font-weight:bold;font-size:13.5px}.sub{color:#33507f;font-weight:bold;font-size:14px;margin:2px 0 0}'
+        + 'p{margin:4px 0}ul{margin:4px 0 0;padding-left:20px}li{margin:2px 0}.skill-line{margin:4px 0}'
+        + '@media print{@page{size:A4;margin:12mm}body{margin:0;max-width:none;padding:0;font-size:10.5pt}}';
+      var html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+        + '<title>Sachin Sharma — Resume</title><style>' + css + '</style></head><body>'
+        + sheet.innerHTML + '</body></html>';
+      var blob = new Blob([html], {type:'text/html'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'Sachin-Sharma-Resume.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    });
+  }
+})();
+</script>
+</body>
+</html>
