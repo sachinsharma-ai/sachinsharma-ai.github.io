@@ -262,6 +262,10 @@
   .lang{flex:1 1 160px; background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:16px 18px}
   .lang b{font-family:"Sora",sans-serif; font-size:18px; display:block}
   .lang span{color:var(--muted); font-weight:700; font-size:14px}
+  .exp-head{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; justify-content:space-between}
+  .exp-when{background:var(--surface-2); border:1px solid var(--line); border-radius:11px; padding:8px 13px; font-size:14px; font-weight:700; color:var(--ink-2); white-space:nowrap}
+  .exp-list{margin:18px 0 0; padding-left:20px; color:var(--ink-2); font-size:16px; line-height:1.65}
+  .exp-list li{margin:5px 0}
 
   /* Contact */
   .contact{
@@ -325,7 +329,7 @@
     #view-resume .wrap{max-width:none; padding:0}
     .sheet.resume{box-shadow:none; border-radius:0; padding:0; margin:0; max-width:none; font-size:10.5pt; line-height:1.45}
     .sheet.resume h1{font-size:22pt}
-    .sheet.resume h2{margin:14pt 0 6pt; font-size:10.5pt}
+    .sheet.resume h2{margin:11pt 0 5pt; font-size:10.5pt}
     .sheet.resume .item{margin-bottom:7pt}
     a{color:#14203a; text-decoration:none}
   }
@@ -346,6 +350,7 @@
       <a href="#about" data-section-link="about">About</a>
       <a href="#skills" data-section-link="skills">Skills</a>
       <a href="#projects" data-section-link="projects">Projects</a>
+      <a href="#experience" data-section-link="experience">Experience</a>
       <a href="#education" data-section-link="education">Education</a>
       <a href="#contact" data-section-link="contact">Contact</a>
     </nav>
@@ -579,9 +584,26 @@
     </div>
   </section>
 
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">04</span><h2>Experience</h2></div>
+      <div class="card">
+        <div class="exp-head">
+          <h3>Intern</h3>
+          <span class="exp-when">Nov 2023 – May 2024</span>
+        </div>
+        <p class="where">Samyak Institute of Information and Technology</p>
+        <ul class="exp-list">
+          <li>Built website tutorial projects including FurniCart, SweetBites, HomeHeaven, SecureAuth and TaskFlow API.</li>
+          <li>Practiced HTML, CSS, JavaScript and backend/API concepts through hands-on projects.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="education">
     <div class="wrap">
-      <div class="sec-head"><span class="no">04</span><h2>Education &amp; certifications</h2></div>
+      <div class="sec-head"><span class="no">05</span><h2>Education &amp; certifications</h2></div>
       <div class="edu-grid">
         <div>
           <div class="card">
@@ -652,7 +674,7 @@
       <h2>Curriculum Vitae</h2>
       <button class="btn btn-outline" type="button" data-view-btn="portfolio">← Back to portfolio</button>
       <button class="btn btn-solid" type="button" data-view-btn="resume">One-page resume</button>
-      <p class="hint">The detailed CV — education, technical skills, projects, certifications, and languages.</p>
+      <p class="hint">The detailed CV — education, experience, technical skills, projects, certifications, and languages.</p>
     </div>
 
     <article class="sheet" aria-label="Curriculum vitae of Sachin Sharma">
@@ -670,6 +692,16 @@
         <ul>
           <li>Currently in 5th semester</li>
           <li>CGPA: 7.8 / 10</li>
+        </ul>
+      </div>
+
+      <h2>Experience</h2>
+      <div class="item">
+        <div class="item-head"><h3>Intern</h3><span class="when">Nov 2023 – May 2024</span></div>
+        <p class="sub">Samyak Institute of Information and Technology</p>
+        <ul>
+          <li>Built website tutorial projects including FurniCart, SweetBites, HomeHeaven, SecureAuth and TaskFlow API.</li>
+          <li>Practiced HTML, CSS, JavaScript and backend/API concepts through hands-on projects.</li>
         </ul>
       </div>
 
@@ -760,6 +792,16 @@
       <div class="item">
         <div class="item-head"><h3>Jaipur National University</h3><span class="when">Expected 2028</span></div>
         <p class="sub">B.Tech in Computer Science and Engineering · Currently in 5th Semester · CGPA: 7.8 / 10 · Jaipur, India</p>
+      </div>
+
+      <h2>Experience</h2>
+      <div class="item">
+        <div class="item-head"><h3>Intern</h3><span class="when">Nov 2023 – May 2024</span></div>
+        <p class="sub">Samyak Institute of Information and Technology</p>
+        <ul>
+          <li>Built website tutorial projects including FurniCart, SweetBites, HomeHeaven, SecureAuth and TaskFlow API.</li>
+          <li>Practiced HTML, CSS, JavaScript and backend/API concepts through hands-on projects.</li>
+        </ul>
       </div>
 
       <h2>Technical Skills</h2>
