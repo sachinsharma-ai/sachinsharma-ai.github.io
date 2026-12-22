@@ -1383,19 +1383,11 @@
 
   <section class="block" id="projects">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="no">03</span><h2>Projects</h2><p>Seven builds — AI security, a real client business, e-commerce, ordering, real estate, authentication, and APIs. Move your cursor over a card.</p></div>
+      <div class="sec-head reveal"><span class="no">03</span><h2>Projects</h2><p>Six builds — a real client business, e-commerce, ordering, real estate, authentication, and APIs. Move your cursor over a card.</p></div>
       <div class="projects">
 
         <article class="project featured tilt spot reveal">
-          <div class="project-top"><span class="num">PROJECT_01</span><span class="kind">AI Security · ForgeHacks Dec 2026</span></div>
-          <h3>Suraksha AI</h3>
-          <p class="sub">AI-Powered Scam &amp; Safety Shield for Everyday India</p>
-          <p class="desc">Hackathon build (AI + Cybersecurity track) with four tools in one app: <strong>Scam Check</strong> — paste a link, message or UPI QR and get a risk score with plain-language reasons in Hindi/Hinglish/English; <strong>T&amp;C Samjho</strong> — hidden clauses summarized in bold points with a “Dhokha Score”; <strong>Permission Checker</strong> — a consent firewall for app permissions; and a <strong>Safety Score</strong> self-check. Breach-tested before every release.</p>
-          <div class="project-actions"><span class="badge-live"><span class="dot" aria-hidden="true"></span>ForgeHacks December 2026 · in active development</span></div>
-        </article>
-
-        <article class="project tilt spot reveal">
-          <div class="project-top"><span class="num">PROJECT_02</span><span class="kind">Backend · Auth · Security</span></div>
+          <div class="project-top"><span class="num">PROJECT_01</span><span class="kind">Backend · Auth · Security</span></div>
           <h3>SecureAuth</h3>
           <p class="sub">User Authentication System (Backend)</p>
           <p class="desc">Flagship security project: secure user registration, login, and authentication protecting accounts and sensitive data — hardened after a full breach test of its own attack paths.</p>
@@ -1409,7 +1401,7 @@
         </article>
 
         <article class="project tilt spot reveal" data-delay="1">
-          <div class="project-top"><span class="num">PROJECT_03</span><span class="kind">Real Client · Business Website</span></div>
+          <div class="project-top"><span class="num">PROJECT_02</span><span class="kind">Real Client · Business Website</span></div>
           <h3>Shri Bhagwan Steels</h3>
           <p class="sub">TMT Steel Supplier Website — Real Client Project · Dec 2026</p>
           <p class="desc">Live website for a real TMT steel supplier on Sikar Road, Jaipur: catalogue (Mangala, Rathi, Tata Tiscon, JSW One × 8–32mm), quotation enquiries via prefilled WhatsApp message, click-to-call and Google Maps — plus a separate database-backed admin portal for enquiries, pricing, availability and GST/transport quotations.</p>
@@ -1417,7 +1409,7 @@
         </article>
 
         <article class="project tilt spot reveal">
-          <div class="project-top"><span class="num">PROJECT_04</span><span class="kind">E-commerce</span></div>
+          <div class="project-top"><span class="num">PROJECT_03</span><span class="kind">E-commerce</span></div>
           <h3>FurniCart</h3>
           <p class="sub">Online Furniture Marketplace</p>
           <p class="desc">An e-commerce platform for browsing, comparing, and purchasing furniture online, solving the challenge of convenient furniture shopping from home.</p>
@@ -1431,7 +1423,7 @@
         </article>
 
         <article class="project tilt spot reveal" data-delay="1">
-          <div class="project-top"><span class="num">PROJECT_05</span><span class="kind">Food Ordering</span></div>
+          <div class="project-top"><span class="num">PROJECT_04</span><span class="kind">Food Ordering</span></div>
           <h3>SweetBites</h3>
           <p class="sub">Food &amp; Sweets Ordering Platform</p>
           <p class="desc">A web application enabling users to discover, order, and track sweets and food online, reducing the hassle of traditional phone or in-store ordering.</p>
@@ -1445,7 +1437,7 @@
         </article>
 
         <article class="project tilt spot reveal">
-          <div class="project-top"><span class="num">PROJECT_06</span><span class="kind">Real Estate</span></div>
+          <div class="project-top"><span class="num">PROJECT_05</span><span class="kind">Real Estate</span></div>
           <h3>HomeHeaven</h3>
           <p class="sub">Property Listing &amp; Sales Portal</p>
           <p class="desc">A real estate platform where buyers can search, compare, and contact sellers for houses, simplifying the property search process.</p>
@@ -1459,7 +1451,7 @@
         </article>
 
         <article class="project tilt spot reveal" data-delay="1">
-          <div class="project-top"><span class="num">PROJECT_07</span><span class="kind">Backend · API</span></div>
+          <div class="project-top"><span class="num">PROJECT_06</span><span class="kind">Backend · API</span></div>
           <h3>TaskFlow API</h3>
           <p class="sub">Task Management Backend</p>
           <p class="desc">A RESTful backend API for creating, updating, and tracking tasks, improving organization and collaboration through centralized task management.</p>
@@ -1537,20 +1529,6 @@
             <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><span class="found">Hash comparison timing leak</span> <span class="arrow">→</span> constant-time comparison</span></li>
           </ul>
           <p class="report-note"><b>honest_note:</b> SecureAuth is a client-side demo — a production version would run on a backend with bcrypt/Argon2 password hashing and server-side rate limiting.</p>
-        </article>
-
-        <article class="report-card reveal" data-delay="1">
-          <div class="report-top"><h3>Suraksha AI</h3><span class="report-tag">Injection tests passed · gaps closed</span></div>
-          <p class="report-sub">ForgeHacks scam-shield app. Injection, UPI-link and very-long-input tests <strong>passed</strong>; the gaps the test did find were closed:</p>
-          <ul class="fix-list">
-            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Script-injection inputs</strong> in Scam Check and T&amp;C Samjho rendered harmless — no injected code executes</span></li>
-            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>UPI / payment-link checks</strong> held up against disguised and malformed payment links</span></li>
-            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><span class="found">Oversized pasted input</span> <span class="arrow">→</span> input length cap added</span></li>
-            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><span class="found">Clear-history didn't fully clear</span> <span class="arrow">→</span> history wipe fixed and re-tested</span></li>
-            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Content-Security-Policy</strong> added as a second line of defence</span></li>
-            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong><span class="mono">javascript:</span> / <span class="mono">data:</span> links</strong> now flagged as red flags in Scam Check</span></li>
-          </ul>
-          <p class="report-note"><b>status:</b> automated test pack passing; every fix re-tested before release, same rule as every other project.</p>
         </article>
       </div>
     </div>
@@ -1687,15 +1665,6 @@
 
       <h2>Projects</h2>
       <div class="item">
-        <h3>Suraksha AI — AI-Powered Scam &amp; Safety Shield (ForgeHacks, Dec 2026)</h3>
-        <ul>
-          <li>Hackathon build in the AI + Cybersecurity track: four tools in one app for everyday digital safety in India.</li>
-          <li>Scam Check: risk score with plain-language reasons (Hindi/Hinglish/English) for suspicious links, messages and UPI QR codes, with red-flag highlighting.</li>
-          <li>T&amp;C Samjho: hidden terms summarized in bold points with a “Dhokha Score”; Permission Checker (consent firewall) and Safety Score self-check.</li>
-          <li>Breach-tested before release: bad input, script injection and unauthorized-access paths checked and hardened.</li>
-        </ul>
-      </div>
-      <div class="item">
         <h3>SecureAuth — User Authentication System (Backend)</h3>
         <ul><li>Built a backend application providing secure user registration, login, and authentication, protecting user accounts and sensitive data; hardened after breach-testing its own attack paths.</li></ul>
         <a class="live-demo" href="https://sachinsharma-ai.github.io/secureauth/" target="_blank" rel="noopener noreferrer">Live Demo
@@ -1799,10 +1768,6 @@
       <p class="skill-line"><b>Tools / Platforms:</b> Git, GitHub, Linux, VS Code &nbsp;&nbsp;<b>Databases:</b> MySQL</p>
 
       <h2>Projects</h2>
-      <div class="item">
-        <h3>Suraksha AI — AI Scam &amp; Safety Shield (ForgeHacks, Dec 2026)</h3>
-        <ul><li>AI + Cybersecurity hackathon build: Scam Check (risk score + reasons in Hindi/Hinglish/English), T&amp;C Samjho with Dhokha Score, Permission Checker and Safety Score. Breach-tested before release.</li></ul>
-      </div>
       <div class="item">
         <h3>SecureAuth — User Authentication System (Backend)</h3>
         <ul><li>Secure registration, login and authentication protecting user accounts and sensitive data; hardened after breach-testing its own attack paths.</li></ul>
@@ -2087,7 +2052,7 @@
   var introLines = [
     {cmd:"whoami", out:"<b>sachin_sharma</b> — B.Tech CSE student, Jaipur"},
     {cmd:"cat mission.txt", out:"Build <b>AI security</b> tools that protect everyday users."},
-    {cmd:"ls projects/", out:"suraksha-ai/  secureauth/  shri-bhagwan-steels/<br>furnicart/  sweetbites/  homeheaven/  taskflow-api/"},
+    {cmd:"ls projects/", out:"secureauth/  shri-bhagwan-steels/<br>furnicart/  sweetbites/  homeheaven/  taskflow-api/"},
     {cmd:"./breach-test --all", out:"<span class='dim'>testing own apps like an attacker…</span> <b>hardened ✓</b>"},
     {cmd:"status", out:"<b>open</b> to software &amp; cybersecurity internships"}
   ];
@@ -2169,14 +2134,13 @@
     },
     projects: function(){
       termHTML(
-        "<b>suraksha-ai</b> — AI scam &amp; safety shield (ForgeHacks Dec 2026)<br>" +
         "<b>secureauth</b> — hardened auth system · <a href='https://sachinsharma-ai.github.io/secureauth/' target='_blank' rel='noopener noreferrer'>live</a> · <a href='https://github.com/sachinsharma-ai/secureauth' target='_blank' rel='noopener noreferrer'>code</a><br>" +
         "<b>shri-bhagwan-steels</b> — live website for a real Jaipur client<br>" +
         "<b>furnicart</b> · <b>sweetbites</b> · <b>homeheaven</b> · <b>taskflow-api</b> — full-stack &amp; API builds<br>" +
         "<span class='dim'>scroll to</span> <a href='#projects' data-jump='projects'>projects ↓</a> <span class='dim'>for live demos</span>", "out");
     },
     security: function(){
-      termHTML("rule: <b>breach-test first, ship second</b>.<br>secureauth: <b>6 breach paths</b> found → fixed → re-tested ✓<br>suraksha-ai: injection tests passed, gaps closed ✓<br><span class='dim'>full report:</span> <a href='#security' data-jump='security'>security report ↓</a>", "out");
+      termHTML("rule: <b>breach-test first, ship second</b>.<br>secureauth: <b>6 breach paths</b> found → fixed → re-tested ✓<br><span class='dim'>full report:</span> <a href='#security' data-jump='security'>security report ↓</a>", "out");
     },
     contact: function(){
       termHTML("email: <a href='mailto:sachinsharma3723@gmail.com'>sachinsharma3723@gmail.com</a><br><a href='https://github.com/sachinsharma-ai' target='_blank' rel='noopener noreferrer'>GitHub</a> · <a href='https://www.linkedin.com/in/sachinsharmaai' target='_blank' rel='noopener noreferrer'>LinkedIn</a> · Jaipur, India<br><span class='dim'>open to software &amp; cybersecurity internships</span>", "out");
@@ -2599,14 +2563,6 @@
           "<a href='https://sachinsharma-ai.github.io/secureauth/' target='_blank' rel='noopener noreferrer'>Live Demo</a> · " +
           "<a href='https://github.com/sachinsharma-ai/secureauth' target='_blank' rel='noopener noreferrer'>GitHub</a>";
       }
-      if(has("suraksha", "scam", "forgehacks", "hackathon", "dhokha")){
-        return "<b>Suraksha AI</b> — an AI-powered scam &amp; safety shield for everyday India, built for <b>ForgeHacks December 2026</b> (AI + Cybersecurity track). Four tools in one app:<ul>" +
-          "<li><b>Scam Check</b> — paste a link, message or UPI QR; get a risk score with plain-language reasons in Hindi/Hinglish/English</li>" +
-          "<li><b>T&amp;C Samjho</b> — hidden clauses in bold points, with a “Dhokha Score”</li>" +
-          "<li><b>Permission Checker</b> — a consent firewall for app permissions</li>" +
-          "<li><b>Safety Score</b> — a quick on-device self-check</li></ul>" +
-          "It's in active development and breach-tested before every release.";
-      }
       if(has("shri bhagwan", "steel", "tmt", "client")){
         return "<b>Shri Bhagwan Steels</b> — a live website Sachin built for a real client: a TMT steel supplier on Sikar Road, Jaipur.<ul>" +
           "<li><b>Catalogue</b> — Mangala, Rathi, Tata Tiscon, JSW One in 8–32mm sizes</li>" +
@@ -2634,8 +2590,7 @@
           "<a href='https://github.com/sachinsharma-ai/taskflow-api' target='_blank' rel='noopener noreferrer'>GitHub</a>";
       }
       if(has("project", "built", "builds", "portfolio work", "apps", "websites")){
-        return "Sachin has shipped <b>7 projects</b>:<ul>" +
-          "<li><b>Suraksha AI</b> — AI scam &amp; safety shield (ForgeHacks Dec 2026)</li>" +
+        return "Sachin has shipped <b>6 projects</b>:<ul>" +
           "<li><b>SecureAuth</b> — hardened authentication system, his flagship security build</li>" +
           "<li><b>Shri Bhagwan Steels</b> — live website for a real Jaipur client</li>" +
           "<li><b>FurniCart</b> — furniture e-commerce marketplace</li>" +
@@ -2700,7 +2655,7 @@
           "<li><b>Attack</b> his own app — bad input, script injection, unauthorised-access attempts</li>" +
           "<li><b>Find</b> the open paths, <b>harden</b> exactly those</li>" +
           "<li><b>Re-test</b> until every path stays closed</li></ul>" +
-          "SecureAuth had <b>6 breach paths</b> found and fixed this way; Suraksha AI passed its injection tests. The full Security Report section is on this page.";
+          "SecureAuth had <b>6 breach paths</b> found and fixed this way. The full Security Report section is on this page.";
       }
       if(has("resume", " cv ", "curriculum")){
         return "Sachin's <b>Resume</b> and detailed <b>CV</b> are right on this page — use the <b>Portfolio / CV / Resume</b> switch at the top. The Resume view also has a download option.";
