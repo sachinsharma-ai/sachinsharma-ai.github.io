@@ -73,7 +73,7 @@ function renderMenu() {
     link.dataset.returnId = card.id;
     link.setAttribute("aria-label", "Open dedicated page for " + s.name);
     const photo = document.createElement("img");
-    photo.className = "card-photo"; photo.src = BASE + "images/" + s.id + ".svg?v=20261230-3";
+    photo.className = "card-photo"; photo.src = BASE + "images/" + s.id + ".svg?v=20261230-4";
     photo.alt = s.name; photo.width = 480; photo.height = 360; photo.decoding = "async";
     photo.loading = shown <= 4 ? "eager" : "lazy";
     if (shown <= 2) photo.fetchPriority = "high";
@@ -498,9 +498,16 @@ function updateDetailNote() {
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register(BASE + "sw.js?v=20261230-3", { scope: BASE || "./", updateViaCache: "none" })
+      navigator.serviceWorker.register(BASE + "sw.js?v=20261230-4", { scope: BASE || "./", updateViaCache: "none" })
         .then((registration) => registration.update())
         .catch(() => {});
     });
   }
 })();
+
+/* category tiles: remember chosen collection, then open menu filtered */
+document.querySelectorAll("[data-cat-tile]").forEach((tile) => {
+  tile.addEventListener("click", () => {
+    try { sessionStorage.setItem("jmb-menu-cat", tile.dataset.catTile); } catch { /* ignore */ }
+  });
+});
