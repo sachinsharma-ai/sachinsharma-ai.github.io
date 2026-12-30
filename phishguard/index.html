@@ -247,25 +247,25 @@ footer a:hover{text-decoration:underline}
   <section class="hero" id="hero">
     <div class="spotlight" aria-hidden="true"></div>
     <div class="kicker fade-up">AI Security · Portfolio Project</div>
-    <h1 class="fade-up d1">Link asli hai ya <span class="hl">dhokha</span>?<br>Click karne se pehle check karo.</h1>
-    <p class="lede fade-up d2">PhishGuard kisi bhi link ko phishing ke nishano ke liye jaanchta hai — nakli brand domain, @ wala trick, IP link, short link, punycode — aur 0–100 risk score deta hai, har wajah saaf shabdon me.</p>
+    <h1 class="fade-up d1">Is this link genuine, or a <span class="hl">trap</span>?<br>Check before you click.</h1>
+    <p class="lede fade-up d2">PhishGuard checks any link for common signs of a scam — fake brand websites, the @ trick, number-only links, short links and hidden characters — and gives a risk score from 0 to 100, with a clear reason for every warning.</p>
   </section>
 
   <section class="card glass" id="checker">
-    <label for="urlInput">Link yahan daalo</label>
+    <label for="urlInput">Paste a link to check</label>
     <div class="input-row">
       <input id="urlInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="2048" placeholder="https://example.com/login">
-      <button class="btn" id="checkBtn" type="button">Check karo</button>
+      <button class="btn" id="checkBtn" type="button">Check link</button>
     </div>
     <p class="domain-preview" id="domainPreview" aria-live="polite"></p>
     <div class="samples">
-      <span>Try karo:</span>
-      <button class="chip" type="button" data-sample="https://sbi-bank-secure.xyz/login-verify">Nakli bank link</button>
-      <button class="chip" type="button" data-sample="https://www.sbi.co.in/">Asli bank link</button>
+      <span>Try a sample:</span>
+      <button class="chip" type="button" data-sample="https://sbi-bank-secure.xyz/login-verify">Fake bank link</button>
+      <button class="chip" type="button" data-sample="https://www.sbi.co.in/">Genuine bank link</button>
       <button class="chip" type="button" data-sample="https://bit.ly/3xK9pQz">Short link</button>
-      <button class="chip" type="button" data-sample="https://google.com@nakli-site.com/verify">﻿@ trick</button>
+      <button class="chip" type="button" data-sample="https://google.com@evil-site.com/verify">﻿@ trick</button>
     </div>
-    <p class="hint">Check tumhare browser me hi hota hai — link kahin bheja ya save nahi hota. Ye ek demo rule-engine hai, koi link 100% safe hone ki guarantee nahi deta.</p>
+    <p class="hint">The check happens in your browser only — your link is never sent anywhere or saved. This is a demo tool, so it cannot promise that a link is 100% safe.</p>
   </section>
 
   <section class="card result" id="result" aria-live="polite">
@@ -285,43 +285,43 @@ footer a:hover{text-decoration:underline}
     </div>
     <div class="domain-card" id="domainCard"></div>
     <ul class="flags" id="flagsList"></ul>
-    <div class="clean" id="cleanBox" hidden>Koi red flag nahi mila. Phir bhi password ya OTP daalne se pehle domain ek baar khud padh lena.</div>
+    <div class="clean" id="cleanBox" hidden>No warning signs were found. Still, always check the website name yourself before you type a password or OTP.</div>
     <div class="steps" id="stepsBox" hidden>
-      <h3>Ab kya karein</h3>
+      <h3>What to do next</h3>
       <ol id="stepsList"></ol>
     </div>
   </section>
 
   <section id="checks">
     <div class="grid">
-      <div class="tile"><div class="tag">Check 01</div><h3>Nakli brand domain</h3><p>sbi-bank-secure.xyz jaisa domain asli sbi.co.in se milta-julta lagta hai, par hai nakli. PhishGuard 20 bade brands ke asli domain se mila kar dekhta hai.</p></div>
-      <div class="tile"><div class="tag">Check 02</div><h3>@ wala trick</h3><p>google.com@nakli-site.com me browser asal me nakli-site.com kholta hai. @ ke pehle wala hissa sirf dikhawa hai.</p></div>
-      <div class="tile"><div class="tag">Check 03</div><h3>IP address link</h3><p>Asli bank kabhi 185.220.10.5 jaisi number wali link nahi bhejta. IP link matlab seedha khatra.</p></div>
-      <div class="tile"><div class="tag">Check 04</div><h3>Short link</h3><p>bit.ly jaisi chhoti link asal manzil chhupati hai. Khulne se pehle pata hi nahi chalta kahan jaoge.</p></div>
-      <div class="tile"><div class="tag">Check 05</div><h3>Punycode / nakli akshar</h3><p>xn-- se shuru domain me dusri bhasha ke milte-julte akshar chhupe ho sakte hain, jo asli naam jaisi dikhti hai.</p></div>
-      <div class="tile"><div class="tag">Check 06</div><h3>HTTPS aur shabd</h3><p>Bina HTTPS wali link, aur login / verify / secure / update jaise dabav wale shabd — dono phishing ke aam nishan hain.</p></div>
+      <div class="tile"><div class="tag">Check 01</div><h3>Fake brand website</h3><p>A name like sbi-bank-secure.xyz looks like the real sbi.co.in, but it is fake. PhishGuard compares every link with the real websites of 20 big brands.</p></div>
+      <div class="tile"><div class="tag">Check 02</div><h3>The @ trick</h3><p>In google.com@evil-site.com, your browser really opens evil-site.com. The part before @ is only there to fool you.</p></div>
+      <div class="tile"><div class="tag">Check 03</div><h3>Number-only link</h3><p>A real bank will never send a link made of numbers, like 185.220.10.5. A link like this is a strong sign of a scam.</p></div>
+      <div class="tile"><div class="tag">Check 04</div><h3>Short link</h3><p>A short link like bit.ly hides where it really goes. You cannot know the real website until you open it.</p></div>
+      <div class="tile"><div class="tag">Check 05</div><h3>Hidden look-alike letters</h3><p>Names starting with xn-- can hide letters from other languages that look the same, so a fake name can look real.</p></div>
+      <div class="tile"><div class="tag">Check 06</div><h3>HTTPS and urgent words</h3><p>Links without HTTPS, and urgent words like login, verify, secure or update, are both common signs of a scam.</p></div>
     </div>
   </section>
 
   <section class="card" id="historyCard" hidden>
-    <h3>Is session ke checks</h3>
-    <p>Audit log — sirf is tab me rehta hai, kahin save nahi hota. Page band karte hi mit jata hai.</p>
+    <h3>Checks in this session</h3>
+    <p>This list stays only in this tab and is never saved. It clears when you close the page.</p>
     <ul class="flags" id="historyList"></ul>
   </section>
 
   <section class="api" id="api">
     <h3>Simulated API</h3>
-    <p>Page ke peeche ek service layer hai jo REST API jaisa jawab deti hai. Har check par neeche wala JSON banta hai:</p>
+    <p>Behind the page, a small service works like a REST API. Every check creates the JSON reply shown below:</p>
     <pre id="apiOut">POST /api/v1/check
 { "url": "https://sbi-bank-secure.xyz/login-verify" }
 
-→ upar link check karo, jawab yahan dikhega.</pre>
+→ Run a check above and the response will appear here.</pre>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>PhishGuard — Sachin Sharma ka portfolio project</span>
+    <span>PhishGuard — a portfolio project by Sachin Sharma</span>
     <span class="right"><a href="https://sachinsharma-ai.github.io/" rel="noopener">Portfolio</a> · <a href="https://github.com/sachinsharma-ai" rel="noopener">GitHub</a></span>
   </div>
 </footer>
@@ -379,21 +379,21 @@ const PhishGuardAPI = (() => {
     const add = (id, severity, points, title, reason) => flags.push({ id, severity, points, title, reason });
 
     let input = String(rawInput == null ? "" : rawInput).trim();
-    if (!input) return { ok: false, error: "Pehle koi link daalo." };
+    if (!input) return { ok: false, error: "Please enter a link first." };
     if (input.length > MAX_LEN) {
-      add("too-long", "med", 15, "Bahut lambi link", "Link aam se kahin zyada lambi hai (" + input.length + " akshar). Lambi link me asal domain chhupana asaan hota hai.");
+      add("too-long", "med", 15, "Unusually long link", "This link is much longer than normal (" + input.length + " characters). A very long link can hide the real website name.");
       input = input.slice(0, MAX_LEN);
     }
     if (/[\u0000-\u001f\u007f]/.test(input)) {
-      add("control-chars", "high", 30, "Chhupe hue akshar", "Link me control characters hain jo dikhai nahi dete — ye browser ko dhokha dene ki koshish ho sakti hai.");
+      add("control-chars", "high", 30, "Hidden characters", "The link has hidden characters you cannot see. This can be a trick to fool your browser.");
       input = input.replace(/[\u0000-\u001f\u007f]/g, "");
     }
 
     const schemeMatch = input.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/);
     const scheme = schemeMatch ? schemeMatch[1].toLowerCase() : null;
     if (scheme && !["http", "https"].includes(scheme)) {
-      add("bad-scheme", "high", 65, "Khatarnak link type (" + scheme + ":)",
-        "Ye aam website wali link nahi hai. " + scheme + ": wali link click karne par code chala sakti hai ya app khol sakti hai. Ise bilkul mat kholo.");
+      add("bad-scheme", "high", 65, "Dangerous link type (" + scheme + ":)",
+        "This is not a normal website link. A " + scheme + ": link can run code or open an app when you click it. Do not open it.");
       return finish(input, null, flags, started);
     }
 
@@ -401,10 +401,10 @@ const PhishGuardAPI = (() => {
     try {
       url = new URL(scheme ? input : "https://" + input);
     } catch (e) {
-      return { ok: false, error: "Ye link samajh nahi aayi. Poori link copy karke daalo, jaise https://example.com" };
+      return { ok: false, error: "We could not read this link. Please paste the full link, for example https://example.com" };
     }
     if (!url.hostname || !url.hostname.includes(".")) {
-      return { ok: false, error: "Link me sahi domain nahi dikh raha. Poori link daalo, jaise https://example.com" };
+      return { ok: false, error: "This link does not have a proper website name. Please paste the full link, for example https://example.com" };
     }
 
     const host = normalizeHost(url.hostname);
@@ -414,33 +414,33 @@ const PhishGuardAPI = (() => {
     const fullText = (host + url.pathname + url.search).toLowerCase();
 
     if (url.protocol === "http:") {
-      add("no-https", "med", 20, "HTTPS nahi hai", "Link http:// se khulti hai, matlab tumhari jaankari bina protection ke jayegi. Bank ya payment wali site kabhi aisi nahi hoti.");
+      add("no-https", "med", 20, "No HTTPS protection", "This link uses http://, so anything you type on it is not protected. A real bank or payment website will never do this.");
     }
     if (url.username || url.password || input.includes("@")) {
-      add("at-trick", "high", 45, "@ wala trick", "@ ke pehle jo naam dikh raha hai wo dikhawa hai — browser asal me " + domain + " kholega. Ye phishing ka sabse purana trick hai.");
+      add("at-trick", "high", 45, "The @ trick", "The name before the @ sign is only a trick — your browser will really open " + domain + ". This is a very old scam trick.");
     }
     const isIp = isIpHost;
     if (isIp) {
-      add("ip-host", "high", 45, "Domain ki jagah number (IP address)", "Asli company apne naam wali link bhejti hai, number wali nahi. IP link aksar nakli page par le jaati hai.");
+      add("ip-host", "high", 45, "Numbers instead of a website name", "A real company sends links with its own name, not just numbers. Links like this usually open fake pages.");
     }
     if (host.split(".").some(p => p.startsWith("xn--"))) {
-      add("punycode", "high", 40, "Punycode domain (xn--)", "Domain me dusri bhasha ke milte-julte akshar chhupe ho sakte hain, isliye ye asli naam jaisa dikh sakta hai.");
+      add("punycode", "high", 40, "Hidden letters in the name (xn--)", "This name may hide look-alike letters from another language, so it can copy a real name.");
     }
     if (SHORTENERS.includes(domain)) {
-      add("short-link", "med", 30, "Short link — manzil chhupi hai", "Ye chhoti link hai, khulne se pehle pata nahi chalega asal me kahan jaoge. Bhejne wale par pura bharosa ho tabhi kholo.");
+      add("short-link", "med", 30, "Short link — real website hidden", "This is a short link, so you cannot know where it really goes before opening it. Open it only if you fully trust the sender.");
     }
     const subCount = isIp ? 0 : host.split(".").length - domain.split(".").length;
     if (subCount >= 2) {
-      add("many-subdomains", "med", 20, "Bahut saare subdomain", "Domain ke aage " + subCount + " hisse lage hain. Nakli link asli naam ko aage laga kar dhokha deti hai — asal domain hamesha aakhir wala hissa hota hai: " + domain);
+      add("many-subdomains", "med", 20, "Too many name parts", "This link has " + subCount + " extra parts before the real name. Fake links put a trusted name first to fool you — the real website is always the last part: " + domain);
     }
     if (RISKY_TLDS.includes(tld)) {
-      add("risky-tld", "low", 12, "Sasta / risky domain end (." + tld + ")", "." + tld + " wale domain saste milte hain, isliye scam me zyada use hote hain. Akele ye saboot nahi, par savdhani rakho.");
+      add("risky-tld", "low", 12, "Risky website ending (." + tld + ")", "Websites ending in ." + tld + " are cheap to buy, so scammers use them a lot. This alone does not prove a scam, but be careful.");
     }
     if ((host.match(/-/g) || []).length >= 2) {
-      add("many-hyphens", "low", 10, "Domain me bahut saare dash (-)", "Asli brand ke domain me itne dash nahi hote. sbi-bank-secure jaisa naam nakli hone ka nishan hai.");
+      add("many-hyphens", "low", 10, "Too many dashes in the name", "Real brand websites rarely have this many dashes. A name like sbi-bank-secure is a known sign of a fake website.");
     }
     if (/\d/.test(host.replace(/\d{1,3}(\.\d{1,3}){3}/, "")) && !isIp) {
-      add("digits-in-domain", "low", 8, "Domain me number", "Domain me number hai — aksar asli akshar ki jagah number laga kar nakli naam banaya jata hai, jaise g00gle.");
+      add("digits-in-domain", "low", 8, "Numbers in the name", "This name has numbers in it — a common trick to copy a brand, like g00gle instead of google.");
     }
 
     /* Brand impersonation */
@@ -451,8 +451,8 @@ const PhishGuardAPI = (() => {
       const inHost = hostSquash.includes(brand);
       const close = domainSquash.length >= 3 && levenshtein(domainSquash, brand) <= (brand.length > 5 ? 2 : 1);
       if (inHost || close) {
-        add("brand-fake", "high", 50, "Nakli " + brand.toUpperCase() + " jaisa domain",
-          "Ye link " + brand + " jaisi lagti hai, par asal domain " + domain + " hai. Asli wala " + real + " hota hai. Yahan password ya OTP bilkul mat daalo.");
+        add("brand-fake", "high", 50, "Fake " + brand.toUpperCase() + " website",
+          "This link looks like " + brand + ", but the real website here is " + domain + ". The true website is " + real + ". Never type your password or OTP here.");
         break;
       }
     }
@@ -461,14 +461,14 @@ const PhishGuardAPI = (() => {
     if (foundWords.length) {
       add("pressure-words", foundWords.length >= 3 ? "med" : "low",
         Math.min(8 + foundWords.length * 5, 28),
-        "Dabav wale shabd: " + foundWords.slice(0, 5).join(", "),
-        "Login, verify, OTP, KYC jaise shabd dara kar jaldi click karwane ke liye use hote hain. Asli bank SMS/link se OTP ya KYC nahi maangta.");
+        "Pressure keywords: " + foundWords.slice(0, 5).join(", "),
+        "Words like login, verify, OTP and KYC are used to scare you and make you click fast. A real bank will never ask for an OTP or KYC through a link.");
     }
     if (url.pathname.length > 60 || url.search.length > 80) {
-      add("long-path", "low", 8, "Link ka pichhla hissa bahut lamba", "Lambi link me tracking aur chhupe hue redirect chhupaye ja sakte hain.");
+      add("long-path", "low", 8, "Very long link ending", "A very long link can hide tracking codes and secret redirects.");
     }
     if (/%[0-9a-fA-F]{2}/.test(host)) {
-      add("encoded-host", "med", 20, "Domain me code wale akshar", "Domain me % wala code hai, jo asal naam chhupane ke kaam aata hai.");
+      add("encoded-host", "med", 20, "Coded characters in the name", "The name has % codes in it, which can be used to hide the real name.");
     }
 
     return finish(input, { url, host, domain }, flags, started);
@@ -509,15 +509,15 @@ const PhishGuardAPI = (() => {
     return new Promise(resolve => {
       setTimeout(() => {
         if (rateLimited()) {
-          resolve({ ok: false, error: "Bahut zyada check ho gaye. Ek minute ruko, phir try karo." });
+          resolve({ ok: false, error: "Too many checks. Please wait one minute and try again." });
           return;
         }
         let res;
         try {
           res = check(payload && payload.url);
         } catch (e) {
-          /* Error boundary: kabhi page crash na ho, generic error do */
-          res = { ok: false, error: "Kuch gadbad ho gayi. Link dobara daal kar try karo." };
+          /* Error boundary: never crash the page; return a generic error */
+          res = { ok: false, error: "Something went wrong. Please check the link and try again." };
         }
         if (res.ok) {
           auditLog.push({ at: new Date().toISOString(), domain: res.domain, score: res.score, band: res.band });
@@ -533,20 +533,20 @@ const PhishGuardAPI = (() => {
 /* ============ UI ============ */
 const $ = id => document.getElementById(id);
 const BAND_UI = {
-  safe:   { label: "Safe lag raha hai", color: "#5fd68f", title: "Koi bada khatra nahi dikha",
-            text: "Is link me phishing ke aam nishan nahi mile. Phir bhi password daalne se pehle domain ek baar khud padh lena.",
+  safe:   { label: "Safe", color: "#5fd68f", title: "Looks safe",
+            text: "We found no common signs of a scam in this link. Still, always check the website name yourself before you type a password.",
             steps: [] },
-  warn:   { label: "Dhyaan do", color: "#f5b04c", title: "Kuch nishan mile hain — savdhani rakho",
-            text: "Link pakki nakli nahi lagti, par kuch baatein theek nahi hain. Bhejne wale ko pehchante ho tabhi aage badho.",
-            steps: ["Bhejne wale se alag se confirm karo ki link usi ne bheji hai.",
-                    "Password ya OTP is page par mat daalo — app ya official website khud kholo.",
-                    "Shak ho to link band karke company ke official number par call karo."] },
-  danger: { label: "Khatra", color: "#ff7a6e", title: "Ye link nakli lag rahi hai — mat kholo",
-            text: "Isme phishing ke pakke nishan mile hain. Click karna, password ya OTP daalna, ya paise bhejna bilkul mat karna.",
-            steps: ["Link mat kholo, aur kisi ko forward bhi mat karo.",
-                    "Agar galti se password/OTP de diya hai to turant bank ko call karke account band karwao.",
-                    "Fraud ho gaya ho to 1930 par call karo aur cybercrime.gov.in par report karo.",
-                    "Bhejne wale number ko block karke report kar do."] }
+  warn:   { label: "Caution", color: "#f5b04c", title: "Some warning signs — be careful",
+            text: "This link is not surely fake, but some things look wrong. Continue only if you know and trust the person who sent it.",
+            steps: ["Ask the sender in another way — call or message — if they really sent this link.",
+                    "Do not type your password or OTP on this page — open the official app or website yourself.",
+                    "If you are not sure, close the link and call the company on its official number."] },
+  danger: { label: "Danger", color: "#ff7a6e", title: "This link looks fake — do not open it",
+            text: "We found strong signs of a scam. Do not click this link, do not type any password or OTP, and do not send any money.",
+            steps: ["Do not open the link, and do not forward it to anyone.",
+                    "If you already shared a password or OTP, call your bank at once and ask them to secure your account.",
+                    "If you lost money, call 1930 and report it at cybercrime.gov.in.",
+                    "Block and report the sender."] }
 };
 
 function el(tag, cls, text) {
@@ -556,7 +556,7 @@ function el(tag, cls, text) {
   return n;
 }
 
-/* JS design: score number count-up + ring, ek saath ease-out animation */
+/* JS design: score count-up and ring, synchronised ease-out animation */
 const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let scoreAnim = null;
 function animateScore(target, color) {
@@ -581,21 +581,21 @@ function animateScore(target, color) {
   scoreAnim = requestAnimationFrame(tick);
 }
 
-let checkInFlight = false; /* duplicate request rokna (performance checklist) */
+let checkInFlight = false; /* prevent duplicate requests (performance checklist) */
 async function runCheck() {
   if (checkInFlight) return;
   checkInFlight = true;
   const input = $("urlInput").value;
   const btn = $("checkBtn");
-  btn.disabled = true; btn.textContent = "Check ho raha hai…";
+  btn.disabled = true; btn.textContent = "Checking…";
   let res;
   try {
     res = await PhishGuardAPI.postCheck({ url: input });
   } catch (e) {
-    res = { ok: false, error: "Kuch gadbad ho gayi. Dobara try karo." };
+    res = { ok: false, error: "Something went wrong. Please try again." };
   }
   checkInFlight = false;
-  btn.disabled = false; btn.textContent = "Check karo";
+  btn.disabled = false; btn.textContent = "Check link";
 
   const box = $("result");
   if (!res.ok) {
@@ -604,8 +604,8 @@ async function runCheck() {
     $("scoreNum").textContent = "–";
     $("ringArc").style.strokeDashoffset = 402;
     const badge = $("bandBadge");
-    badge.className = "band warn"; badge.textContent = "Link samajh nahi aayi";
-    $("verdictTitle").textContent = "Dobara try karo";
+    badge.className = "band warn"; badge.textContent = "Invalid link";
+    $("verdictTitle").textContent = "Please try again";
     $("verdictText").textContent = res.error;
     $("domainCard").replaceChildren();
     $("flagsList").replaceChildren();
@@ -619,7 +619,7 @@ async function runCheck() {
 
   const ui = BAND_UI[res.band];
   box.classList.remove("show");
-  void box.offsetWidth; /* entrance animation dobara chalane ke liye reflow */
+  void box.offsetWidth; /* force reflow to restart the entrance animation */
   box.classList.add("show");
   animateScore(res.score, ui.color);
   const badge = $("bandBadge");
@@ -631,9 +631,9 @@ async function runCheck() {
   const card = $("domainCard");
   card.replaceChildren();
   const rows = [
-    ["Tumne daala", res.input],
-    ["Asal domain", res.domain || "— (website wali link nahi)"],
-    ["Poora host", res.host || "—"],
+    ["Submitted link", res.input],
+    ["Actual domain", res.domain || "— (not a website link)"],
+    ["Full host", res.host || "—"],
     ["Protocol", res.protocol ? res.protocol.toUpperCase() : "—"]
   ];
   for (const [k, v] of rows) {
@@ -667,7 +667,7 @@ async function runCheck() {
     JSON.stringify({ ok: true, domain: res.domain, score: res.score, band: res.band,
       flags: res.flags.map(f => f.id) }, null, 2);
 
-  /* Audit log dikhao (session only) */
+  /* Render the audit log (session only) */
   const hist = PhishGuardAPI.auditLog;
   if (hist.length) {
     $("historyCard").hidden = false;
@@ -678,8 +678,8 @@ async function runCheck() {
       li.style.setProperty("--i", i);
       li.append(el("span", "sev " + (h.band === "danger" ? "high" : h.band === "warn" ? "med" : "low")));
       const mid = el("div");
-      mid.append(el("b", null, h.domain || "(website wali link nahi)"),
-                 el("p", null, new Date(h.at).toLocaleTimeString("en-IN")));
+      mid.append(el("b", null, h.domain || "(not a website link)"),
+                 el("p", null, new Date(h.at).toLocaleTimeString("en-GB")));
       li.append(mid, el("span", "pts", h.score + "/100"));
       hl.append(li);
     });
@@ -726,7 +726,7 @@ addEventListener("scroll", () => {
   });
 }, { passive: true });
 
-/* Active nav link, section ke hisaab se */
+/* Highlight the active nav link by section */
 const navMap = new Map();
 document.querySelectorAll(".nav-links a[href^='#']").forEach(a => {
   const sec = document.querySelector(a.getAttribute("href"));
@@ -744,7 +744,7 @@ if ("IntersectionObserver" in window && navMap.size) {
   navMap.forEach((a, sec) => navIO.observe(sec));
 }
 
-/* Tiles par halka 3D tilt (sirf mouse wale device par) */
+/* Subtle 3D tilt on tiles (pointer devices only) */
 if (matchMedia("(pointer:fine)").matches && !REDUCED_MOTION) {
   document.querySelectorAll(".tile").forEach(tile => {
     tile.addEventListener("pointermove", e => {
@@ -770,7 +770,7 @@ $("checkBtn").addEventListener("click", e => {
   setTimeout(() => rip.remove(), 600);
 });
 
-/* Typing ke saath live asal-domain preview (textContent only, koi HTML nahi) */
+/* Live actual-domain preview while typing (textContent only, never HTML) */
 const preview = $("domainPreview");
 let previewTimer = null;
 $("urlInput").addEventListener("input", e => {
@@ -782,14 +782,14 @@ $("urlInput").addEventListener("input", e => {
     let host = null;
     try { host = new URL(/^[a-z][a-z0-9+.-]*:/i.test(v) ? v : "https://" + v).hostname; } catch (err) { host = null; }
     if (!host) { preview.classList.remove("show"); return; }
-    preview.append(el("span", null, "Browser asal me kholega:"), el("b", null, host));
+    preview.append(el("span", null, "Your browser will actually open:"), el("b", null, host));
     preview.classList.add("show");
   }, 180);
 });
 
-/* Placeholder rotation — sirf khaali aur unfocused input par */
+/* Placeholder rotation — only while the input is empty and unfocused */
 const PLACEHOLDERS = ["https://example.com/login", "https://sbi-bank-secure.xyz/verify",
-  "https://bit.ly/3xK9pQz", "https://google.com@nakli-site.com"];
+  "https://bit.ly/3xK9pQz", "https://google.com@evil-site.com"];
 let phIndex = 0;
 if (!REDUCED_MOTION) setInterval(() => {
   const input = $("urlInput");
