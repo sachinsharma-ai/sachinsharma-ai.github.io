@@ -74,3 +74,9 @@ Example enquiry body:
 - Owner: Sachin Sharma
 - City: Jaipur, India
 - Email: sachinsharma3723@gmail.com
+## Dedicated pages + exact return
+
+- `index.html` home, `menu.html`, `about.html`, `order.html`, `contact.html`
+- `sweets/<sweet>.html` — one dedicated page for each of the 12 sweets
+- Internal clicks save exact scroll place, clicked card, menu search/filter and cart in `sessionStorage`; browser Back and the on-page Back button return to the exact previous place.
+- Fast repeat visits: smaller lazy-loaded photos, page prefetch on hover/touch, versioned CSS/JS and `sw.js` cache (stale-while-revalidate).

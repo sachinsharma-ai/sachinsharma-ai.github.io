@@ -37,7 +37,7 @@ app.disable("x-powered-by");
 app.use((req, res, next) => {
   res.setHeader("Content-Security-Policy",
     "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; " +
-    "font-src https://fonts.gstatic.com; img-src 'self' data: https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self'; " +
+    "font-src https://fonts.gstatic.com; img-src 'self' data: https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self'; worker-src 'self'; " +
     "base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "DENY");
@@ -61,11 +61,20 @@ app.use("/api/", (req, res, next) => {
   next();
 });
 
-/* frontend files only — backend code and config are never served */
-const PUBLIC_FILES = { "/": "index.html", "/index.html": "index.html", "/style.css": "style.css", "/script.js": "script.js" };
-app.get(Object.keys(PUBLIC_FILES), (req, res) => {
-  if (PUBLIC_FILES[req.path] === "index.html") res.setHeader("Cache-Control", "no-cache");
-  res.sendFile(path.join(__dirname, PUBLIC_FILES[req.path]));
+/* frontend files only — backend code and config are never served.
+   Dedicated pages: home/menu/about/order/contact + one page per sweet. */
+const PUBLIC_PAGES = new Set(["index.html", "menu.html", "about.html", "order.html", "contact.html"]);
+const PUBLIC_ASSETS = new Set(["style.css", "script.js", "sw.js"]);
+app.get(["/", "/:page.html", "/sweets/:sweet.html", "/style.css", "/script.js", "/sw.js"], (req, res) => {
+  let file = null;
+  if (req.path === "/") file = "index.html";
+  else if (req.params.sweet && SWEET_IDS.has(req.params.sweet)) file = path.join("sweets", req.params.sweet + ".html");
+  else if (req.params.page && PUBLIC_PAGES.has(req.params.page + ".html")) file = req.params.page + ".html";
+  else if (PUBLIC_ASSETS.has(req.path.slice(1))) file = req.path.slice(1);
+  if (!file) return res.status(404).send("Not found.");
+  if (file.endsWith(".html") || file === "sw.js") res.setHeader("Cache-Control", "no-cache");
+  else res.setHeader("Cache-Control", "public, max-age=86400, immutable");
+  res.sendFile(path.join(__dirname, file));
 });
 
 /* ---------- API ---------- */

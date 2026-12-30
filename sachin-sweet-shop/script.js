@@ -39,8 +39,16 @@ const CAT_LABEL = { ghee: "Desi Ghee", milk: "Milk Sweets", dry: "Dry Fruit", be
 
 const $ = (s) => document.querySelector(s);
 const grid = $("#grid"), emptyMsg = $("#empty"), searchBox = $("#search");
-const cart = new Map(); // id -> qty (boxes of 500 g)
-let activeCat = "all";
+const BASE = document.body.dataset.base || "";
+const cart = new Map(); // id -> qty (boxes of 500 g), saved across dedicated pages
+try {
+  const savedCart = JSON.parse(sessionStorage.getItem("jmb-cart-v1") || "[]");
+  if (Array.isArray(savedCart)) savedCart.slice(0, 30).forEach(([id, qty]) => {
+    if (SWEETS.some((x) => x.id === id) && Number.isFinite(qty)) cart.set(id, Math.max(1, Math.min(50, Math.floor(qty))));
+  });
+} catch { /* private mode: cart still works on this page */ }
+let activeCat = sessionStorage.getItem("jmb-menu-cat") || "all";
+if (!["all", "ghee", "milk", "dry", "bengali"].includes(activeCat)) activeCat = "all";
 
 /* ---------- helpers ---------- */
 function cleanText(v, max) {
@@ -58,36 +66,49 @@ function toast(msg) {
 
 /* ---------- menu rendering (textContent only) ---------- */
 function renderMenu() {
-  const q = cleanText(searchBox.value, 60).toLowerCase();
+  if (!grid) return;
+  const q = cleanText(searchBox ? searchBox.value : "", 60).toLowerCase();
+  const limit = Number(grid.dataset.limit) || SWEETS.length;
   grid.replaceChildren();
   let shown = 0;
   SWEETS.forEach((s, i) => {
-    if (activeCat !== "all" && s.cat !== activeCat) return;
+    if (shown >= limit) return;
+    if (searchBox && activeCat !== "all" && s.cat !== activeCat) return;
     if (q && !(s.name + " " + s.desc).toLowerCase().includes(q)) return;
     shown++;
     const card = document.createElement("article");
     card.className = "card";
+    card.id = "sweet-" + s.id;
     card.style.animationDelay = (i % 8) * 60 + "ms";
 
+    const link = document.createElement("a");
+    link.className = "card-link";
+    link.href = BASE + "sweets/" + s.id + ".html";
+    link.dataset.returnId = card.id;
+    link.setAttribute("aria-label", "Open dedicated page for " + s.name);
     const photo = document.createElement("img");
-    photo.className = "card-photo"; photo.src = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(PHOTOS[s.id]) + "?width=640";
-    photo.alt = s.name; photo.loading = "lazy";
+    photo.className = "card-photo"; photo.src = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(PHOTOS[s.id]) + "?width=480";
+    photo.alt = s.name; photo.width = 480; photo.height = 360; photo.decoding = "async";
+    photo.loading = shown <= 4 ? "eager" : "lazy";
+    if (shown <= 2) photo.fetchPriority = "high";
     const glass = document.createElement("span");
     glass.className = "glass"; glass.setAttribute("aria-hidden", "true");
     const tag = document.createElement("span");
     tag.className = "tag"; tag.textContent = CAT_LABEL[s.cat];
     const h = document.createElement("h3"); h.textContent = s.name;
     const d = document.createElement("p"); d.className = "desc"; d.textContent = s.desc;
+    const view = document.createElement("span"); view.className = "view-page"; view.textContent = "Open full page →";
+    link.append(photo, glass, tag, h, d, view);
     const row = document.createElement("div"); row.className = "card-row";
     const price = document.createElement("span"); price.className = "price";
     price.textContent = money(s.price) + " ";
     const small = document.createElement("small"); small.textContent = "/ " + s.unit + " (sample)";
     price.appendChild(small);
     row.append(price, qtyControl(s));
-    card.append(photo, glass, tag, h, d, row);
+    card.append(link, row);
     grid.appendChild(card);
   });
-  emptyMsg.hidden = shown > 0;
+  if (emptyMsg) emptyMsg.hidden = shown > 0;
   attachTilt();
 }
 
@@ -125,17 +146,19 @@ function cartTotals() {
 function setQty(id, qty) {
   qty = Math.max(0, Math.min(50, Math.floor(qty) || 0));
   if (qty === 0) cart.delete(id); else cart.set(id, qty);
-  renderMenu(); renderCart();
+  try { sessionStorage.setItem("jmb-cart-v1", JSON.stringify([...cart.entries()])); } catch { /* ignore */ }
+  renderMenu(); renderCart(); updateDetailNote();
   const s = SWEETS.find((x) => x.id === id);
   if (s && qty > 0) toast(s.name + " added — " + qty + " box (500 g each)");
 }
 function renderCart() {
   const { count, total } = cartTotals();
-  $("#cartCount").textContent = count;
-  $("#cartTotal").textContent = money(total);
+  if ($("#cartCount")) $("#cartCount").textContent = count;
+  if ($("#cartTotal")) $("#cartTotal").textContent = money(total);
   const box = $("#drawerItems");
+  if (!box) return;
   box.replaceChildren();
-  $("#cartEmpty").hidden = count > 0;
+  if ($("#cartEmpty")) $("#cartEmpty").hidden = count > 0;
   cart.forEach((qty, id) => {
     const s = SWEETS.find((x) => x.id === id);
     if (!s) return;
@@ -174,24 +197,25 @@ function setDrawer(open) {
   drawer.setAttribute("aria-hidden", String(!open));
   scrim.hidden = !open;
 }
-$("#cartBtn").addEventListener("click", () => setDrawer(true));
-$("#closeDrawer").addEventListener("click", () => setDrawer(false));
-scrim.addEventListener("click", () => setDrawer(false));
+$("#cartBtn")?.addEventListener("click", () => setDrawer(true));
+$("#closeDrawer")?.addEventListener("click", () => setDrawer(false));
+scrim?.addEventListener("click", () => setDrawer(false));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setDrawer(false); });
-$("#clearCart").addEventListener("click", () => { cart.clear(); renderMenu(); renderCart(); toast("Cart cleared"); });
+$("#clearCart")?.addEventListener("click", () => { cart.clear(); try { sessionStorage.removeItem("jmb-cart-v1"); } catch { /* ignore */ } renderMenu(); renderCart(); updateDetailNote(); toast("Cart cleared"); });
 function whatsappOrder() {
   if (cartTotals().count === 0) { toast("Your cart is empty. Add some sweets first."); return; }
   openWhatsApp(cartMessage());
 }
-$("#waCartBtn").addEventListener("click", whatsappOrder);
-$("#waBtn").addEventListener("click", whatsappOrder);
+$("#waCartBtn")?.addEventListener("click", whatsappOrder);
+$("#waBtn")?.addEventListener("click", whatsappOrder);
 
 /* search + filter */
-searchBox.addEventListener("input", renderMenu);
-$("#chips").addEventListener("click", (e) => {
+searchBox?.addEventListener("input", renderMenu);
+$("#chips")?.addEventListener("click", (e) => {
   const btn = e.target.closest(".chip");
   if (!btn) return;
   activeCat = btn.dataset.cat;
+  try { sessionStorage.setItem("jmb-menu-cat", activeCat); } catch { /* ignore */ }
   document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === btn));
   renderMenu();
 });
@@ -228,7 +252,7 @@ async function sendEnquiry(payload) {
     };
   }
 }
-$("#orderForm").addEventListener("submit", async (e) => {
+$("#orderForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const msg = $("#formMsg");
   if (sending) return; // duplicate-submit guard
@@ -294,20 +318,139 @@ window.addEventListener("scroll", () => {
   const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
   $("#progress").style.width = (p * 100) + "%";
 }, { passive: true });
-const navIO = new IntersectionObserver((entries) => {
-  entries.forEach((en) => {
-    if (!en.isIntersecting) return;
-    document.querySelectorAll(".nav-links a").forEach((a) =>
-      a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
-  });
-}, { rootMargin: "-40% 0px -55% 0px" });
-["menu", "about", "order", "contact"].forEach((id) => {
-  const el = document.getElementById(id);
-  if (el) navIO.observe(el);
+const pageKey = document.body.dataset.page;
+document.querySelectorAll(".nav-links a").forEach((a) => {
+  const active = a.dataset.nav === pageKey || (pageKey === "sweet" && a.dataset.nav === "menu");
+  a.classList.toggle("active", active);
+  if (active) a.setAttribute("aria-current", "page");
 });
 
+if (searchBox) {
+  searchBox.value = sessionStorage.getItem("jmb-menu-search") || "";
+  searchBox.addEventListener("input", () => {
+    try { sessionStorage.setItem("jmb-menu-search", cleanText(searchBox.value, 60)); } catch { /* ignore */ }
+  });
+  document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === activeCat));
+}
 renderMenu();
 renderCart();
+
+
+/* ---------- dedicated sweet page controls ---------- */
+let detailQty = 1;
+function updateDetailNote() {
+  const note = $("#detailCartNote");
+  const id = document.body.dataset.sweet;
+  if (!note || !id) return;
+  const qty = cart.get(id) || 0;
+  note.textContent = qty
+    ? "This sweet is in your cart: " + qty + " box (500 g each). Cart stays saved across pages."
+    : "Your cart stays saved while you move between pages.";
+}
+(function setupDetailPage() {
+  const id = document.body.dataset.sweet;
+  if (!id) return;
+  const sweet = SWEETS.find((x) => x.id === id);
+  const qtyEl = $("#detailQty");
+  const showQty = () => { if (qtyEl) qtyEl.textContent = detailQty; };
+  $("#detailMinus")?.addEventListener("click", () => { detailQty = Math.max(1, detailQty - 1); showQty(); });
+  $("#detailPlus")?.addEventListener("click", () => { detailQty = Math.min(50, detailQty + 1); showQty(); });
+  $("#detailAdd")?.addEventListener("click", () => {
+    setQty(id, Math.min(50, (cart.get(id) || 0) + detailQty));
+    setDrawer(true);
+  });
+  $("#detailWhatsApp")?.addEventListener("click", () => {
+    if (!sweet) return;
+    openWhatsApp([
+      "Hello Jodhpur Misthan Bhandar, I would like to order:",
+      "- " + sweet.name + " × " + detailQty + " box (500 g)",
+      "Sample total: " + money(Math.round(sweet.price / 2) * detailQty),
+      "Please confirm price and delivery time. Thank you!"
+    ].join("\n"));
+  });
+  showQty();
+  updateDetailNote();
+})();
+
+/* ---------- exact previous-place return ----------
+   Every internal page click saves this page's exact scroll position,
+   clicked card/link and the time slot when it was left. Browser Back
+   and the on-page Back button return to that same place, not the top. */
+(function exactReturn() {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const pageId = location.pathname + location.search;
+  const scrollKey = "jmb-scroll:" + pageId;
+  let restoreCancelled = false;
+  ["wheel", "touchstart", "keydown"].forEach((eventName) =>
+    window.addEventListener(eventName, () => { restoreCancelled = true; }, { once: true, passive: true }));
+
+  function savePlace(clicked) {
+    try {
+      sessionStorage.setItem(scrollKey, JSON.stringify({
+        x: window.scrollX,
+        y: window.scrollY,
+        returnId: clicked?.dataset?.returnId || clicked?.id || "",
+        leftAt: new Date().toISOString(),
+        page: pageId
+      }));
+      sessionStorage.setItem("jmb-last-page", pageId);
+    } catch { /* private mode */ }
+  }
+  function restorePlace() {
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(scrollKey) || "null"); } catch { /* ignore */ }
+    if (!saved || !Number.isFinite(saved.y)) return;
+    const apply = () => {
+      if (restoreCancelled) return;
+      window.scrollTo({ left: saved.x || 0, top: saved.y, behavior: "auto" });
+      if (saved.returnId) {
+        const el = document.getElementById(saved.returnId);
+        const focusable = el?.querySelector("a,button") || el;
+        focusable?.focus?.({ preventScroll: true });
+      }
+    };
+    requestAnimationFrame(apply);
+    setTimeout(apply, 80);
+    setTimeout(apply, 350); // after photos/fonts settle, keep exact place
+  }
+
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { savePlace(document.activeElement); ticking = false; });
+  }, { passive: true });
+  window.addEventListener("pagehide", () => savePlace(document.activeElement));
+  window.addEventListener("pageshow", restorePlace);
+  window.addEventListener("popstate", restorePlace);
+
+  document.addEventListener("click", (event) => {
+    const back = event.target.closest("[data-back]");
+    if (back) {
+      savePlace(back);
+      const cameFromSite = document.referrer && new URL(document.referrer).origin === location.origin;
+      if (cameFromSite && history.length > 1) history.back();
+      else location.href = back.dataset.fallback || (BASE + "menu.html");
+      return;
+    }
+    const link = event.target.closest("a[href]");
+    if (!link || link.target === "_blank") return;
+    let url;
+    try { url = new URL(link.href, location.href); } catch { return; }
+    if (url.origin !== location.origin) return;
+    if (url.pathname === location.pathname && url.hash) return;
+    savePlace(link);
+    try {
+      sessionStorage.setItem("jmb-return-to", JSON.stringify({
+        from: pageId,
+        to: url.pathname + url.search,
+        leftAt: new Date().toISOString()
+      }));
+    } catch { /* ignore */ }
+  });
+
+  restorePlace();
+})();
 
 /* ---------- advanced effects: magnetic buttons + hero parallax (desktop, motion-safe) ---------- */
 (function () {
@@ -333,5 +476,37 @@ renderCart();
         ticking = false;
       });
     }, { passive: true });
+  }
+})();
+
+
+/* ---------- fast repeat visits: prefetch + offline-style cache ---------- */
+(function fastNavigation() {
+  const prefetched = new Set();
+  function prefetch(url) {
+    if (prefetched.has(url) || (navigator.connection && navigator.connection.saveData)) return;
+    prefetched.add(url);
+    const link = document.createElement("link");
+    link.rel = "prefetch";
+    link.href = url;
+    link.as = "document";
+    document.head.appendChild(link);
+  }
+  document.addEventListener("pointerover", (event) => {
+    const a = event.target.closest("a[href]");
+    if (!a) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin === location.origin && url.pathname.endsWith(".html")) prefetch(url.href);
+  }, { passive: true });
+  document.addEventListener("touchstart", (event) => {
+    const a = event.target.closest("a[href]");
+    if (!a) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin === location.origin && url.pathname.endsWith(".html")) prefetch(url.href);
+  }, { passive: true });
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE || "./" }).catch(() => {});
+    });
   }
 })();
