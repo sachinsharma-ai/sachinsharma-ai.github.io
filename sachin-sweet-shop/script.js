@@ -73,7 +73,7 @@ function renderMenu() {
     link.dataset.returnId = card.id;
     link.setAttribute("aria-label", "Open dedicated page for " + s.name);
     const photo = document.createElement("img");
-    photo.className = "card-photo"; photo.src = BASE + "images/" + s.id + ".svg?v=20261230-4";
+    photo.className = "card-photo"; photo.src = BASE + "images/" + s.id + ".svg?v=20261230-5";
     photo.alt = s.name; photo.width = 480; photo.height = 360; photo.decoding = "async";
     photo.loading = shown <= 4 ? "eager" : "lazy";
     if (shown <= 2) photo.fetchPriority = "high";
@@ -84,12 +84,23 @@ function renderMenu() {
     const h = document.createElement("h3"); h.textContent = s.name;
     const d = document.createElement("p"); d.className = "desc"; d.textContent = s.desc;
     const view = document.createElement("span"); view.className = "view-page"; view.textContent = "Open full page →";
-    link.append(photo, glass, tag, h, d, view);
+    const badge = document.createElement("span"); badge.className = "card-badge";
+    badge.textContent = i < 4 ? "Bestseller" : "Fresh Daily";
+    const mrp = Math.round(s.price * 1.25 / 10) * 10;
+    const off = document.createElement("span"); off.className = "card-off";
+    off.textContent = Math.round((1 - s.price / mrp) * 100) + "% OFF*";
+    const veg = document.createElement("span"); veg.className = "veg-dot"; veg.title = "Pure veg";
+    h.prepend(veg);
+    link.append(photo, glass, badge, off, tag, h, d, view);
     const row = document.createElement("div"); row.className = "card-row";
-    const price = document.createElement("span"); price.className = "price";
-    price.textContent = money(s.price) + " ";
-    const small = document.createElement("small"); small.textContent = "/ " + s.unit + " (sample)";
-    price.appendChild(small);
+    const price = document.createElement("span"); price.className = "price price-block";
+    const mrpEl = document.createElement("span"); mrpEl.className = "mrp";
+    mrpEl.textContent = money(Math.round(s.price * 1.25 / 10) * 10);
+    const now = document.createElement("span"); now.textContent = money(s.price);
+    const small = document.createElement("small"); small.textContent = " / " + s.unit + " (sample)";
+    const note = document.createElement("span"); note.className = "box-note";
+    note.textContent = "500 g box " + money(Math.round(s.price / 2));
+    price.append(mrpEl, now, small, note);
     row.append(price, qtyControl(s));
     card.append(link, row);
     grid.appendChild(card);
@@ -498,7 +509,7 @@ function updateDetailNote() {
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register(BASE + "sw.js?v=20261230-4", { scope: BASE || "./", updateViaCache: "none" })
+      navigator.serviceWorker.register(BASE + "sw.js?v=20261230-5", { scope: BASE || "./", updateViaCache: "none" })
         .then((registration) => registration.update())
         .catch(() => {});
     });
@@ -511,3 +522,6 @@ document.querySelectorAll("[data-cat-tile]").forEach((tile) => {
     try { sessionStorage.setItem("jmb-menu-cat", tile.dataset.catTile); } catch { /* ignore */ }
   });
 });
+
+const mobileCartBtn = document.getElementById("mobileCartBtn");
+if (mobileCartBtn) mobileCartBtn.addEventListener("click", () => { const b = document.getElementById("cartBtn"); if (b) b.click(); });

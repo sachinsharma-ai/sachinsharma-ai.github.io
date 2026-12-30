@@ -1,9 +1,9 @@
 "use strict";
 /* Fresh design first: pages/CSS/JS come from network when online; local sweet photos are cached. */
-const VERSION = "jmb-20261230-4";
-const CORE = ["./", "./index.html", "./menu.html", "./about.html", "./order.html", "./contact.html", "./style.css?v=20261230-4", "./script.js?v=20261230-4"];
+const VERSION = "jmb-20261230-5";
+const CORE = ["./", "./index.html", "./menu.html", "./about.html", "./order.html", "./contact.html", "./style.css?v=20261230-5", "./script.js?v=20261230-5"];
 const IMAGES = ["motichoor-laddu", "besan-laddu", "kaju-katli", "milk-barfi", "coconut-barfi", "gulab-jamun", "rasgulla", "rasmalai", "jalebi", "imarti", "pista-roll", "anjeer-roll"]
-  .map((id) => "./images/" + id + ".svg?v=20261230-4");
+  .map((id) => "./images/" + id + ".svg?v=20261230-5");
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(VERSION).then(async (cache) => {
     await cache.addAll(CORE);
