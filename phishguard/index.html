@@ -14,134 +14,221 @@
 <style>
 :root{
   --bg:#070c18; --bg2:#0a1122; --panel:#0e1730; --panel2:#0b1327; --ink:#e8edf7; --muted:#93a2c0;
-  --line:#1e2c4f; --accent:#2dd4bf; --accent-ink:#04211c; --accent-soft:#0c2b28;
+  --line:#1e2c4f; --accent:#2dd4bf; --accent2:#38bdf8; --accent-ink:#04211c; --accent-soft:#0c2b28;
   --amber:#f5b04c; --amber-soft:#2c2110; --red:#ff7a6e; --red-soft:#331714;
   --green:#5fd68f; --green-soft:#10281a; --mono-bg:#05090f; --mono-ink:#a7e8d8;
-  --shadow:0 18px 44px rgba(0,0,0,.5); --radius:16px;
+  --shadow:0 18px 44px rgba(0,0,0,.5); --shadow-sm:0 8px 24px rgba(0,0,0,.35);
+  --radius:16px; --radius-sm:12px;
+  --space-xs:8px; --space-sm:14px; --space-md:22px; --space-lg:34px; --space-xl:52px;
+  --ease:cubic-bezier(.22,.9,.28,1);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{
-  margin:0; font-family:"IBM Plex Sans",system-ui,sans-serif; color:var(--ink);
+  margin:0; min-height:100vh; overflow-x:hidden;
+  font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif; color:var(--ink); line-height:1.55;
   background:
     radial-gradient(900px 480px at 85% -10%, rgba(45,212,191,.14), transparent 60%),
     radial-gradient(700px 420px at -10% 20%, rgba(56,120,255,.12), transparent 60%),
     linear-gradient(rgba(45,212,191,.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(45,212,191,.05) 1px, transparent 1px),
-    var(--bg);
+    linear-gradient(180deg,var(--bg),var(--bg2));
   background-size:auto,auto,56px 56px,56px 56px,auto;
+  background-attachment:fixed;
   padding-bottom:max(env(safe-area-inset-bottom,0px),24px);
 }
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+::selection{background:rgba(45,212,191,.35);color:#fff}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
 a{color:var(--accent)}
 button{font:inherit;cursor:pointer}
-button,input{min-height:46px}
+button,input{min-height:48px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+p{text-wrap:pretty}
 
-nav{position:sticky;top:0;z-index:40;background:rgba(7,12,24,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.12rem;color:var(--ink);text-decoration:none}
-.brand svg{flex:none}
-.nav-links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem}
-.nav-links a:hover{color:var(--accent)}
+/* scroll progress (JS driven width) */
+.progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px rgba(45,212,191,.7)}
 
-.hero{padding:56px 0 10px;position:relative}
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:40;background:rgba(7,12,24,.82);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+nav.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:var(--space-md);
+  min-height:64px;padding-block:10px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1.12rem;
+  color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand svg{flex:none;transition:transform .35s var(--ease)}
+.brand:hover svg{transform:rotate(-8deg) scale(1.08)}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;padding:8px 14px;border-radius:999px;
+  transition:color .25s var(--ease),background .25s var(--ease),transform .25s var(--ease)}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);background:rgba(45,212,191,.1);transform:translateY(-1px)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:var(--space-xl) 0 var(--space-sm);text-align:left}
 .spotlight{position:absolute;inset:-40px -20px auto;height:340px;pointer-events:none;
-  background:radial-gradient(520px 240px at var(--mx,70%) var(--my,30%), rgba(45,212,191,.16), transparent 65%);
-  transition:background .12s linear}
-.glass{background:linear-gradient(180deg,rgba(20,32,60,.72),rgba(11,19,39,.82));backdrop-filter:blur(14px)}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}}
-.tile{transition:transform .18s ease,border-color .18s ease}
-.tile:hover{transform:translateY(-4px) rotateX(2deg);border-color:rgba(45,212,191,.45)}
-.kicker{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-h1{font-size:clamp(2rem,5.2vw,3.2rem);line-height:1.08;margin:12px 0 14px;letter-spacing:-.02em}
-h1 .hl{color:var(--accent)}
-.lede{color:var(--muted);font-size:1.08rem;max-width:640px;margin:0 0 8px}
+  background:radial-gradient(520px 240px at var(--mx,70%) var(--my,30%), rgba(45,212,191,.16), transparent 65%)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:"IBM Plex Mono",monospace;
+  font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.kicker::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
+h1{font-size:clamp(2rem,5.2vw,3.2rem);margin:14px 0;letter-spacing:-.02em;max-width:16ch}
+h1 .hl{background:linear-gradient(92deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:1.08rem;max-width:640px;margin:0}
+.fade-up{animation:fadeUp .7s var(--ease) both}
+.fade-up.d1{animation-delay:.08s}.fade-up.d2{animation-delay:.16s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
-.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;margin:26px 0}
-label{display:block;font-weight:600;margin-bottom:8px}
-.input-row{display:flex;gap:10px;flex-wrap:wrap}
-.input-row input{
-  flex:1 1 320px;background:var(--mono-bg);border:1px solid var(--line);border-radius:12px;
-  color:var(--ink);padding:0 16px;font-family:"IBM Plex Mono",monospace;font-size:.98rem;
-}
+/* ---------- cards / checker ---------- */
+.card{position:relative;background:linear-gradient(180deg,var(--panel),var(--panel2));
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:clamp(20px,3.5vw,30px);margin-block:var(--space-md)}
+.glass{background:linear-gradient(160deg,rgba(24,38,70,.78),rgba(11,19,39,.86));
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:1px;border-radius:var(--radius) var(--radius) 0 0;
+  background:linear-gradient(90deg,transparent,rgba(45,212,191,.55),transparent)}
+label{display:block;font-weight:600;margin-bottom:10px}
+.input-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:stretch}
+.input-row input{width:100%;min-width:0;background:var(--mono-bg);border:1px solid var(--line);
+  border-radius:var(--radius-sm);color:var(--ink);padding:0 16px;
+  font-family:"IBM Plex Mono",monospace;font-size:.98rem;
+  transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
 .input-row input::placeholder{color:#5d6d8f}
-.btn{
-  background:var(--accent);color:var(--accent-ink);border:none;border-radius:12px;
-  padding:0 26px;font-weight:700;font-size:1rem;transition:transform .15s ease, box-shadow .15s ease;
-}
-.btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(45,212,191,.28)}
+.input-row input:focus{outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(45,212,191,.22),0 0 24px rgba(45,212,191,.12)}
+.domain-preview{display:none;align-items:center;gap:8px;margin-top:12px;font-family:"IBM Plex Mono",monospace;
+  font-size:.88rem;color:var(--muted)}
+.domain-preview.show{display:flex;animation:fadeUp .35s var(--ease) both}
+.domain-preview b{color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.btn{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--accent),#25b8a6);
+  color:var(--accent-ink);border:none;border-radius:var(--radius-sm);padding:0 28px;
+  font-weight:700;font-size:1rem;white-space:nowrap;
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease),opacity .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(45,212,191,.32)}
+.btn:active{transform:translateY(0) scale(.98)}
 .btn[disabled]{opacity:.55;cursor:wait;transform:none;box-shadow:none}
-.samples{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.btn .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);
+  transform:scale(0);animation:ripple .55s var(--ease) forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(2.6);opacity:0}}
+.samples{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
 .samples span{color:var(--muted);font-size:.9rem}
-.chip{
-  background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;
+.chip{background:rgba(14,23,48,.6);border:1px solid var(--line);color:var(--ink);border-radius:999px;
   padding:8px 16px;min-height:40px;font-size:.92rem;
-}
-.chip:hover{border-color:var(--accent);color:var(--accent)}
-.hint{color:var(--muted);font-size:.88rem;margin-top:14px}
+  transition:border-color .25s var(--ease),color .25s var(--ease),transform .25s var(--ease),background .25s}
+.chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.chip:active{transform:scale(.97)}
+.hint{color:var(--muted);font-size:.88rem;margin:16px 0 0}
 
+/* ---------- result ---------- */
 .result{display:none}
-.result.show{display:block}
-.result-top{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
-.ring{position:relative;width:148px;height:148px;flex:none}
-.ring svg{transform:rotate(-90deg)}
-.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring .num b{font-size:2.3rem;line-height:1}
+.result.show{display:block;animation:fadeUp .55s var(--ease) both}
+.result-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,34px);align-items:center}
+.ring{position:relative;width:148px;height:148px;justify-self:center;filter:drop-shadow(0 10px 24px rgba(0,0,0,.4))}
+.ring svg{transform:rotate(-90deg);display:block}
+.ring circle{transition:stroke .4s var(--ease)}
+#ringArc{transition:stroke-dashoffset .9s var(--ease),stroke .4s var(--ease)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ring .num b{font-size:2.3rem;line-height:1;font-variant-numeric:tabular-nums}
 .ring .num small{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em}
-.verdict{flex:1 1 300px;min-width:260px}
+.verdict{min-width:0}
 .band{display:inline-block;padding:5px 14px;border-radius:999px;font-weight:700;font-size:.9rem;margin-bottom:10px}
 .band.safe{background:var(--green-soft);color:var(--green)}
 .band.warn{background:var(--amber-soft);color:var(--amber)}
-.band.danger{background:var(--red-soft);color:var(--red)}
+.band.danger{background:var(--red-soft);color:var(--red);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,122,110,.35)}50%{box-shadow:0 0 0 7px rgba(255,122,110,0)}}
 .verdict h2{margin:0 0 8px;font-size:1.5rem}
-.verdict p{color:var(--muted);margin:0}
-.domain-card{margin-top:22px;background:var(--mono-bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-family:"IBM Plex Mono",monospace;font-size:.94rem;overflow-wrap:anywhere}
-.domain-card .row{display:flex;gap:12px;flex-wrap:wrap;padding:3px 0}
-.domain-card .k{color:var(--muted);min-width:128px}
-.flags{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
-.flags li{display:flex;gap:14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.flags .sev{flex:none;width:10px;border-radius:6px}
-.flags .sev.high{background:var(--red)}
-.flags .sev.med{background:var(--amber)}
-.flags .sev.low{background:var(--accent)}
+.verdict p{color:var(--muted);margin:0;max-width:58ch}
+.domain-card{margin-top:var(--space-md);background:var(--mono-bg);border:1px solid var(--line);
+  border-radius:var(--radius-sm);padding:16px 18px;font-family:"IBM Plex Mono",monospace;font-size:.94rem}
+.domain-card .row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;padding:5px 0;align-items:baseline}
+.domain-card .row + .row{border-top:1px dashed rgba(30,44,79,.7)}
+.domain-card .k{color:var(--muted)}
+.domain-card .row span:last-child{overflow-wrap:anywhere}
+.flags{margin:var(--space-md) 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.flags li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:14px;align-items:stretch;
+  background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;
+  animation:flagIn .5s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms);
+  transition:border-color .25s var(--ease),transform .25s var(--ease)}
+.flags li:hover{border-color:rgba(45,212,191,.4);transform:translateX(3px)}
+@keyframes flagIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.flags .sev{border-radius:6px}
+.flags .sev.high{background:linear-gradient(180deg,var(--red),#c94a3f)}
+.flags .sev.med{background:linear-gradient(180deg,var(--amber),#c07f24)}
+.flags .sev.low{background:linear-gradient(180deg,var(--accent),#1d9484)}
 .flags b{display:block;margin-bottom:3px}
 .flags p{margin:0;color:var(--muted);font-size:.94rem}
-.flags .pts{margin-left:auto;flex:none;font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.85rem}
-.clean{margin-top:22px;background:var(--green-soft);border:1px solid rgba(95,214,143,.35);color:var(--green);border-radius:12px;padding:16px 18px;font-weight:600}
-.steps{margin-top:22px}
+.flags .pts{align-self:start;font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.85rem;
+  background:rgba(5,9,15,.6);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.clean{margin-top:var(--space-md);background:var(--green-soft);border:1px solid rgba(95,214,143,.35);
+  color:var(--green);border-radius:var(--radius-sm);padding:16px 18px;font-weight:600}
+.steps{margin-top:var(--space-md)}
 .steps h3{margin:0 0 10px;font-size:1.05rem}
 .steps ol{margin:0;padding-left:22px;color:var(--muted);display:grid;gap:6px}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:26px 0}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.tile h3{margin:0 0 8px;font-size:1.02rem}
+/* ---------- checks grid / tiles ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));
+  gap:16px;margin-block:var(--space-md);align-items:stretch}
+.tile{display:flex;flex-direction:column;gap:8px;height:100%;
+  background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+  border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);
+  transform-style:preserve-3d;will-change:transform;
+  transition:transform .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease)}
+.tile:hover{border-color:rgba(45,212,191,.45);box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.tile h3{margin:0;font-size:1.02rem}
 .tile p{margin:0;color:var(--muted);font-size:.94rem}
-.tile .tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.tile .tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;
+  color:var(--accent);text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.reveal.in{opacity:1;transform:none}
 
-.api{background:var(--mono-bg);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:26px 0;overflow-x:auto}
-.api h3{margin:0 0 6px}
-.api p{color:var(--muted);margin:0 0 14px;font-size:.94rem}
-.api pre{margin:0;color:var(--mono-ink);font-family:"IBM Plex Mono",monospace;font-size:.86rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+/* ---------- history + api ---------- */
+#historyCard h3,.api h3{margin:0 0 6px}
+#historyCard p,.api p{color:var(--muted);margin:0 0 14px;font-size:.94rem}
+#historyList{margin:0}
+.api{background:var(--mono-bg);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(18px,3vw,24px);margin-block:var(--space-md);box-shadow:var(--shadow-sm);overflow-x:auto}
+.api pre{margin:0;color:var(--mono-ink);font-family:"IBM Plex Mono",monospace;font-size:.86rem;
+  line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 
-footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 10px;color:var(--muted);font-size:.92rem}
-footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-footer .right{margin-left:auto}
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);margin-top:var(--space-xl);padding:26px 0 10px;
+  color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ---------- responsive ---------- */
+@media (max-width:760px){
+  .hero{padding-top:var(--space-lg)}
+  .result-top{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .verdict{text-align:center}
+  .verdict p{margin-inline:auto}
+  .domain-card .row{grid-template-columns:1fr;gap:2px;padding:7px 0}
+}
 @media (max-width:560px){
-  .card{padding:20px}
+  .wrap{width:calc(100% - 32px)}
+  .nav-in{justify-content:center;text-align:center}
+  .nav-links{margin-left:0;justify-content:center}
+  .input-row{grid-template-columns:1fr}
   .btn{width:100%}
-  .result-top{justify-content:center;text-align:center}
-  .verdict{text-align:left}
+  .samples{justify-content:flex-start}
+  .flags li{grid-template-columns:8px minmax(0,1fr);gap:12px}
+  .flags .pts{grid-column:2;justify-self:start}
+  footer .wrap{justify-content:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
-<nav>
+<div class="progress" id="scrollProgress" aria-hidden="true"></div>
+<nav id="topNav">
   <div class="wrap nav-in">
     <a class="brand" href="#">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" stroke="#2dd4bf" stroke-width="1.8"/><path d="M8.5 12l2.4 2.4L15.5 9.8" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -159,9 +246,9 @@ footer .right{margin-left:auto}
 <main class="wrap">
   <section class="hero" id="hero">
     <div class="spotlight" aria-hidden="true"></div>
-    <div class="kicker">AI Security · Portfolio Project</div>
-    <h1>Link asli hai ya <span class="hl">dhokha</span>?<br>Click karne se pehle check karo.</h1>
-    <p class="lede">PhishGuard kisi bhi link ko phishing ke nishano ke liye jaanchta hai — nakli brand domain, @ wala trick, IP link, short link, punycode — aur 0–100 risk score deta hai, har wajah saaf shabdon me.</p>
+    <div class="kicker fade-up">AI Security · Portfolio Project</div>
+    <h1 class="fade-up d1">Link asli hai ya <span class="hl">dhokha</span>?<br>Click karne se pehle check karo.</h1>
+    <p class="lede fade-up d2">PhishGuard kisi bhi link ko phishing ke nishano ke liye jaanchta hai — nakli brand domain, @ wala trick, IP link, short link, punycode — aur 0–100 risk score deta hai, har wajah saaf shabdon me.</p>
   </section>
 
   <section class="card glass" id="checker">
@@ -170,6 +257,7 @@ footer .right{margin-left:auto}
       <input id="urlInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="2048" placeholder="https://example.com/login">
       <button class="btn" id="checkBtn" type="button">Check karo</button>
     </div>
+    <p class="domain-preview" id="domainPreview" aria-live="polite"></p>
     <div class="samples">
       <span>Try karo:</span>
       <button class="chip" type="button" data-sample="https://sbi-bank-secure.xyz/login-verify">Nakli bank link</button>
@@ -216,9 +304,9 @@ footer .right{margin-left:auto}
   </section>
 
   <section class="card" id="historyCard" hidden>
-    <h3 style="margin:0 0 6px">Is session ke checks</h3>
-    <p style="color:var(--muted);margin:0 0 14px;font-size:.94rem">Audit log — sirf is tab me rehta hai, kahin save nahi hota. Page band karte hi mit jata hai.</p>
-    <ul class="flags" id="historyList" style="margin:0"></ul>
+    <h3>Is session ke checks</h3>
+    <p>Audit log — sirf is tab me rehta hai, kahin save nahi hota. Page band karte hi mit jata hai.</p>
+    <ul class="flags" id="historyList"></ul>
   </section>
 
   <section class="api" id="api">
@@ -468,6 +556,31 @@ function el(tag, cls, text) {
   return n;
 }
 
+/* JS design: score number count-up + ring, ek saath ease-out animation */
+const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let scoreAnim = null;
+function animateScore(target, color) {
+  const num = $("scoreNum"), arc = $("ringArc");
+  arc.style.stroke = color;
+  if (scoreAnim) cancelAnimationFrame(scoreAnim);
+  if (REDUCED_MOTION) {
+    num.textContent = target;
+    arc.style.strokeDashoffset = String(402 - (402 * target) / 100);
+    return;
+  }
+  const from = parseInt(num.textContent, 10) || 0;
+  const start = performance.now(), dur = 850;
+  const tick = now => {
+    const t = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - t, 3); /* easeOutCubic */
+    const val = Math.round(from + (target - from) * eased);
+    num.textContent = val;
+    arc.style.strokeDashoffset = String(402 - (402 * val) / 100);
+    if (t < 1) scoreAnim = requestAnimationFrame(tick);
+  };
+  scoreAnim = requestAnimationFrame(tick);
+}
+
 let checkInFlight = false; /* duplicate request rokna (performance checklist) */
 async function runCheck() {
   if (checkInFlight) return;
@@ -487,6 +600,7 @@ async function runCheck() {
   const box = $("result");
   if (!res.ok) {
     box.classList.add("show");
+    if (scoreAnim) cancelAnimationFrame(scoreAnim);
     $("scoreNum").textContent = "–";
     $("ringArc").style.strokeDashoffset = 402;
     const badge = $("bandBadge");
@@ -504,12 +618,10 @@ async function runCheck() {
   }
 
   const ui = BAND_UI[res.band];
+  box.classList.remove("show");
+  void box.offsetWidth; /* entrance animation dobara chalane ke liye reflow */
   box.classList.add("show");
-  $("scoreNum").textContent = res.score;
-  const arc = $("ringArc");
-  arc.style.stroke = ui.color;
-  arc.style.transition = "stroke-dashoffset .7s ease";
-  arc.style.strokeDashoffset = String(402 - (402 * res.score) / 100);
+  animateScore(res.score, ui.color);
   const badge = $("bandBadge");
   badge.className = "band " + res.band;
   badge.textContent = ui.label;
@@ -532,14 +644,15 @@ async function runCheck() {
 
   const list = $("flagsList");
   list.replaceChildren();
-  for (const f of res.flags) {
+  res.flags.forEach((f, i) => {
     const li = el("li");
+    li.style.setProperty("--i", i);
     li.append(el("span", "sev " + f.severity));
     const mid = el("div");
     mid.append(el("b", null, f.title), el("p", null, f.reason));
     li.append(mid, el("span", "pts", "+" + f.points));
     list.append(li);
-  }
+  });
   $("cleanBox").hidden = res.flags.length > 0;
 
   const stepsBox = $("stepsBox");
@@ -560,15 +673,16 @@ async function runCheck() {
     $("historyCard").hidden = false;
     const hl = $("historyList");
     hl.replaceChildren();
-    for (const h of [...hist].reverse()) {
+    [...hist].reverse().forEach((h, i) => {
       const li = el("li");
+      li.style.setProperty("--i", i);
       li.append(el("span", "sev " + (h.band === "danger" ? "high" : h.band === "warn" ? "med" : "low")));
       const mid = el("div");
       mid.append(el("b", null, h.domain || "(website wali link nahi)"),
                  el("p", null, new Date(h.at).toLocaleTimeString("en-IN")));
       li.append(mid, el("span", "pts", h.score + "/100"));
       hl.append(li);
-    }
+    });
   }
 
   box.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -596,6 +710,94 @@ if ("IntersectionObserver" in window) {
   }, { threshold: 0.12 });
   revealEls.forEach(n => { n.classList.add("reveal"); io.observe(n); });
 }
+
+/* ============ JS design / interaction layer ============ */
+/* Scroll progress bar + nav shadow */
+const progressBar = $("scrollProgress"), topNav = $("topNav");
+let scrollTicking = false;
+addEventListener("scroll", () => {
+  if (scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(() => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progressBar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+    topNav.classList.toggle("scrolled", scrollY > 8);
+    scrollTicking = false;
+  });
+}, { passive: true });
+
+/* Active nav link, section ke hisaab se */
+const navMap = new Map();
+document.querySelectorAll(".nav-links a[href^='#']").forEach(a => {
+  const sec = document.querySelector(a.getAttribute("href"));
+  if (sec) navMap.set(sec, a);
+});
+if ("IntersectionObserver" in window && navMap.size) {
+  const navIO = new IntersectionObserver(entries => {
+    for (const en of entries) {
+      if (en.isIntersecting) {
+        navMap.forEach(a => a.classList.remove("active"));
+        navMap.get(en.target).classList.add("active");
+      }
+    }
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  navMap.forEach((a, sec) => navIO.observe(sec));
+}
+
+/* Tiles par halka 3D tilt (sirf mouse wale device par) */
+if (matchMedia("(pointer:fine)").matches && !REDUCED_MOTION) {
+  document.querySelectorAll(".tile").forEach(tile => {
+    tile.addEventListener("pointermove", e => {
+      const r = tile.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      tile.style.transform = "perspective(700px) rotateX(" + (-y * 6) + "deg) rotateY(" + (x * 6) + "deg) translateY(-4px)";
+    });
+    tile.addEventListener("pointerleave", () => { tile.style.transform = ""; });
+  });
+}
+
+/* Check button ripple */
+$("checkBtn").addEventListener("click", e => {
+  if (REDUCED_MOTION) return;
+  const btn = e.currentTarget, r = btn.getBoundingClientRect();
+  const size = Math.max(r.width, r.height);
+  const rip = el("span", "ripple");
+  rip.style.width = rip.style.height = size + "px";
+  rip.style.left = (e.clientX - r.left - size / 2) + "px";
+  rip.style.top = (e.clientY - r.top - size / 2) + "px";
+  btn.append(rip);
+  setTimeout(() => rip.remove(), 600);
+});
+
+/* Typing ke saath live asal-domain preview (textContent only, koi HTML nahi) */
+const preview = $("domainPreview");
+let previewTimer = null;
+$("urlInput").addEventListener("input", e => {
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(() => {
+    const v = e.target.value.trim();
+    preview.replaceChildren();
+    if (!v) { preview.classList.remove("show"); return; }
+    let host = null;
+    try { host = new URL(/^[a-z][a-z0-9+.-]*:/i.test(v) ? v : "https://" + v).hostname; } catch (err) { host = null; }
+    if (!host) { preview.classList.remove("show"); return; }
+    preview.append(el("span", null, "Browser asal me kholega:"), el("b", null, host));
+    preview.classList.add("show");
+  }, 180);
+});
+
+/* Placeholder rotation — sirf khaali aur unfocused input par */
+const PLACEHOLDERS = ["https://example.com/login", "https://sbi-bank-secure.xyz/verify",
+  "https://bit.ly/3xK9pQz", "https://google.com@nakli-site.com"];
+let phIndex = 0;
+if (!REDUCED_MOTION) setInterval(() => {
+  const input = $("urlInput");
+  if (document.activeElement !== input && !input.value) {
+    phIndex = (phIndex + 1) % PLACEHOLDERS.length;
+    input.placeholder = PLACEHOLDERS[phIndex];
+  }
+}, 3200);
 </script>
 </body>
 </html>
