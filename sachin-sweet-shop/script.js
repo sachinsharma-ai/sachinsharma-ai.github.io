@@ -19,7 +19,23 @@ const SWEETS = [
   { id: "jalebi", name: "Jalebi", cat: "ghee", price: 320, unit: "kg", desc: "Crisp, juicy jalebi, best eaten hot." },
   { id: "imarti", name: "Imarti", cat: "ghee", price: 340, unit: "kg", desc: "Flower-shaped urad dal sweet, crisp outside, juicy inside." },
   { id: "pista-roll", name: "Pista Roll", cat: "dry", price: 1050, unit: "kg", desc: "Pistachio roll with a cashew centre. Rich and festive." },
-  { id: "anjeer-roll", name: "Anjeer Roll", cat: "dry", price: 980, unit: "kg", desc: "Fig and dry-fruit roll, no added sugar sweetness." }
+  { id: "anjeer-roll", name: "Anjeer Roll", cat: "dry", price: 980, unit: "kg", desc: "Fig and dry-fruit roll, no added sugar sweetness." },
+  { id: "ghewar", name: "Ghewar", cat: "ghee", price: 560, unit: "kg", desc: "Crisp honeycomb ghewar with rabri, pista and saffron." },
+  { id: "balushahi", name: "Balushahi", cat: "ghee", price: 360, unit: "kg", desc: "Flaky, soft balushahi soaked in light sugar syrup." },
+  { id: "sandesh", name: "Sandesh", cat: "bengali", price: 480, unit: "kg", desc: "Soft Bengali sandesh made from fresh chhena." },
+  { id: "kesar-peda", name: "Kesar Peda", cat: "milk", price: 520, unit: "kg", desc: "Rich milk peda with saffron and pista on top." },
+  { id: "doda-barfi", name: "Doda Barfi", cat: "milk", price: 540, unit: "kg", desc: "Slow-cooked grainy barfi with nuts, a Punjabi favourite." },
+  { id: "karachi-halwa", name: "Karachi Halwa", cat: "dry", price: 620, unit: "kg", desc: "Glossy, chewy halwa loaded with almonds and pista." },
+  { id: "moong-dal-halwa", name: "Moong Dal Halwa", cat: "ghee", price: 520, unit: "kg", desc: "Warm, rich halwa slow-roasted in desi ghee." },
+  { id: "gajar-halwa", name: "Gajar Halwa", cat: "milk", price: 440, unit: "kg", desc: "Winter-special carrot halwa with milk, ghee and nuts." },
+  { id: "til-laddu", name: "Til Laddu", cat: "dry", price: 420, unit: "kg", desc: "Crunchy sesame laddu with jaggery, a winter favourite." },
+  { id: "gond-laddu", name: "Gond Laddu", cat: "ghee", price: 560, unit: "kg", desc: "Healthy gond and dry-fruit laddu in desi ghee." },
+  { id: "kalakand", name: "Kalakand", cat: "milk", price: 520, unit: "kg", desc: "Soft, grainy kalakand made from fresh milk." },
+  { id: "milk-cake", name: "Milk Cake", cat: "milk", price: 560, unit: "kg", desc: "Famous Alwar-style milk cake, soft centre, caramel top." },
+  { id: "mysore-pak", name: "Mysore Pak", cat: "ghee", price: 580, unit: "kg", desc: "Melt-in-mouth besan sweet made with plenty of ghee." },
+  { id: "rajbhog", name: "Rajbhog", cat: "bengali", price: 420, unit: "kg", desc: "Big, soft chhena balls with a saffron centre." },
+  { id: "feeni", name: "Doodh Feeni", cat: "ghee", price: 380, unit: "kg", desc: "Light, flaky feeni served with warm sweet milk." },
+  { id: "kulfi", name: "Kulfi", cat: "milk", price: 400, unit: "kg", desc: "Dense, creamy kulfi with pista and cardamom." }
 ];
 const CAT_LABEL = { ghee: "Desi Ghee", milk: "Milk Sweets", dry: "Dry Fruit", bengali: "Bengali" };
 
@@ -73,7 +89,7 @@ function renderMenu() {
     link.dataset.returnId = card.id;
     link.setAttribute("aria-label", "Open dedicated page for " + s.name);
     const photo = document.createElement("img");
-    photo.className = "card-photo"; photo.src = BASE + "images/" + s.id + ".svg?v=20261230-5";
+    photo.className = "card-photo"; photo.src = BASE + "images/" + s.id + ".svg?v=20261230-6";
     photo.alt = s.name; photo.width = 480; photo.height = 360; photo.decoding = "async";
     photo.loading = shown <= 4 ? "eager" : "lazy";
     if (shown <= 2) photo.fetchPriority = "high";
@@ -509,7 +525,7 @@ function updateDetailNote() {
       location.reload();
     });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register(BASE + "sw.js?v=20261230-5", { scope: BASE || "./", updateViaCache: "none" })
+      navigator.serviceWorker.register(BASE + "sw.js?v=20261230-6", { scope: BASE || "./", updateViaCache: "none" })
         .then((registration) => registration.update())
         .catch(() => {});
     });

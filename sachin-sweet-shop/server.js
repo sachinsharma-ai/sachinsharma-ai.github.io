@@ -26,7 +26,23 @@ const SWEETS = [
   { id: "jalebi", name: "Jalebi", pricePerKg: 320 },
   { id: "imarti", name: "Imarti", pricePerKg: 340 },
   { id: "pista-roll", name: "Pista Roll", pricePerKg: 1050 },
-  { id: "anjeer-roll", name: "Anjeer Roll", pricePerKg: 980 }
+  { id: "anjeer-roll", name: "Anjeer Roll", pricePerKg: 980 },
+  { id: "ghewar", name: "Ghewar", pricePerKg: 560 },
+  { id: "balushahi", name: "Balushahi", pricePerKg: 360 },
+  { id: "sandesh", name: "Sandesh", pricePerKg: 480 },
+  { id: "kesar-peda", name: "Kesar Peda", pricePerKg: 520 },
+  { id: "doda-barfi", name: "Doda Barfi", pricePerKg: 540 },
+  { id: "karachi-halwa", name: "Karachi Halwa", pricePerKg: 620 },
+  { id: "moong-dal-halwa", name: "Moong Dal Halwa", pricePerKg: 520 },
+  { id: "gajar-halwa", name: "Gajar Halwa", pricePerKg: 440 },
+  { id: "til-laddu", name: "Til Laddu", pricePerKg: 420 },
+  { id: "gond-laddu", name: "Gond Laddu", pricePerKg: 560 },
+  { id: "kalakand", name: "Kalakand", pricePerKg: 520 },
+  { id: "milk-cake", name: "Milk Cake", pricePerKg: 560 },
+  { id: "mysore-pak", name: "Mysore Pak", pricePerKg: 580 },
+  { id: "rajbhog", name: "Rajbhog", pricePerKg: 420 },
+  { id: "feeni", name: "Doodh Feeni", pricePerKg: 380 },
+  { id: "kulfi", name: "Kulfi", pricePerKg: 400 }
 ];
 const SWEET_IDS = new Set(SWEETS.map((s) => s.id));
 const enquiries = []; // demo storage; use a real database in production

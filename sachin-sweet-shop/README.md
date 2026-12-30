@@ -18,7 +18,7 @@ to your cart, and send an order enquiry or order on WhatsApp.
 
 ## Features
 
-- Menu of 12 sweets with categories (Desi Ghee, Milk Sweets, Dry Fruit, Bengali)
+- Menu of 28 sweets with categories (Desi Ghee, Milk Sweets, Dry Fruit, Bengali)
 - Search and category filter
 - Cart with quantity control and sample total (500 g boxes)
 - Order on WhatsApp — cart message is ready to send
@@ -77,7 +77,7 @@ Example enquiry body:
 ## Dedicated pages + exact return
 
 - `index.html` home, `menu.html`, `about.html`, `order.html`, `contact.html`
-- `sweets/<sweet>.html` — one dedicated page for each of the 12 sweets
+- `sweets/<sweet>.html` — one dedicated page for each of the 28 sweets
 - Internal clicks save exact scroll place, clicked card, menu search/filter and cart in `sessionStorage`; browser Back and the on-page Back button return to the exact previous place.
 - Real sweet photos are stored locally in `images/` (SVG files with the JPEG photo embedded), so the live site does not depend on an external photo host.
 - Fast repeat visits: lazy-loaded local photos, page prefetch on hover/touch, versioned CSS/JS, and a service worker that fetches fresh pages/design online and caches the local photos.
