@@ -1258,7 +1258,7 @@
       </div>
 
       <div class="stats" aria-label="Highlights">
-        <div class="stat"><b><em data-count="6">0</em></b><span>projects_shipped</span></div>
+        <div class="stat"><b><em data-count="7">0</em></b><span>projects_shipped</span></div>
         <div class="stat"><b>7.8<em>/10</em></b><span>current_cgpa</span></div>
         <div class="stat"><b><em data-count="3">0</em></b><span>certifications</span></div>
         <div class="stat"><b>2028</b><span>expected_graduation</span></div>
@@ -1383,7 +1383,7 @@
 
   <section class="block" id="projects">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="no">03</span><h2>Projects</h2><p>Six builds — a real client business, e-commerce, ordering, real estate, authentication, and APIs. Move your cursor over a card.</p></div>
+      <div class="sec-head reveal"><span class="no">03</span><h2>Projects</h2><p>Seven builds — a real client business, e-commerce, ordering, real estate, authentication, APIs, and phishing detection. Move your cursor over a card.</p></div>
       <div class="projects">
 
         <article class="project featured tilt spot reveal">
@@ -1461,6 +1461,17 @@
             <a class="btn-github" href="https://github.com/sachinsharma-ai/taskflow-api" target="_blank" rel="noopener noreferrer" data-cursor="Code">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
               GitHub</a>
+          </div>
+        </article>
+
+        <article class="project tilt spot reveal">
+          <div class="project-top"><span class="num">PROJECT_07</span><span class="kind">Security · Phishing Detection</span></div>
+          <h3>PhishGuard</h3>
+          <p class="sub">Phishing Link Checker</p>
+          <p class="desc">Rule-based link checker that flags fake brand domains, @ tricks, IP and short links, missing HTTPS and pressure words, then gives a 0–100 risk score with clear reasons — everything runs in the browser, the pasted link is never sent anywhere.</p>
+          <div class="project-actions">
+            <a class="btn-live" href="https://sachinsharma-ai.github.io/phishguard/" target="_blank" rel="noopener noreferrer" data-cursor="Open">Live Demo
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
           </div>
         </article>
 
@@ -1710,6 +1721,13 @@
         <a class="github-demo" href="https://github.com/sachinsharma-ai/taskflow-api" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
 
+      <div class="item">
+        <h3>PhishGuard — Phishing Link Checker</h3>
+        <ul><li>Built a rule-based phishing link checker that flags fake brand domains, @ tricks, IP/short links, missing HTTPS and pressure words, with a 0–100 risk score and clear reasons; runs fully in the browser so the pasted link is never sent or stored.</li></ul>
+        <a class="live-demo" href="https://sachinsharma-ai.github.io/phishguard/" target="_blank" rel="noopener noreferrer">Live Demo
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+
       <h2>Certifications</h2>
       <ul>
         <li>Certification in Cybersecurity — Samyak Institute of Computer and Technology</li>
@@ -1791,6 +1809,10 @@
       <div class="item">
         <h3>TaskFlow API — Task Management Backend</h3>
         <ul><li>Built a RESTful backend API for creating, updating, and tracking tasks.</li></ul>
+      </div>
+      <div class="item">
+        <h3>PhishGuard — Phishing Link Checker</h3>
+        <ul><li>Rule-based checker for fake brand domains, @ tricks, IP/short links and missing HTTPS, with a 0–100 risk score and clear reasons; runs in the browser, link never sent or stored.</li></ul>
       </div>
 
       <h2>Certifications</h2>
@@ -2052,7 +2074,7 @@
   var introLines = [
     {cmd:"whoami", out:"<b>sachin_sharma</b> — B.Tech CSE student, Jaipur"},
     {cmd:"cat mission.txt", out:"Build <b>AI security</b> tools that protect everyday users."},
-    {cmd:"ls projects/", out:"secureauth/  shri-bhagwan-steels/<br>furnicart/  sweetbites/  homeheaven/  taskflow-api/"},
+    {cmd:"ls projects/", out:"secureauth/  shri-bhagwan-steels/  phishguard/<br>furnicart/  sweetbites/  homeheaven/  taskflow-api/"},
     {cmd:"./breach-test --all", out:"<span class='dim'>testing own apps like an attacker…</span> <b>hardened ✓</b>"},
     {cmd:"status", out:"<b>open</b> to software &amp; cybersecurity internships"}
   ];
@@ -2136,6 +2158,7 @@
       termHTML(
         "<b>secureauth</b> — hardened auth system · <a href='https://sachinsharma-ai.github.io/secureauth/' target='_blank' rel='noopener noreferrer'>live</a> · <a href='https://github.com/sachinsharma-ai/secureauth' target='_blank' rel='noopener noreferrer'>code</a><br>" +
         "<b>shri-bhagwan-steels</b> — live website for a real Jaipur client<br>" +
+        "<b>phishguard</b> — phishing link checker · <a href='https://sachinsharma-ai.github.io/phishguard/' target='_blank' rel='noopener noreferrer'>live</a><br>" +
         "<b>furnicart</b> · <b>sweetbites</b> · <b>homeheaven</b> · <b>taskflow-api</b> — full-stack &amp; API builds<br>" +
         "<span class='dim'>scroll to</span> <a href='#projects' data-jump='projects'>projects ↓</a> <span class='dim'>for live demos</span>", "out");
     },
@@ -2589,14 +2612,19 @@
           "<a href='https://sachinsharma-ai.github.io/taskflow-api/' target='_blank' rel='noopener noreferrer'>Live Demo</a> · " +
           "<a href='https://github.com/sachinsharma-ai/taskflow-api' target='_blank' rel='noopener noreferrer'>GitHub</a>";
       }
+      if(has("phishguard", "phishing")){
+        return "<b>PhishGuard</b> — a rule-based phishing link checker: paste a link and it flags fake brand domains, @ tricks, IP/short links, missing HTTPS and pressure words, with a 0–100 risk score and clear reasons. It runs in the browser, so the link is never sent or stored.<br>" +
+          "<a href='https://sachinsharma-ai.github.io/phishguard/' target='_blank' rel='noopener noreferrer'>Live Demo</a>";
+      }
       if(has("project", "built", "builds", "portfolio work", "apps", "websites")){
-        return "Sachin has shipped <b>6 projects</b>:<ul>" +
+        return "Sachin has shipped <b>7 projects</b>:<ul>" +
           "<li><b>SecureAuth</b> — hardened authentication system, his flagship security build</li>" +
           "<li><b>Shri Bhagwan Steels</b> — live website for a real Jaipur client</li>" +
           "<li><b>FurniCart</b> — furniture e-commerce marketplace</li>" +
           "<li><b>SweetBites</b> — food &amp; sweets ordering platform</li>" +
           "<li><b>HomeHeaven</b> — real-estate listing portal</li>" +
-          "<li><b>TaskFlow API</b> — RESTful task-management backend</li></ul>" +
+          "<li><b>TaskFlow API</b> — RESTful task-management backend</li>" +
+          "<li><b>PhishGuard</b> — rule-based phishing link checker with a 0–100 risk score</li></ul>" +
           "Live Demo and GitHub links are on each card in the Projects section above.";
       }
       if(has("speak", "spoken", "hindi", "english fluent", "language does")){
