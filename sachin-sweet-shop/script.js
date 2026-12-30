@@ -1,5 +1,5 @@
 "use strict";
-/* Sachin Sweet Shop — script.js
+/* Jodhpur Misthan Bhandar — script.js
    Frontend logic: menu, search, filter, cart, order enquiry.
    Talks to the Node.js backend API (POST /api/v1/enquiries) when it is
    running; on the static live page the reply is simulated in-browser.
@@ -8,19 +8,33 @@
    rate-limited and duplicate submits are blocked. */
 
 const SWEETS = [
-  { id: "motichoor-laddu", name: "Motichoor Laddu", cat: "ghee", emoji: "🟠", price: 480, unit: "kg", desc: "Soft, fine boondi laddu made in pure desi ghee." },
-  { id: "besan-laddu", name: "Besan Laddu", cat: "ghee", emoji: "🟡", price: 440, unit: "kg", desc: "Roasted besan, ghee and cardamom. A home-style favourite." },
-  { id: "kaju-katli", name: "Kaju Katli", cat: "dry", emoji: "🔶", price: 950, unit: "kg", desc: "Smooth cashew katli with a light silver touch." },
-  { id: "milk-barfi", name: "Milk Barfi", cat: "milk", emoji: "⬜", price: 520, unit: "kg", desc: "Classic plain barfi, fresh milk and mild sweetness." },
-  { id: "coconut-barfi", name: "Coconut Barfi", cat: "milk", emoji: "🥥", price: 460, unit: "kg", desc: "Fresh coconut and milk, soft and light." },
-  { id: "gulab-jamun", name: "Gulab Jamun", cat: "milk", emoji: "🟤", price: 380, unit: "kg", desc: "Warm, soft jamun soaked in rose-cardamom syrup." },
-  { id: "rasgulla", name: "Rasgulla", cat: "bengali", emoji: "⚪", price: 360, unit: "kg", desc: "Spongy chhena balls in light sugar syrup." },
-  { id: "rasmalai", name: "Rasmalai", cat: "bengali", emoji: "🥛", price: 540, unit: "kg", desc: "Soft discs in chilled saffron milk with pista." },
-  { id: "jalebi", name: "Jalebi", cat: "ghee", emoji: "🌀", price: 320, unit: "kg", desc: "Crisp, juicy jalebi, best eaten hot." },
-  { id: "imarti", name: "Imarti", cat: "ghee", emoji: "🌼", price: 340, unit: "kg", desc: "Flower-shaped urad dal sweet, crisp outside, juicy inside." },
-  { id: "pista-roll", name: "Pista Roll", cat: "dry", emoji: "🟢", price: 1050, unit: "kg", desc: "Pistachio roll with a cashew centre. Rich and festive." },
-  { id: "anjeer-roll", name: "Anjeer Roll", cat: "dry", emoji: "🟣", price: 980, unit: "kg", desc: "Fig and dry-fruit roll, no added sugar sweetness." }
+  { id: "motichoor-laddu", name: "Motichoor Laddu", cat: "ghee", price: 480, unit: "kg", desc: "Soft, fine boondi laddu made in pure desi ghee." },
+  { id: "besan-laddu", name: "Besan Laddu", cat: "ghee", price: 440, unit: "kg", desc: "Roasted besan, ghee and cardamom. A home-style favourite." },
+  { id: "kaju-katli", name: "Kaju Katli", cat: "dry", price: 950, unit: "kg", desc: "Smooth cashew katli with a light silver touch." },
+  { id: "milk-barfi", name: "Milk Barfi", cat: "milk", price: 520, unit: "kg", desc: "Classic plain barfi, fresh milk and mild sweetness." },
+  { id: "coconut-barfi", name: "Coconut Barfi", cat: "milk", price: 460, unit: "kg", desc: "Fresh coconut and milk, soft and light." },
+  { id: "gulab-jamun", name: "Gulab Jamun", cat: "milk", price: 380, unit: "kg", desc: "Warm, soft jamun soaked in rose-cardamom syrup." },
+  { id: "rasgulla", name: "Rasgulla", cat: "bengali", price: 360, unit: "kg", desc: "Spongy chhena balls in light sugar syrup." },
+  { id: "rasmalai", name: "Rasmalai", cat: "bengali", price: 540, unit: "kg", desc: "Soft discs in chilled saffron milk with pista." },
+  { id: "jalebi", name: "Jalebi", cat: "ghee", price: 320, unit: "kg", desc: "Crisp, juicy jalebi, best eaten hot." },
+  { id: "imarti", name: "Imarti", cat: "ghee", price: 340, unit: "kg", desc: "Flower-shaped urad dal sweet, crisp outside, juicy inside." },
+  { id: "pista-roll", name: "Pista Roll", cat: "dry", price: 1050, unit: "kg", desc: "Pistachio roll with a cashew centre. Rich and festive." },
+  { id: "anjeer-roll", name: "Anjeer Roll", cat: "dry", price: 980, unit: "kg", desc: "Fig and dry-fruit roll, no added sugar sweetness." }
 ];
+const PHOTOS = {
+  "motichoor-laddu": "Motichur Laddu (2).jpg",
+  "besan-laddu": "Besan Laddu.jpg",
+  "kaju-katli": "Kaju katli dessert - side view.jpg",
+  "milk-barfi": "Barfi.JPG",
+  "coconut-barfi": "Barfi Coconut Sweets of India.jpg",
+  "gulab-jamun": "Bowl of Gulab Jamuns.jpg",
+  "rasgulla": "Rasgulla in Chashni.jpg",
+  "rasmalai": "Rasmalai1.jpg",
+  "jalebi": "Jalebi 6.jpg",
+  "imarti": "Imarti round round.JPG",
+  "pista-roll": "Anjal king kaju pista.jpg",
+  "anjeer-roll": "Anjeer dry fruit roll.jpg"
+};
 const CAT_LABEL = { ghee: "Desi Ghee", milk: "Milk Sweets", dry: "Dry Fruit", bengali: "Bengali" };
 
 const $ = (s) => document.querySelector(s);
@@ -55,8 +69,9 @@ function renderMenu() {
     card.className = "card";
     card.style.animationDelay = (i % 8) * 60 + "ms";
 
-    const emoji = document.createElement("div");
-    emoji.className = "card-emoji"; emoji.textContent = s.emoji; emoji.setAttribute("aria-hidden", "true");
+    const photo = document.createElement("img");
+    photo.className = "card-photo"; photo.src = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(PHOTOS[s.id]) + "?width=640";
+    photo.alt = s.name; photo.loading = "lazy";
     const tag = document.createElement("span");
     tag.className = "tag"; tag.textContent = CAT_LABEL[s.cat];
     const h = document.createElement("h3"); h.textContent = s.name;
@@ -67,7 +82,7 @@ function renderMenu() {
     const small = document.createElement("small"); small.textContent = "/ " + s.unit + " (sample)";
     price.appendChild(small);
     row.append(price, qtyControl(s));
-    card.append(emoji, tag, h, d, row);
+    card.append(photo, tag, h, d, row);
     grid.appendChild(card);
   });
   emptyMsg.hidden = shown > 0;
@@ -135,7 +150,7 @@ function renderCart() {
   });
 }
 function cartMessage() {
-  const lines = ["Hello Sachin Sweet Shop, I would like to order:"];
+  const lines = ["Hello Jodhpur Misthan Bhandar, I would like to order:"];
   cart.forEach((qty, id) => {
     const s = SWEETS.find((x) => x.id === id);
     if (s) lines.push("- " + s.name + " × " + qty + " box (500 g)");

@@ -1,5 +1,5 @@
 "use strict";
-/* Sachin Sweet Shop — server.js (Node.js + Express backend)
+/* Jodhpur Misthan Bhandar — server.js (Node.js + Express backend)
    Serves the frontend (index.html, style.css, script.js) and a small API:
      GET  /api/v1/sweets     -> menu with sample prices
      POST /api/v1/enquiries  -> save an order enquiry (in memory for demo)
@@ -37,7 +37,7 @@ app.disable("x-powered-by");
 app.use((req, res, next) => {
   res.setHeader("Content-Security-Policy",
     "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; " +
-    "font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; " +
+    "font-src https://fonts.gstatic.com; img-src 'self' data: https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self'; " +
     "base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "DENY");
@@ -70,7 +70,7 @@ app.get(Object.keys(PUBLIC_FILES), (req, res) => {
 
 /* ---------- API ---------- */
 app.get("/api/v1/health", (req, res) => {
-  res.json({ ok: true, shop: "Sachin Sweet Shop", city: "Jaipur" });
+  res.json({ ok: true, shop: "Jodhpur Misthan Bhandar", city: "Jaipur" });
 });
 
 app.get("/api/v1/sweets", (req, res) => {
@@ -122,5 +122,5 @@ app.use((err, req, res, next) => { // eslint-disable-line no-unused-vars
 });
 
 app.listen(PORT, () => {
-  console.log("Sachin Sweet Shop running at http://localhost:" + PORT);
+  console.log("Jodhpur Misthan Bhandar running at http://localhost:" + PORT);
 });

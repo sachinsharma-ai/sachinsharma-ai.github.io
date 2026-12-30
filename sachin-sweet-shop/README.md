@@ -1,4 +1,4 @@
-# Sachin Sweet Shop
+# Jodhpur Misthan Bhandar
 
 A sweet shop website by **Sachin Sharma**, Jaipur, India.
 Fresh laddu, barfi, rasgulla, gulab jamun and more — see the menu, add sweets
