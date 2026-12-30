@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>PhishGuard — Phishing Link Checker</title>
+<meta name="description" content="PhishGuard checks any link for phishing signs — fake brand domains, @ trick, IP links, short links, punycode and more — and gives a 0-100 risk score with clear reasons. A portfolio project by Sachin Sharma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070c18; --bg2:#0a1122; --panel:#0e1730; --panel2:#0b1327; --ink:#e8edf7; --muted:#93a2c0;
+  --line:#1e2c4f; --accent:#2dd4bf; --accent-ink:#04211c; --accent-soft:#0c2b28;
+  --amber:#f5b04c; --amber-soft:#2c2110; --red:#ff7a6e; --red-soft:#331714;
+  --green:#5fd68f; --green-soft:#10281a; --mono-bg:#05090f; --mono-ink:#a7e8d8;
+  --shadow:0 18px 44px rgba(0,0,0,.5); --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{
+  margin:0; font-family:"IBM Plex Sans",system-ui,sans-serif; color:var(--ink);
+  background:
+    radial-gradient(900px 480px at 85% -10%, rgba(45,212,191,.14), transparent 60%),
+    radial-gradient(700px 420px at -10% 20%, rgba(56,120,255,.12), transparent 60%),
+    linear-gradient(rgba(45,212,191,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45,212,191,.05) 1px, transparent 1px),
+    var(--bg);
+  background-size:auto,auto,56px 56px,56px 56px,auto;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),24px);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+button,input{min-height:46px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+nav{position:sticky;top:0;z-index:40;background:rgba(7,12,24,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.12rem;color:var(--ink);text-decoration:none}
+.brand svg{flex:none}
+.nav-links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem}
+.nav-links a:hover{color:var(--accent)}
+
+.hero{padding:56px 0 10px;position:relative}
+.spotlight{position:absolute;inset:-40px -20px auto;height:340px;pointer-events:none;
+  background:radial-gradient(520px 240px at var(--mx,70%) var(--my,30%), rgba(45,212,191,.16), transparent 65%);
+  transition:background .12s linear}
+.glass{background:linear-gradient(180deg,rgba(20,32,60,.72),rgba(11,19,39,.82));backdrop-filter:blur(14px)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}}
+.tile{transition:transform .18s ease,border-color .18s ease}
+.tile:hover{transform:translateY(-4px) rotateX(2deg);border-color:rgba(45,212,191,.45)}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(2rem,5.2vw,3.2rem);line-height:1.08;margin:12px 0 14px;letter-spacing:-.02em}
+h1 .hl{color:var(--accent)}
+.lede{color:var(--muted);font-size:1.08rem;max-width:640px;margin:0 0 8px}
+
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;margin:26px 0}
+label{display:block;font-weight:600;margin-bottom:8px}
+.input-row{display:flex;gap:10px;flex-wrap:wrap}
+.input-row input{
+  flex:1 1 320px;background:var(--mono-bg);border:1px solid var(--line);border-radius:12px;
+  color:var(--ink);padding:0 16px;font-family:"IBM Plex Mono",monospace;font-size:.98rem;
+}
+.input-row input::placeholder{color:#5d6d8f}
+.btn{
+  background:var(--accent);color:var(--accent-ink);border:none;border-radius:12px;
+  padding:0 26px;font-weight:700;font-size:1rem;transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(45,212,191,.28)}
+.btn[disabled]{opacity:.55;cursor:wait;transform:none;box-shadow:none}
+.samples{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.samples span{color:var(--muted);font-size:.9rem}
+.chip{
+  background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;
+  padding:8px 16px;min-height:40px;font-size:.92rem;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.hint{color:var(--muted);font-size:.88rem;margin-top:14px}
+
+.result{display:none}
+.result.show{display:block}
+.result-top{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.ring{position:relative;width:148px;height:148px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .num b{font-size:2.3rem;line-height:1}
+.ring .num small{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em}
+.verdict{flex:1 1 300px;min-width:260px}
+.band{display:inline-block;padding:5px 14px;border-radius:999px;font-weight:700;font-size:.9rem;margin-bottom:10px}
+.band.safe{background:var(--green-soft);color:var(--green)}
+.band.warn{background:var(--amber-soft);color:var(--amber)}
+.band.danger{background:var(--red-soft);color:var(--red)}
+.verdict h2{margin:0 0 8px;font-size:1.5rem}
+.verdict p{color:var(--muted);margin:0}
+.domain-card{margin-top:22px;background:var(--mono-bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-family:"IBM Plex Mono",monospace;font-size:.94rem;overflow-wrap:anywhere}
+.domain-card .row{display:flex;gap:12px;flex-wrap:wrap;padding:3px 0}
+.domain-card .k{color:var(--muted);min-width:128px}
+.flags{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.flags li{display:flex;gap:14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.flags .sev{flex:none;width:10px;border-radius:6px}
+.flags .sev.high{background:var(--red)}
+.flags .sev.med{background:var(--amber)}
+.flags .sev.low{background:var(--accent)}
+.flags b{display:block;margin-bottom:3px}
+.flags p{margin:0;color:var(--muted);font-size:.94rem}
+.flags .pts{margin-left:auto;flex:none;font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.85rem}
+.clean{margin-top:22px;background:var(--green-soft);border:1px solid rgba(95,214,143,.35);color:var(--green);border-radius:12px;padding:16px 18px;font-weight:600}
+.steps{margin-top:22px}
+.steps h3{margin:0 0 10px;font-size:1.05rem}
+.steps ol{margin:0;padding-left:22px;color:var(--muted);display:grid;gap:6px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:26px 0}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.tile h3{margin:0 0 8px;font-size:1.02rem}
+.tile p{margin:0;color:var(--muted);font-size:.94rem}
+.tile .tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+
+.api{background:var(--mono-bg);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:26px 0;overflow-x:auto}
+.api h3{margin:0 0 6px}
+.api p{color:var(--muted);margin:0 0 14px;font-size:.94rem}
+.api pre{margin:0;color:var(--mono-ink);font-family:"IBM Plex Mono",monospace;font-size:.86rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+
+footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 10px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+footer .right{margin-left:auto}
+@media (max-width:560px){
+  .card{padding:20px}
+  .btn{width:100%}
+  .result-top{justify-content:center;text-align:center}
+  .verdict{text-align:left}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" stroke="#2dd4bf" stroke-width="1.8"/><path d="M8.5 12l2.4 2.4L15.5 9.8" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      PhishGuard
+    </a>
+    <div class="nav-links">
+      <a href="#checker">Checker</a>
+      <a href="#checks">What it checks</a>
+      <a href="#api">API</a>
+      <a href="https://sachinsharma-ai.github.io/" rel="noopener">Portfolio</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero" id="hero">
+    <div class="spotlight" aria-hidden="true"></div>
+    <div class="kicker">AI Security · Portfolio Project</div>
+    <h1>Link asli hai ya <span class="hl">dhokha</span>?<br>Click karne se pehle check karo.</h1>
+    <p class="lede">PhishGuard kisi bhi link ko phishing ke nishano ke liye jaanchta hai — nakli brand domain, @ wala trick, IP link, short link, punycode — aur 0–100 risk score deta hai, har wajah saaf shabdon me.</p>
+  </section>
+
+  <section class="card glass" id="checker">
+    <label for="urlInput">Link yahan daalo</label>
+    <div class="input-row">
+      <input id="urlInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="2048" placeholder="https://example.com/login">
+      <button class="btn" id="checkBtn" type="button">Check karo</button>
+    </div>
+    <div class="samples">
+      <span>Try karo:</span>
+      <button class="chip" type="button" data-sample="https://sbi-bank-secure.xyz/login-verify">Nakli bank link</button>
+      <button class="chip" type="button" data-sample="https://www.sbi.co.in/">Asli bank link</button>
+      <button class="chip" type="button" data-sample="https://bit.ly/3xK9pQz">Short link</button>
+      <button class="chip" type="button" data-sample="https://google.com@nakli-site.com/verify">﻿@ trick</button>
+    </div>
+    <p class="hint">Check tumhare browser me hi hota hai — link kahin bheja ya save nahi hota. Ye ek demo rule-engine hai, koi link 100% safe hone ki guarantee nahi deta.</p>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div class="result-top">
+      <div class="ring">
+        <svg width="148" height="148" viewBox="0 0 148 148">
+          <circle cx="74" cy="74" r="64" fill="none" stroke="#1e2c4f" stroke-width="12"/>
+          <circle id="ringArc" cx="74" cy="74" r="64" fill="none" stroke="#5fd68f" stroke-width="12" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/>
+        </svg>
+        <div class="num"><b id="scoreNum">0</b><small>RISK / 100</small></div>
+      </div>
+      <div class="verdict">
+        <span class="band safe" id="bandBadge">Safe</span>
+        <h2 id="verdictTitle"></h2>
+        <p id="verdictText"></p>
+      </div>
+    </div>
+    <div class="domain-card" id="domainCard"></div>
+    <ul class="flags" id="flagsList"></ul>
+    <div class="clean" id="cleanBox" hidden>Koi red flag nahi mila. Phir bhi password ya OTP daalne se pehle domain ek baar khud padh lena.</div>
+    <div class="steps" id="stepsBox" hidden>
+      <h3>Ab kya karein</h3>
+      <ol id="stepsList"></ol>
+    </div>
+  </section>
+
+  <section id="checks">
+    <div class="grid">
+      <div class="tile"><div class="tag">Check 01</div><h3>Nakli brand domain</h3><p>sbi-bank-secure.xyz jaisa domain asli sbi.co.in se milta-julta lagta hai, par hai nakli. PhishGuard 20 bade brands ke asli domain se mila kar dekhta hai.</p></div>
+      <div class="tile"><div class="tag">Check 02</div><h3>@ wala trick</h3><p>google.com@nakli-site.com me browser asal me nakli-site.com kholta hai. @ ke pehle wala hissa sirf dikhawa hai.</p></div>
+      <div class="tile"><div class="tag">Check 03</div><h3>IP address link</h3><p>Asli bank kabhi 185.220.10.5 jaisi number wali link nahi bhejta. IP link matlab seedha khatra.</p></div>
+      <div class="tile"><div class="tag">Check 04</div><h3>Short link</h3><p>bit.ly jaisi chhoti link asal manzil chhupati hai. Khulne se pehle pata hi nahi chalta kahan jaoge.</p></div>
+      <div class="tile"><div class="tag">Check 05</div><h3>Punycode / nakli akshar</h3><p>xn-- se shuru domain me dusri bhasha ke milte-julte akshar chhupe ho sakte hain, jo asli naam jaisi dikhti hai.</p></div>
+      <div class="tile"><div class="tag">Check 06</div><h3>HTTPS aur shabd</h3><p>Bina HTTPS wali link, aur login / verify / secure / update jaise dabav wale shabd — dono phishing ke aam nishan hain.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="historyCard" hidden>
+    <h3 style="margin:0 0 6px">Is session ke checks</h3>
+    <p style="color:var(--muted);margin:0 0 14px;font-size:.94rem">Audit log — sirf is tab me rehta hai, kahin save nahi hota. Page band karte hi mit jata hai.</p>
+    <ul class="flags" id="historyList" style="margin:0"></ul>
+  </section>
+
+  <section class="api" id="api">
+    <h3>Simulated API</h3>
+    <p>Page ke peeche ek service layer hai jo REST API jaisa jawab deti hai. Har check par neeche wala JSON banta hai:</p>
+    <pre id="apiOut">POST /api/v1/check
+{ "url": "https://sbi-bank-secure.xyz/login-verify" }
+
+→ upar link check karo, jawab yahan dikhega.</pre>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>PhishGuard — Sachin Sharma ka portfolio project</span>
+    <span class="right"><a href="https://sachinsharma-ai.github.io/" rel="noopener">Portfolio</a> · <a href="https://github.com/sachinsharma-ai" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ============ PhishGuard service layer (simulated REST API) ============ */
+const PhishGuardAPI = (() => {
+  const MAX_LEN = 2048;
+  const BRANDS = [
+    ["sbi", "sbi.co.in"], ["hdfc", "hdfcbank.com"], ["icici", "icicibank.com"],
+    ["axis", "axisbank.com"], ["kotak", "kotak.com"], ["pnb", "pnbindia.in"],
+    ["paytm", "paytm.com"], ["phonepe", "phonepe.com"], ["gpay", "pay.google.com"],
+    ["google", "google.com"], ["gmail", "mail.google.com"], ["youtube", "youtube.com"],
+    ["amazon", "amazon.in"], ["flipkart", "flipkart.com"], ["microsoft", "microsoft.com"],
+    ["apple", "apple.com"], ["facebook", "facebook.com"], ["instagram", "instagram.com"],
+    ["whatsapp", "whatsapp.com"], ["netflix", "netflix.com"]
+  ];
+  const SHORTENERS = ["bit.ly","tinyurl.com","t.co","goo.gl","rb.gy","cutt.ly","shorturl.at","is.gd","ow.ly","buff.ly","rebrand.ly","s.id","tiny.cc"];
+  const RISKY_TLDS = ["xyz","top","click","buzz","loan","work","gq","tk","ml","cf","ga","zip","mov","country","kim","men","party","review","science","trade","webcam","win","bid","date","faith","racing","stream","download","xin","wang","vip","live","online","site","fun","icu","club","shop"];
+  const PRESSURE_WORDS = ["login","verify","secure","update","confirm","account","password","otp","kyc","suspend","blocked","urgent","winner","prize","refund","claim","free","bonus","limited","expire","alert","support","helpdesk","signin","auth"];
+  const HOMOGLYPHS = { "0":"o", "1":"l", "3":"e", "4":"a", "5":"s", "7":"t", "8":"b", "@":"a", "$":"s" };
+
+  function normalizeHost(host) {
+    return host.toLowerCase().replace(/^www\./, "");
+  }
+  function registrableDomain(host) {
+    const parts = host.split(".").filter(Boolean);
+    if (parts.length <= 2) return host;
+    const twoLevel = ["co.in","com.in","net.in","org.in","ac.in","gov.in","co.uk","com.au","co.jp"];
+    const last2 = parts.slice(-2).join(".");
+    if (twoLevel.includes(last2) && parts.length >= 3) return parts.slice(-3).join(".");
+    return parts.slice(-2).join(".");
+  }
+  function squash(s) {
+    return s.toLowerCase().split("").map(c => HOMOGLYPHS[c] || c).join("").replace(/[^a-z]/g, "");
+  }
+  function levenshtein(a, b) {
+    const m = a.length, n = b.length;
+    if (!m) return n; if (!n) return m;
+    let prev = Array.from({length: n + 1}, (_, i) => i);
+    for (let i = 1; i <= m; i++) {
+      const cur = [i];
+      for (let j = 1; j <= n; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+      prev = cur;
+    }
+    return prev[n];
+  }
+
+  function check(rawInput) {
+    const started = performance.now();
+    const flags = [];
+    const add = (id, severity, points, title, reason) => flags.push({ id, severity, points, title, reason });
+
+    let input = String(rawInput == null ? "" : rawInput).trim();
+    if (!input) return { ok: false, error: "Pehle koi link daalo." };
+    if (input.length > MAX_LEN) {
+      add("too-long", "med", 15, "Bahut lambi link", "Link aam se kahin zyada lambi hai (" + input.length + " akshar). Lambi link me asal domain chhupana asaan hota hai.");
+      input = input.slice(0, MAX_LEN);
+    }
+    if (/[\u0000-\u001f\u007f]/.test(input)) {
+      add("control-chars", "high", 30, "Chhupe hue akshar", "Link me control characters hain jo dikhai nahi dete — ye browser ko dhokha dene ki koshish ho sakti hai.");
+      input = input.replace(/[\u0000-\u001f\u007f]/g, "");
+    }
+
+    const schemeMatch = input.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/);
+    const scheme = schemeMatch ? schemeMatch[1].toLowerCase() : null;
+    if (scheme && !["http", "https"].includes(scheme)) {
+      add("bad-scheme", "high", 65, "Khatarnak link type (" + scheme + ":)",
+        "Ye aam website wali link nahi hai. " + scheme + ": wali link click karne par code chala sakti hai ya app khol sakti hai. Ise bilkul mat kholo.");
+      return finish(input, null, flags, started);
+    }
+
+    let url;
+    try {
+      url = new URL(scheme ? input : "https://" + input);
+    } catch (e) {
+      return { ok: false, error: "Ye link samajh nahi aayi. Poori link copy karke daalo, jaise https://example.com" };
+    }
+    if (!url.hostname || !url.hostname.includes(".")) {
+      return { ok: false, error: "Link me sahi domain nahi dikh raha. Poori link daalo, jaise https://example.com" };
+    }
+
+    const host = normalizeHost(url.hostname);
+    const isIpHost = /^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.startsWith("[");
+    const domain = isIpHost ? host : registrableDomain(host);
+    const tld = host.split(".").pop();
+    const fullText = (host + url.pathname + url.search).toLowerCase();
+
+    if (url.protocol === "http:") {
+      add("no-https", "med", 20, "HTTPS nahi hai", "Link http:// se khulti hai, matlab tumhari jaankari bina protection ke jayegi. Bank ya payment wali site kabhi aisi nahi hoti.");
+    }
+    if (url.username || url.password || input.includes("@")) {
+      add("at-trick", "high", 45, "@ wala trick", "@ ke pehle jo naam dikh raha hai wo dikhawa hai — browser asal me " + domain + " kholega. Ye phishing ka sabse purana trick hai.");
+    }
+    const isIp = isIpHost;
+    if (isIp) {
+      add("ip-host", "high", 45, "Domain ki jagah number (IP address)", "Asli company apne naam wali link bhejti hai, number wali nahi. IP link aksar nakli page par le jaati hai.");
+    }
+    if (host.split(".").some(p => p.startsWith("xn--"))) {
+      add("punycode", "high", 40, "Punycode domain (xn--)", "Domain me dusri bhasha ke milte-julte akshar chhupe ho sakte hain, isliye ye asli naam jaisa dikh sakta hai.");
+    }
+    if (SHORTENERS.includes(domain)) {
+      add("short-link", "med", 30, "Short link — manzil chhupi hai", "Ye chhoti link hai, khulne se pehle pata nahi chalega asal me kahan jaoge. Bhejne wale par pura bharosa ho tabhi kholo.");
+    }
+    const subCount = isIp ? 0 : host.split(".").length - domain.split(".").length;
+    if (subCount >= 2) {
+      add("many-subdomains", "med", 20, "Bahut saare subdomain", "Domain ke aage " + subCount + " hisse lage hain. Nakli link asli naam ko aage laga kar dhokha deti hai — asal domain hamesha aakhir wala hissa hota hai: " + domain);
+    }
+    if (RISKY_TLDS.includes(tld)) {
+      add("risky-tld", "low", 12, "Sasta / risky domain end (." + tld + ")", "." + tld + " wale domain saste milte hain, isliye scam me zyada use hote hain. Akele ye saboot nahi, par savdhani rakho.");
+    }
+    if ((host.match(/-/g) || []).length >= 2) {
+      add("many-hyphens", "low", 10, "Domain me bahut saare dash (-)", "Asli brand ke domain me itne dash nahi hote. sbi-bank-secure jaisa naam nakli hone ka nishan hai.");
+    }
+    if (/\d/.test(host.replace(/\d{1,3}(\.\d{1,3}){3}/, "")) && !isIp) {
+      add("digits-in-domain", "low", 8, "Domain me number", "Domain me number hai — aksar asli akshar ki jagah number laga kar nakli naam banaya jata hai, jaise g00gle.");
+    }
+
+    /* Brand impersonation */
+    const domainSquash = squash(domain.split(".")[0]);
+    const hostSquash = squash(host);
+    for (const [brand, real] of BRANDS) {
+      if (domain === real || host.endsWith("." + real)) continue;
+      const inHost = hostSquash.includes(brand);
+      const close = domainSquash.length >= 3 && levenshtein(domainSquash, brand) <= (brand.length > 5 ? 2 : 1);
+      if (inHost || close) {
+        add("brand-fake", "high", 50, "Nakli " + brand.toUpperCase() + " jaisa domain",
+          "Ye link " + brand + " jaisi lagti hai, par asal domain " + domain + " hai. Asli wala " + real + " hota hai. Yahan password ya OTP bilkul mat daalo.");
+        break;
+      }
+    }
+
+    const foundWords = PRESSURE_WORDS.filter(w => fullText.includes(w));
+    if (foundWords.length) {
+      add("pressure-words", foundWords.length >= 3 ? "med" : "low",
+        Math.min(8 + foundWords.length * 5, 28),
+        "Dabav wale shabd: " + foundWords.slice(0, 5).join(", "),
+        "Login, verify, OTP, KYC jaise shabd dara kar jaldi click karwane ke liye use hote hain. Asli bank SMS/link se OTP ya KYC nahi maangta.");
+    }
+    if (url.pathname.length > 60 || url.search.length > 80) {
+      add("long-path", "low", 8, "Link ka pichhla hissa bahut lamba", "Lambi link me tracking aur chhupe hue redirect chhupaye ja sakte hain.");
+    }
+    if (/%[0-9a-fA-F]{2}/.test(host)) {
+      add("encoded-host", "med", 20, "Domain me code wale akshar", "Domain me % wala code hai, jo asal naam chhupane ke kaam aata hai.");
+    }
+
+    return finish(input, { url, host, domain }, flags, started);
+  }
+
+  function finish(input, parsed, flags, started) {
+    let score = flags.reduce((s, f) => s + f.points, 0);
+    score = Math.max(0, Math.min(100, score));
+    if (flags.some(f => f.severity === "high") && score < 55) score = 55;
+    const band = score >= 55 ? "danger" : score >= 25 ? "warn" : "safe";
+    return {
+      ok: true,
+      input: input.slice(0, 300),
+      host: parsed ? parsed.host : null,
+      domain: parsed ? parsed.domain : null,
+      protocol: parsed ? parsed.url.protocol.replace(":", "") : null,
+      score, band, flags,
+      checkedInMs: Math.max(1, Math.round(performance.now() - started))
+    };
+  }
+
+  /* Rate limiting (notebook security checklist): max 30 checks/minute.
+     In a real backend this lives on the server; here it guards the demo. */
+  const hits = [];
+  function rateLimited() {
+    const now = Date.now();
+    while (hits.length && now - hits[0] > 60000) hits.shift();
+    if (hits.length >= 30) return true;
+    hits.push(now);
+    return false;
+  }
+
+  /* Audit log (session only, nothing stored): last checks with score. */
+  const auditLog = [];
+
+  /* Simulated REST endpoint: POST /api/v1/check */
+  function postCheck(payload) {
+    return new Promise(resolve => {
+      setTimeout(() => {
+        if (rateLimited()) {
+          resolve({ ok: false, error: "Bahut zyada check ho gaye. Ek minute ruko, phir try karo." });
+          return;
+        }
+        let res;
+        try {
+          res = check(payload && payload.url);
+        } catch (e) {
+          /* Error boundary: kabhi page crash na ho, generic error do */
+          res = { ok: false, error: "Kuch gadbad ho gayi. Link dobara daal kar try karo." };
+        }
+        if (res.ok) {
+          auditLog.push({ at: new Date().toISOString(), domain: res.domain, score: res.score, band: res.band });
+          if (auditLog.length > 20) auditLog.shift();
+        }
+        resolve(res);
+      }, 260);
+    });
+  }
+  return { postCheck, auditLog };
+})();
+
+/* ============ UI ============ */
+const $ = id => document.getElementById(id);
+const BAND_UI = {
+  safe:   { label: "Safe lag raha hai", color: "#5fd68f", title: "Koi bada khatra nahi dikha",
+            text: "Is link me phishing ke aam nishan nahi mile. Phir bhi password daalne se pehle domain ek baar khud padh lena.",
+            steps: [] },
+  warn:   { label: "Dhyaan do", color: "#f5b04c", title: "Kuch nishan mile hain — savdhani rakho",
+            text: "Link pakki nakli nahi lagti, par kuch baatein theek nahi hain. Bhejne wale ko pehchante ho tabhi aage badho.",
+            steps: ["Bhejne wale se alag se confirm karo ki link usi ne bheji hai.",
+                    "Password ya OTP is page par mat daalo — app ya official website khud kholo.",
+                    "Shak ho to link band karke company ke official number par call karo."] },
+  danger: { label: "Khatra", color: "#ff7a6e", title: "Ye link nakli lag rahi hai — mat kholo",
+            text: "Isme phishing ke pakke nishan mile hain. Click karna, password ya OTP daalna, ya paise bhejna bilkul mat karna.",
+            steps: ["Link mat kholo, aur kisi ko forward bhi mat karo.",
+                    "Agar galti se password/OTP de diya hai to turant bank ko call karke account band karwao.",
+                    "Fraud ho gaya ho to 1930 par call karo aur cybercrime.gov.in par report karo.",
+                    "Bhejne wale number ko block karke report kar do."] }
+};
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+let checkInFlight = false; /* duplicate request rokna (performance checklist) */
+async function runCheck() {
+  if (checkInFlight) return;
+  checkInFlight = true;
+  const input = $("urlInput").value;
+  const btn = $("checkBtn");
+  btn.disabled = true; btn.textContent = "Check ho raha hai…";
+  let res;
+  try {
+    res = await PhishGuardAPI.postCheck({ url: input });
+  } catch (e) {
+    res = { ok: false, error: "Kuch gadbad ho gayi. Dobara try karo." };
+  }
+  checkInFlight = false;
+  btn.disabled = false; btn.textContent = "Check karo";
+
+  const box = $("result");
+  if (!res.ok) {
+    box.classList.add("show");
+    $("scoreNum").textContent = "–";
+    $("ringArc").style.strokeDashoffset = 402;
+    const badge = $("bandBadge");
+    badge.className = "band warn"; badge.textContent = "Link samajh nahi aayi";
+    $("verdictTitle").textContent = "Dobara try karo";
+    $("verdictText").textContent = res.error;
+    $("domainCard").replaceChildren();
+    $("flagsList").replaceChildren();
+    $("cleanBox").hidden = true;
+    $("stepsBox").hidden = true;
+    $("apiOut").textContent = "POST /api/v1/check\n" + JSON.stringify({ url: String(input).slice(0, 120) }, null, 2) +
+      "\n\n→ 400 Bad Request\n" + JSON.stringify({ ok: false, error: res.error }, null, 2);
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return;
+  }
+
+  const ui = BAND_UI[res.band];
+  box.classList.add("show");
+  $("scoreNum").textContent = res.score;
+  const arc = $("ringArc");
+  arc.style.stroke = ui.color;
+  arc.style.transition = "stroke-dashoffset .7s ease";
+  arc.style.strokeDashoffset = String(402 - (402 * res.score) / 100);
+  const badge = $("bandBadge");
+  badge.className = "band " + res.band;
+  badge.textContent = ui.label;
+  $("verdictTitle").textContent = ui.title;
+  $("verdictText").textContent = ui.text;
+
+  const card = $("domainCard");
+  card.replaceChildren();
+  const rows = [
+    ["Tumne daala", res.input],
+    ["Asal domain", res.domain || "— (website wali link nahi)"],
+    ["Poora host", res.host || "—"],
+    ["Protocol", res.protocol ? res.protocol.toUpperCase() : "—"]
+  ];
+  for (const [k, v] of rows) {
+    const row = el("div", "row");
+    row.append(el("span", "k", k), el("span", null, v));
+    card.append(row);
+  }
+
+  const list = $("flagsList");
+  list.replaceChildren();
+  for (const f of res.flags) {
+    const li = el("li");
+    li.append(el("span", "sev " + f.severity));
+    const mid = el("div");
+    mid.append(el("b", null, f.title), el("p", null, f.reason));
+    li.append(mid, el("span", "pts", "+" + f.points));
+    list.append(li);
+  }
+  $("cleanBox").hidden = res.flags.length > 0;
+
+  const stepsBox = $("stepsBox");
+  const stepsList = $("stepsList");
+  stepsList.replaceChildren();
+  for (const s of ui.steps) stepsList.append(el("li", null, s));
+  stepsBox.hidden = ui.steps.length === 0;
+
+  $("apiOut").textContent =
+    "POST /api/v1/check\n" + JSON.stringify({ url: res.input }, null, 2) +
+    "\n\n→ 200 OK (" + res.checkedInMs + " ms)\n" +
+    JSON.stringify({ ok: true, domain: res.domain, score: res.score, band: res.band,
+      flags: res.flags.map(f => f.id) }, null, 2);
+
+  /* Audit log dikhao (session only) */
+  const hist = PhishGuardAPI.auditLog;
+  if (hist.length) {
+    $("historyCard").hidden = false;
+    const hl = $("historyList");
+    hl.replaceChildren();
+    for (const h of [...hist].reverse()) {
+      const li = el("li");
+      li.append(el("span", "sev " + (h.band === "danger" ? "high" : h.band === "warn" ? "med" : "low")));
+      const mid = el("div");
+      mid.append(el("b", null, h.domain || "(website wali link nahi)"),
+                 el("p", null, new Date(h.at).toLocaleTimeString("en-IN")));
+      li.append(mid, el("span", "pts", h.score + "/100"));
+      hl.append(li);
+    }
+  }
+
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+$("checkBtn").addEventListener("click", runCheck);
+$("urlInput").addEventListener("keydown", e => { if (e.key === "Enter") runCheck(); });
+document.querySelectorAll("[data-sample]").forEach(b => {
+  b.addEventListener("click", () => { $("urlInput").value = b.dataset.sample; runCheck(); });
+});
+
+/* Design effects (notebook guide): spotlight hero + scroll reveal */
+const hero = $("hero");
+if (hero && matchMedia("(pointer:fine)").matches) {
+  hero.addEventListener("pointermove", e => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+    hero.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+  });
+}
+const revealEls = document.querySelectorAll(".tile, .api, .card");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => {
+    for (const en of entries) if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  }, { threshold: 0.12 });
+  revealEls.forEach(n => { n.classList.add("reveal"); io.observe(n); });
+}
+</script>
+</body>
+</html>
