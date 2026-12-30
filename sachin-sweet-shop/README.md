@@ -79,4 +79,5 @@ Example enquiry body:
 - `index.html` home, `menu.html`, `about.html`, `order.html`, `contact.html`
 - `sweets/<sweet>.html` — one dedicated page for each of the 12 sweets
 - Internal clicks save exact scroll place, clicked card, menu search/filter and cart in `sessionStorage`; browser Back and the on-page Back button return to the exact previous place.
-- Fast repeat visits: smaller lazy-loaded photos, page prefetch on hover/touch, versioned CSS/JS and `sw.js` cache (stale-while-revalidate).
+- Real sweet photos are stored locally in `images/` (SVG files with the JPEG photo embedded), so the live site does not depend on an external photo host.
+- Fast repeat visits: lazy-loaded local photos, page prefetch on hover/touch, versioned CSS/JS, and a service worker that fetches fresh pages/design online and caches the local photos.

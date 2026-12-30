@@ -1,9 +1,14 @@
 "use strict";
-/* Fast repeat visits: cache pages/assets/photos, refresh quietly in background. */
-const VERSION = "jmb-20261230-2";
-const CORE = ["./", "./index.html", "./menu.html", "./about.html", "./order.html", "./contact.html", "./style.css?v=20261230-2", "./script.js?v=20261230-2"];
+/* Fresh design first: pages/CSS/JS come from network when online; local sweet photos are cached. */
+const VERSION = "jmb-20261230-3";
+const CORE = ["./", "./index.html", "./menu.html", "./about.html", "./order.html", "./contact.html", "./style.css?v=20261230-3", "./script.js?v=20261230-3"];
+const IMAGES = ["motichoor-laddu", "besan-laddu", "kaju-katli", "milk-barfi", "coconut-barfi", "gulab-jamun", "rasgulla", "rasmalai", "jalebi", "imarti", "pista-roll", "anjeer-roll"]
+  .map((id) => "./images/" + id + ".svg?v=20261230-3");
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(VERSION).then(async (cache) => {
+    await cache.addAll(CORE);
+    await Promise.allSettled(IMAGES.map((url) => cache.add(url)));
+  }).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (event) => {
   event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -12,14 +17,23 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  const cacheable = url.origin === self.location.origin || url.hostname.endsWith("wikimedia.org");
-  if (!cacheable) return;
+  if (url.origin !== self.location.origin) return;
+  const isImage = url.pathname.includes("/images/") && url.pathname.endsWith(".svg");
   event.respondWith(caches.open(VERSION).then(async (cache) => {
-    const cached = await cache.match(req, { ignoreSearch: url.origin === self.location.origin && req.mode === "navigate" });
+    const cached = await cache.match(req, { ignoreSearch: req.mode === "navigate" });
     const network = fetch(req).then((res) => {
-      if (res && (res.ok || res.type === "opaque")) cache.put(req, res.clone());
+      if (res && res.ok) cache.put(req, res.clone());
       return res;
-    }).catch(() => cached);
-    return cached || network;
+    });
+    if (isImage && cached) {
+      network.catch(() => {});
+      return cached;
+    }
+    try {
+      return await network;
+    } catch {
+      if (cached) return cached;
+      throw new Error("Offline and no cached copy is available.");
+    }
   }));
 });

@@ -37,7 +37,7 @@ app.disable("x-powered-by");
 app.use((req, res, next) => {
   res.setHeader("Content-Security-Policy",
     "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; " +
-    "font-src https://fonts.gstatic.com; img-src 'self' data: https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self'; worker-src 'self'; " +
+    "font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; worker-src 'self'; " +
     "base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "DENY");
@@ -65,10 +65,11 @@ app.use("/api/", (req, res, next) => {
    Dedicated pages: home/menu/about/order/contact + one page per sweet. */
 const PUBLIC_PAGES = new Set(["index.html", "menu.html", "about.html", "order.html", "contact.html"]);
 const PUBLIC_ASSETS = new Set(["style.css", "script.js", "sw.js"]);
-app.get(["/", "/:page.html", "/sweets/:sweet.html", "/style.css", "/script.js", "/sw.js"], (req, res) => {
+app.get(["/", "/:page.html", "/sweets/:sweet.html", "/images/:image.svg", "/style.css", "/script.js", "/sw.js"], (req, res) => {
   let file = null;
   if (req.path === "/") file = "index.html";
   else if (req.params.sweet && SWEET_IDS.has(req.params.sweet)) file = path.join("sweets", req.params.sweet + ".html");
+  else if (req.params.image && SWEET_IDS.has(req.params.image)) file = path.join("images", req.params.image + ".svg");
   else if (req.params.page && PUBLIC_PAGES.has(req.params.page + ".html")) file = req.params.page + ".html";
   else if (PUBLIC_ASSETS.has(req.path.slice(1))) file = req.path.slice(1);
   if (!file) return res.status(404).send("Not found.");

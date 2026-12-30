@@ -21,20 +21,6 @@ const SWEETS = [
   { id: "pista-roll", name: "Pista Roll", cat: "dry", price: 1050, unit: "kg", desc: "Pistachio roll with a cashew centre. Rich and festive." },
   { id: "anjeer-roll", name: "Anjeer Roll", cat: "dry", price: 980, unit: "kg", desc: "Fig and dry-fruit roll, no added sugar sweetness." }
 ];
-const PHOTOS = {
-  "motichoor-laddu": "Motichur Laddu (2).jpg",
-  "besan-laddu": "Besan Laddu.jpg",
-  "kaju-katli": "Kaju katli dessert - side view.jpg",
-  "milk-barfi": "Barfi.JPG",
-  "coconut-barfi": "Barfi Coconut Sweets of India.jpg",
-  "gulab-jamun": "Bowl of Gulab Jamuns.jpg",
-  "rasgulla": "Rasgulla in Chashni.jpg",
-  "rasmalai": "Rasmalai1.jpg",
-  "jalebi": "Jalebi 6.jpg",
-  "imarti": "Imarti round round.JPG",
-  "pista-roll": "Anjal king kaju pista.jpg",
-  "anjeer-roll": "Anjeer dry fruit roll.jpg"
-};
 const CAT_LABEL = { ghee: "Desi Ghee", milk: "Milk Sweets", dry: "Dry Fruit", bengali: "Bengali" };
 
 const $ = (s) => document.querySelector(s);
@@ -87,7 +73,7 @@ function renderMenu() {
     link.dataset.returnId = card.id;
     link.setAttribute("aria-label", "Open dedicated page for " + s.name);
     const photo = document.createElement("img");
-    photo.className = "card-photo"; photo.src = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(PHOTOS[s.id]) + "?width=480";
+    photo.className = "card-photo"; photo.src = BASE + "images/" + s.id + ".svg?v=20261230-3";
     photo.alt = s.name; photo.width = 480; photo.height = 360; photo.decoding = "async";
     photo.loading = shown <= 4 ? "eager" : "lazy";
     if (shown <= 2) photo.fetchPriority = "high";
@@ -505,8 +491,16 @@ function updateDetailNote() {
     if (url.origin === location.origin && url.pathname.endsWith(".html")) prefetch(url.href);
   }, { passive: true });
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || sessionStorage.getItem("jmb-sw-reloaded-v3")) return;
+      sessionStorage.setItem("jmb-sw-reloaded-v3", "1");
+      location.reload();
+    });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE || "./" }).catch(() => {});
+      navigator.serviceWorker.register(BASE + "sw.js?v=20261230-3", { scope: BASE || "./", updateViaCache: "none" })
+        .then((registration) => registration.update())
+        .catch(() => {});
     });
   }
 })();
