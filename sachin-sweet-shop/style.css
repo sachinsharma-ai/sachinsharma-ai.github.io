@@ -182,3 +182,44 @@ p{text-wrap:pretty}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* ---------- advanced CSS3 effects (light on phones) ---------- */
+.card{overflow:hidden;position:relative}
+.card-photo{transition:transform .5s var(--ease),filter .5s var(--ease)}
+.card:hover .card-photo{transform:scale(1.06);filter:saturate(1.15)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s var(--ease);
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%);transform:translateX(-60%)}
+.card:hover::after{opacity:1;transform:translateX(60%);transition:transform .7s var(--ease),opacity .3s}
+/* shattered-glass filter on photo hover (desktop only) */
+@media (hover:hover) and (pointer:fine){
+  .card:hover .card-photo{filter:saturate(1.2) contrast(1.06)}
+  .card .glass{position:absolute;top:var(--space-md);left:var(--space-md);right:var(--space-md);height:180px;
+    border-radius:calc(var(--radius) - 6px);pointer-events:none;opacity:0;transition:opacity .35s var(--ease);
+    background:
+      linear-gradient(24deg,transparent 46%,rgba(255,255,255,.55) 47%,transparent 48%),
+      linear-gradient(112deg,transparent 58%,rgba(255,255,255,.45) 59%,transparent 60%),
+      linear-gradient(168deg,transparent 34%,rgba(255,255,255,.4) 35%,transparent 36%),
+      conic-gradient(from 210deg at 62% 38%,transparent 0 18deg,rgba(255,255,255,.18) 18deg 42deg,transparent 42deg 96deg,rgba(255,255,255,.14) 96deg 130deg,transparent 130deg);
+    clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  .card:hover .glass{opacity:1}
+}
+/* nested icon effect: rings inside the brand mark */
+.brand-mark{position:relative;transition:transform .4s var(--ease)}
+.brand-mark::before,.brand-mark::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);transition:transform .45s var(--ease)}
+.brand-mark::before{inset:4px}
+.brand-mark::after{inset:8px;border-style:dashed}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.08)}
+.brand:hover .brand-mark::before{transform:scale(1.12) rotate(40deg)}
+.brand:hover .brand-mark::after{transform:scale(.82) rotate(-60deg)}
+/* magnetic buttons get smooth return */
+.btn,.add-btn,.cart-btn{transition:transform .25s var(--ease),box-shadow .25s var(--ease);will-change:transform}
+.btn-primary:hover,.btn-whatsapp:hover{box-shadow:0 14px 30px rgba(190,24,93,.28)}
+/* scroll-over: sections rise + hero gentle parallax handled in JS */
+.reveal{will-change:opacity,transform}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:70%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(245,158,11,.22),transparent);transform:translateY(var(--parallax,0px))}
+@media (prefers-reduced-motion:reduce){
+  .card::after,.card .glass{display:none}
+  .card-photo,.brand-mark,.brand-mark::before,.brand-mark::after{transition:none}
+}

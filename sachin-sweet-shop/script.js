@@ -72,6 +72,8 @@ function renderMenu() {
     const photo = document.createElement("img");
     photo.className = "card-photo"; photo.src = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(PHOTOS[s.id]) + "?width=640";
     photo.alt = s.name; photo.loading = "lazy";
+    const glass = document.createElement("span");
+    glass.className = "glass"; glass.setAttribute("aria-hidden", "true");
     const tag = document.createElement("span");
     tag.className = "tag"; tag.textContent = CAT_LABEL[s.cat];
     const h = document.createElement("h3"); h.textContent = s.name;
@@ -82,7 +84,7 @@ function renderMenu() {
     const small = document.createElement("small"); small.textContent = "/ " + s.unit + " (sample)";
     price.appendChild(small);
     row.append(price, qtyControl(s));
-    card.append(photo, tag, h, d, row);
+    card.append(photo, glass, tag, h, d, row);
     grid.appendChild(card);
   });
   emptyMsg.hidden = shown > 0;
@@ -306,3 +308,30 @@ const navIO = new IntersectionObserver((entries) => {
 
 renderMenu();
 renderCart();
+
+/* ---------- advanced effects: magnetic buttons + hero parallax (desktop, motion-safe) ---------- */
+(function () {
+  const fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!fine || calm) return;
+  document.querySelectorAll(".btn, .cart-btn").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) / r.width;
+      const y = (e.clientY - r.top - r.height / 2) / r.height;
+      el.style.transform = "translate(" + (x * 8).toFixed(1) + "px," + (y * 6 - 2).toFixed(1) + "px)";
+    });
+    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  });
+  const hero = document.querySelector(".hero");
+  if (hero) {
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        hero.style.setProperty("--parallax", Math.min(60, window.scrollY * 0.12).toFixed(1) + "px");
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+})();
