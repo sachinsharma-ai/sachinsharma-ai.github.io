@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Sachin Sweet Shop — Fresh Mithai in Jaipur</title>
+<meta name="description" content="Sachin Sweet Shop by Sachin Sharma, Jaipur. Fresh laddu, barfi, rasgulla, gulab jamun and more. See the menu, add sweets to your cart and send an order enquiry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">S</span> Sachin Sweet Shop</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#order">Order</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart">
+      Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <p class="eyebrow">Jaipur, India · Fresh every morning</p>
+      <h1>Sweet moments,<br><span class="grad">made fresh daily.</span></h1>
+      <p class="hero-sub">Welcome to <strong>Sachin Sweet Shop</strong> by Sachin Sharma. Laddu, barfi, rasgulla, gulab jamun and many more — made with pure desi ghee and lots of love.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#menu">See the Menu</a>
+        <a class="btn btn-ghost" href="#order">Order Enquiry</a>
+      </div>
+      <div class="stats" id="stats">
+        <div class="stat"><span class="stat-num" data-count="12">0</span><span class="stat-label">Sweets on menu</span></div>
+        <div class="stat"><span class="stat-num" data-count="100">0</span><span class="stat-label">% pure desi ghee</span></div>
+        <div class="stat"><span class="stat-num" data-count="7">0</span><span class="stat-label">Days open a week</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <div class="wrap">
+      <h2>Our Menu</h2>
+      <p class="section-sub">Prices shown are <strong>sample prices</strong> for this demo website. Final price is confirmed on your order enquiry.</p>
+      <div class="menu-tools">
+        <input id="search" type="search" maxlength="60" placeholder="Search sweets… e.g. laddu" aria-label="Search sweets">
+        <div class="chips" id="chips" role="group" aria-label="Filter by type">
+          <button type="button" class="chip active" data-cat="all">All</button>
+          <button type="button" class="chip" data-cat="ghee">Desi Ghee</button>
+          <button type="button" class="chip" data-cat="milk">Milk Sweets</button>
+          <button type="button" class="chip" data-cat="dry">Dry Fruit</button>
+          <button type="button" class="chip" data-cat="bengali">Bengali</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>No sweets found. Try another search.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="about">
+    <div class="wrap about-in">
+      <div>
+        <h2>About the Shop</h2>
+        <p>Sachin Sweet Shop is a small family-style sweet shop in Jaipur, run by <strong>Sachin Sharma</strong>. We make a fresh batch every morning, use pure desi ghee, and keep our recipes simple and honest — just like home.</p>
+        <ul class="ticks">
+          <li>Fresh batch every morning</li>
+          <li>Pure desi ghee, no shortcuts</li>
+          <li>Gift boxes for festivals and weddings</li>
+          <li>Bulk orders for events and offices</li>
+        </ul>
+      </div>
+      <div class="about-card reveal">
+        <h3>Shop Details</h3>
+        <p><strong>Owner:</strong> Sachin Sharma</p>
+        <p><strong>City:</strong> Jaipur, India</p>
+        <p><strong>Email:</strong> <a href="mailto:sachinsharma3723@gmail.com">sachinsharma3723@gmail.com</a></p>
+        <p><strong>Open:</strong> Every day, 8 AM – 10 PM</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="order">
+    <div class="wrap">
+      <h2>Order Enquiry</h2>
+      <p class="section-sub">Fill this short form, or send your cart on WhatsApp. We reply with price and delivery time.</p>
+      <form class="order-form reveal" id="orderForm" novalidate>
+        <label>Your name
+          <input id="fName" type="text" maxlength="60" autocomplete="name" placeholder="e.g. Rahul Verma" required>
+        </label>
+        <label>Your email
+          <input id="fEmail" type="email" maxlength="120" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label class="wide">What would you like to order?
+          <textarea id="fMsg" maxlength="600" rows="4" placeholder="e.g. 1 kg Motichoor Laddu and 500 g Kaju Katli for tomorrow evening" required></textarea>
+        </label>
+        <div class="form-row wide">
+          <button class="btn btn-primary" id="sendBtn" type="submit">Send Enquiry</button>
+          <button class="btn btn-whatsapp" id="waBtn" type="button">Send Cart on WhatsApp</button>
+        </div>
+        <p class="form-msg wide" id="formMsg" role="status"></p>
+      </form>
+      <details class="api-box">
+        <summary>How this order works (API view)</summary>
+        <p>The form sends <code>POST /api/v1/enquiries</code> to the Node.js backend. On this live demo page the backend is not running, so the reply is simulated in your browser and nothing is sent anywhere.</p>
+        <pre id="apiOut" class="mono">No enquiry sent yet.</pre>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="wrap footer-in">
+    <div>
+      <p class="brand"><span class="brand-mark" aria-hidden="true">S</span> Sachin Sweet Shop</p>
+      <p class="muted">By Sachin Sharma · Jaipur, India</p>
+    </div>
+    <div>
+      <p><a href="mailto:sachinsharma3723@gmail.com">sachinsharma3723@gmail.com</a></p>
+      <p class="muted">Open every day, 8 AM – 10 PM</p>
+    </div>
+    <p class="muted small">Demo website. Prices are sample prices.</p>
+  </div>
+</footer>
+
+<aside class="drawer" id="drawer" aria-label="Your cart" aria-hidden="true">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button class="icon-btn" id="closeDrawer" type="button" aria-label="Close cart">×</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <p class="empty" id="cartEmpty">Your cart is empty. Add some sweets from the menu.</p>
+  <div class="drawer-foot">
+    <p class="total-row"><span>Sample total</span><strong id="cartTotal">₹0</strong></p>
+    <button class="btn btn-whatsapp wide-btn" id="waCartBtn" type="button">Order on WhatsApp</button>
+    <button class="btn btn-ghost wide-btn" id="clearCart" type="button">Clear Cart</button>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
