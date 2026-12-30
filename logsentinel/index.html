@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>LogSentinel — Login Anomaly Detector</title>
+<meta name="description" content="LogSentinel watches login attempts and flags the strange ones — a sudden new city, an odd hour, a new device, repeated wrong passwords — with a 0-100 risk score and clear reasons. A portfolio project by Sachin Sharma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070c18; --bg2:#0a1122; --panel:#0e1730; --panel2:#0b1327; --ink:#e8edf7; --muted:#93a2c0;
+  --line:#1e2c4f; --accent:#2dd4bf; --accent2:#38bdf8; --accent-ink:#04211c; --accent-soft:#0c2b28;
+  --amber:#f5b04c; --amber-soft:#2c2110; --red:#ff7a6e; --red-soft:#331714;
+  --green:#5fd68f; --green-soft:#10281a; --mono-bg:#05090f; --mono-ink:#a7e8d8;
+  --shadow:0 18px 44px rgba(0,0,0,.5); --shadow-sm:0 8px 24px rgba(0,0,0,.35);
+  --radius:16px; --radius-sm:12px;
+  --space-xs:8px; --space-sm:14px; --space-md:22px; --space-lg:34px; --space-xl:52px;
+  --ease:cubic-bezier(.22,.9,.28,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0; min-height:100vh; overflow-x:hidden;
+  font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif; color:var(--ink); line-height:1.55;
+  background:
+    radial-gradient(900px 480px at 85% -10%, rgba(45,212,191,.14), transparent 60%),
+    radial-gradient(700px 420px at -10% 20%, rgba(56,120,255,.12), transparent 60%),
+    linear-gradient(rgba(45,212,191,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45,212,191,.05) 1px, transparent 1px),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  background-size:auto,auto,56px 56px,56px 56px,auto;
+  background-attachment:fixed;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),24px);
+}
+::selection{background:rgba(45,212,191,.35);color:#fff}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+button,input,select{min-height:48px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+p{text-wrap:pretty}
+
+.progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .12s linear}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(7,12,24,.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:var(--space-md);min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--accent-ink);
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 18px rgba(45,212,191,.35)}
+.nav-links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);background:rgba(45,212,191,.12)}
+
+header.hero{padding:var(--space-xl) 0 var(--space-lg);text-align:center;position:relative}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:.8rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  border:1px solid rgba(45,212,191,.4);background:var(--accent-soft);padding:6px 14px;border-radius:999px}
+h1{font-size:clamp(2rem,5.4vw,3.4rem);margin:var(--space-md) auto var(--space-sm);max-width:18ch}
+h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);max-width:62ch;margin:0 auto;font-size:1.05rem}
+.baseline{margin:var(--space-md) auto 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.baseline span{font-size:.86rem;color:var(--muted);border:1px solid var(--line);background:rgba(14,23,48,.7);
+  padding:6px 12px;border-radius:999px}
+.baseline b{color:var(--ink);font-weight:600}
+
+section{padding:var(--space-lg) 0}
+.sec-head{margin-bottom:var(--space-md)}
+.sec-head h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:0 0 6px}
+.sec-head p{color:var(--muted);margin:0;max-width:64ch}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-sm)}
+.stat{background:linear-gradient(160deg,rgba(20,32,60,.85),rgba(11,19,39,.9));border:1px solid var(--line);
+  border-radius:var(--radius);padding:var(--space-md);box-shadow:var(--shadow-sm);
+  transition:transform .25s var(--ease),border-color .25s}
+.stat:hover{transform:translateY(-3px);border-color:rgba(45,212,191,.45)}
+.stat .num{font-size:2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.stat .lbl{color:var(--muted);font-size:.88rem;margin-top:6px}
+.stat.warn .num{color:var(--amber)} .stat.danger .num{color:var(--red)} .stat.ok .num{color:var(--green)}
+
+.scenarios{display:flex;flex-wrap:wrap;gap:10px}
+.btn{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:999px;padding:0 20px;
+  background:var(--panel);color:var(--ink);font-weight:600;transition:transform .2s var(--ease),border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(45,212,191,.55)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(92deg,var(--accent),var(--accent2));color:var(--accent-ink);border-color:transparent;
+  box-shadow:0 10px 26px rgba(45,212,191,.3)}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);pointer-events:none;
+  animation:ripple .55s var(--ease) forwards}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:var(--space-md);align-items:start}
+.card{background:linear-gradient(160deg,rgba(20,32,60,.8),rgba(11,19,39,.92));border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:var(--space-md);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.card h3{margin:0 0 var(--space-sm);font-size:1.08rem}
+
+.login-list{display:grid;gap:10px;max-height:560px;overflow:auto;padding-right:4px}
+.login{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;
+  background:rgba(7,12,24,.55);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:12px 14px;color:var(--ink);transition:border-color .2s,transform .2s var(--ease),background .2s;
+  animation:rise .45s var(--ease) both}
+.login:hover{border-color:rgba(45,212,191,.5);transform:translateX(3px)}
+.login.selected{border-color:var(--accent);background:var(--accent-soft)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dot.safe{background:var(--green);box-shadow:0 0 10px rgba(95,214,143,.7)}
+.dot.caution{background:var(--amber);box-shadow:0 0 10px rgba(245,176,76,.7)}
+.dot.danger{background:var(--red);box-shadow:0 0 10px rgba(255,122,110,.8)}
+.login .who{font-weight:600}
+.login .meta{color:var(--muted);font-size:.86rem}
+.pill{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pill.safe{background:var(--green-soft);color:var(--green)}
+.pill.caution{background:var(--amber-soft);color:var(--amber)}
+.pill.danger{background:var(--red-soft);color:var(--red)}
+.tag{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;
+  border:1px solid var(--line);color:var(--muted)}
+.tag.failed{color:var(--red);border-color:rgba(255,122,110,.5)}
+.tag.success{color:var(--green);border-color:rgba(95,214,143,.5)}
+
+.detail-top{display:grid;grid-template-columns:auto 1fr;gap:var(--space-md);align-items:center}
+.ring-wrap{position:relative;width:132px;height:132px}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:#1a2747;stroke-width:11}
+.ring-fg{fill:none;stroke-width:11;stroke-linecap:round;transition:stroke .3s}
+.ring-num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-num .n{font-size:2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.ring-num .s{color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.verdict{font-size:1.15rem;font-weight:700;margin:0 0 4px}
+.verdict-sub{color:var(--muted);margin:0;font-size:.94rem}
+.reasons{display:grid;gap:10px;margin-top:var(--space-md)}
+.reason{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;
+  background:rgba(7,12,24,.55);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;
+  animation:rise .45s var(--ease) both}
+.reason .pts{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--amber)}
+.reason.good .pts{color:var(--green)}
+.reason p{margin:0;font-size:.94rem}
+.reason .why{color:var(--muted);font-size:.86rem}
+.next-steps{margin-top:var(--space-md);border-top:1px solid var(--line);padding-top:var(--space-sm)}
+.next-steps h4{margin:0 0 8px;font-size:.95rem}
+.next-steps ol{margin:0;padding-left:20px;color:var(--muted);display:grid;gap:4px;font-size:.94rem}
+
+form.add{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.field{display:grid;gap:6px}
+.field label{font-size:.86rem;color:var(--muted);font-weight:600}
+.field input,.field select{background:rgba(7,12,24,.7);border:1px solid var(--line);border-radius:var(--radius-sm);
+  color:var(--ink);padding:0 14px;font:inherit;width:100%}
+.field input:focus,.field select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(45,212,191,.2)}
+.form-note{grid-column:1/-1;color:var(--muted);font-size:.86rem;margin:0}
+.error{grid-column:1/-1;display:none;background:var(--red-soft);color:var(--red);border:1px solid rgba(255,122,110,.45);
+  border-radius:var(--radius-sm);padding:10px 14px;font-size:.92rem}
+.error.show{display:block}
+
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-sm)}
+.tile{background:linear-gradient(160deg,rgba(20,32,60,.85),rgba(11,19,39,.9));border:1px solid var(--line);
+  border-radius:var(--radius);padding:var(--space-md);transition:transform .25s var(--ease),border-color .25s;
+  transform-style:preserve-3d;will-change:transform}
+.tile:hover{border-color:rgba(45,212,191,.5)}
+.tile h3{margin:0 0 6px;font-size:1.02rem}
+.tile p{margin:0;color:var(--muted);font-size:.93rem}
+.tile .pts{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-weight:600;font-size:.85rem}
+
+.api{background:var(--mono-bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.api-head{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);
+  font-family:"IBM Plex Mono",monospace;font-size:.86rem;flex-wrap:wrap}
+.method{background:var(--accent-soft);color:var(--accent);font-weight:700;padding:2px 10px;border-radius:6px}
+.api pre{margin:0;padding:16px;overflow:auto;color:var(--mono-ink);font-family:"IBM Plex Mono",monospace;
+  font-size:.84rem;line-height:1.6;max-height:340px}
+.audit{display:grid;gap:8px;max-height:260px;overflow:auto}
+.audit div{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--muted);
+  border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:rgba(7,12,24,.5)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);padding:var(--space-lg) 0;color:var(--muted);font-size:.92rem;text-align:center}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 28px)}
+  .nav-links{display:none}
+  .tiles{grid-template-columns:1fr}
+  form.add{grid-template-columns:1fr}
+  .detail-top{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .login{grid-template-columns:auto 1fr}
+  .login .pill{grid-column:2;justify-self:start}
+  header.hero{padding-top:var(--space-lg)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">◉</span> LogSentinel</a>
+    <div class="nav-links">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#try">Try a login</a>
+      <a href="#rules">How it scores</a>
+      <a href="#api">API</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <span class="eyebrow">Login security · Rule-based</span>
+  <h1>Is this login <span class="grad">really you,</span> or someone else?</h1>
+  <p class="lede">LogSentinel watches every login attempt and flags the strange ones — a sudden new city, an odd hour, a new device, or wrong passwords again and again. Each login gets a risk score from 0 to 100, with clear reasons.</p>
+  <div class="baseline" aria-label="Normal pattern for the demo account">
+    <span>Usual city <b>Jaipur</b></span>
+    <span>Usual device <b>Android phone</b></span>
+    <span>Usual hours <b>8 AM – 11 PM</b></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="dashboard" class="reveal">
+    <div class="sec-head">
+      <h2>Login dashboard</h2>
+      <p>Pick a story, then click any login to see why it scored that way. This is demo data — nothing leaves your browser.</p>
+    </div>
+    <div class="scenarios" role="group" aria-label="Demo scenarios">
+      <button class="btn scenario" data-scenario="normal" aria-pressed="true">Normal day</button>
+      <button class="btn scenario" data-scenario="newcity" aria-pressed="false">Sudden new city</button>
+      <button class="btn scenario" data-scenario="brute" aria-pressed="false">Brute-force attack</button>
+    </div>
+    <div class="stats" style="margin-top:var(--space-md)">
+      <div class="stat"><div class="num" id="stat-total">0</div><div class="lbl">Login attempts</div></div>
+      <div class="stat ok"><div class="num" id="stat-safe">0</div><div class="lbl">Safe</div></div>
+      <div class="stat warn"><div class="num" id="stat-caution">0</div><div class="lbl">Caution</div></div>
+      <div class="stat danger"><div class="num" id="stat-danger">0</div><div class="lbl">Danger</div></div>
+    </div>
+
+    <div class="grid" style="margin-top:var(--space-md)">
+      <div class="card">
+        <h3>Login attempts</h3>
+        <div class="login-list" id="login-list"></div>
+      </div>
+      <div class="card" id="detail-card" aria-live="polite">
+        <h3>Why this score?</h3>
+        <div class="detail-top">
+          <div class="ring-wrap">
+            <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+              <circle class="ring-bg" cx="66" cy="66" r="56"></circle>
+              <circle class="ring-fg" id="ring" cx="66" cy="66" r="56" stroke="#5fd68f"
+                stroke-dasharray="351.86" stroke-dashoffset="351.86"></circle>
+            </svg>
+            <div class="ring-num"><div><div class="n" id="ring-num">0</div><div class="s">Risk score</div></div></div>
+          </div>
+          <div>
+            <p class="verdict" id="verdict">Pick a login</p>
+            <p class="verdict-sub" id="verdict-sub">Click any attempt on the left to see the reasons.</p>
+          </div>
+        </div>
+        <div class="reasons" id="reasons"></div>
+        <div class="next-steps" id="next-steps" hidden>
+          <h4>What to do next</h4>
+          <ol id="next-list"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="try" class="reveal">
+    <div class="sec-head">
+      <h2>Try your own login</h2>
+      <p>Add one attempt and LogSentinel scores it against the usual pattern and the logins already on the dashboard.</p>
+    </div>
+    <div class="card">
+      <form class="add" id="add-form" novalidate>
+        <div class="field">
+          <label for="f-city">City</label>
+          <input id="f-city" name="city" maxlength="40" placeholder="e.g. Jaipur, Delhi, Dubai" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-device">Device</label>
+          <select id="f-device" name="device">
+            <option>Android phone</option>
+            <option>iPhone</option>
+            <option>Windows laptop</option>
+            <option>MacBook</option>
+            <option>Unknown device</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-time">Time</label>
+          <input id="f-time" name="time" type="time" value="10:30">
+        </div>
+        <div class="field">
+          <label for="f-result">Result</label>
+          <select id="f-result" name="result">
+            <option value="success">Password correct</option>
+            <option value="failed">Password wrong</option>
+          </select>
+        </div>
+        <p class="error" id="form-error" role="alert"></p>
+        <p class="form-note">Demo only. Your entry is scored in this page and is never sent or stored anywhere.</p>
+        <button class="btn primary" type="submit" id="add-btn">Check this login</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="rules" class="reveal">
+    <div class="sec-head">
+      <h2>How the score works</h2>
+      <p>Simple rules, no black box. Every point in the score comes from a reason you can read. Safe is under 30, Caution is 30–54, Danger is 55 and above.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span class="pts">+25 to +55</span><h3>New city</h3><p>A login far from the usual city. Another country scores the most, a nearby city the least.</p></div>
+      <div class="tile"><span class="pts">+35</span><h3>Impossible travel</h3><p>Two successful logins from different cities, too close in time for anyone to travel between them.</p></div>
+      <div class="tile"><span class="pts">+25</span><h3>New device</h3><p>The account is normally used on one phone. A device never seen before is a warning sign.</p></div>
+      <div class="tile"><span class="pts">+10 to +25</span><h3>Odd hour</h3><p>A login in the middle of the night, when the account owner is normally asleep.</p></div>
+      <div class="tile"><span class="pts">+15</span><h3>Wrong password</h3><p>One failed attempt can be a typing mistake, so it adds only a few points on its own.</p></div>
+      <div class="tile"><span class="pts">+20 to +40</span><h3>Repeated failures</h3><p>Many wrong passwords in a short time looks like guessing. A success right after them is the biggest alarm.</p></div>
+    </div>
+  </section>
+
+  <section id="api" class="reveal">
+    <div class="sec-head">
+      <h2>Simulated API</h2>
+      <p>The page talks to a small in-browser API layer, the same shape a real backend would use. The last response is shown below.</p>
+    </div>
+    <div class="api">
+      <div class="api-head"><span class="method">POST</span><span>/api/v1/logins/analyze</span><span id="api-status" style="color:var(--muted)"></span></div>
+      <pre id="api-out">{ }</pre>
+    </div>
+    <div class="card" style="margin-top:var(--space-md)">
+      <h3>Audit log <span style="color:var(--muted);font-weight:400;font-size:.88rem">(this session only)</span></h3>
+      <div class="audit" id="audit"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    LogSentinel — a rule-based login anomaly detector by Sachin Sharma.<br>
+    Demo data only. Scores come from clear rules, not a machine-learning model, and nothing you type leaves this page.
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* LogSentinel core — pure rules, no network, no storage. */
+const PROFILE = { city:"Jaipur", device:"Android phone", dayStart:8, dayEnd:23 };
+const NEARBY = ["delhi","new delhi","gurugram","gurgaon","noida","ajmer","alwar","kota","udaipur","jodhpur"];
+const FOREIGN = ["dubai","london","new york","singapore","toronto","sydney","berlin","paris","tokyo","los angeles","chicago","houston","amsterdam","frankfurt","moscow","beijing","shanghai","karachi","dhaka","kathmandu","colombo"];
+const MAX_TEXT = 40, RATE_LIMIT = 30;
+
+function cleanText(v){
+  return String(v == null ? "" : v)
+    .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\uFEFF]/g,"")
+    .trim().slice(0, MAX_TEXT);
+}
+function normCity(v){ return cleanText(v).toLowerCase().replace(/\s+/g," "); }
+function bandOf(score){ return score >= 55 ? "danger" : score >= 30 ? "caution" : "safe"; }
+function bandLabel(band){ return band === "danger" ? "Danger" : band === "caution" ? "Caution" : "Safe"; }
+
+/* login: {city, device, minutes (0-1439), result:"success"|"failed"}
+   history: earlier logins, oldest first, each with minutes + dayOffset for travel checks. */
+function analyze(login, history){
+  const reasons = [];
+  let score = 0;
+  const city = normCity(login.city);
+  const home = normCity(PROFILE.city);
+  const add = (points, title, why) => { score += points; reasons.push({points, title, why}); };
+
+  if (!city){
+    add(20, "City is missing", "We could not tell where this login came from, so it cannot be fully trusted.");
+  } else if (city === home){
+    reasons.push({points:0, title:"Usual city", why:"This login is from " + PROFILE.city + ", where the account is normally used."});
+  } else if (NEARBY.includes(city)){
+    add(25, "Different city nearby", "This login is from " + cleanText(login.city) + ", not the usual " + PROFILE.city + ". It could be travel, so it is worth a check.");
+  } else if (FOREIGN.includes(city)){
+    add(55, "Login from another country", "This login is from " + cleanText(login.city) + ", far from the usual " + PROFILE.city + ". Accounts are rarely used from two countries at once.");
+  } else {
+    add(40, "New city", "This login is from " + cleanText(login.city) + ", a city this account has not used before.");
+  }
+
+  if (cleanText(login.device) === PROFILE.device){
+    reasons.push({points:0, title:"Usual device", why:"The same " + PROFILE.device + " the account normally uses."});
+  } else {
+    add(25, "New device", "This login used a " + (cleanText(login.device) || "unknown device") + ", not the usual " + PROFILE.device + ".");
+  }
+
+  const hour = Math.floor(login.minutes / 60);
+  if (hour >= 0 && hour < 5){
+    add(25, "Middle of the night", "This login happened at " + fmtTime(login.minutes) + ", when the account owner is normally asleep.");
+  } else if (hour < PROFILE.dayStart || hour >= PROFILE.dayEnd){
+    add(10, "Unusual hour", "This login at " + fmtTime(login.minutes) + " is outside the usual 8 AM – 11 PM pattern.");
+  } else {
+    reasons.push({points:0, title:"Normal hour", why:"Logged in at " + fmtTime(login.minutes) + ", inside the usual hours."});
+  }
+
+  if (login.result === "failed"){
+    add(15, "Wrong password", "The password did not match. One mistake is normal, but it is still recorded.");
+  }
+
+  const now = (login.dayOffset || 0) * 1440 + login.minutes;
+  const recentFails = history.filter(h => h.result === "failed" &&
+    now - ((h.dayOffset || 0) * 1440 + h.minutes) >= 0 &&
+    now - ((h.dayOffset || 0) * 1440 + h.minutes) <= 30).length;
+  if (recentFails >= 3){
+    add(Math.min(40, 10 + recentFails * 5), "Many wrong passwords in a short time",
+      recentFails + " failed attempts in the last 30 minutes. That looks like someone guessing the password.");
+    if (login.result === "success"){
+      add(20, "Success after repeated failures",
+        "The password finally worked after many wrong tries. If this was not the owner, the account may be taken over.");
+    }
+  }
+
+  if (login.result === "success" && city && city !== home){
+    const prev = [...history].reverse().find(h => h.result === "success" && normCity(h.city) === home);
+    if (prev){
+      const gap = now - ((prev.dayOffset || 0) * 1440 + prev.minutes);
+      if (gap >= 0 && gap <= 120){
+        add(35, "Impossible travel",
+          "The account was used in " + PROFILE.city + " only " + gap + " minutes before this login from " +
+          cleanText(login.city) + ". Nobody can travel that fast.");
+      }
+    }
+  }
+
+  score = Math.max(0, Math.min(100, score));
+  const band = bandOf(score);
+  return { score, band, label: bandLabel(band), reasons,
+    verdict: band === "danger" ? "This login looks wrong — act now"
+           : band === "caution" ? "Some warning signs — check it"
+           : "Looks like the account owner",
+    next: band === "danger"
+      ? ["Change the account password right away.", "Turn on two-factor authentication (2FA).", "Sign out all other devices and sessions.", "Check recent account activity for changes you did not make."]
+      : band === "caution"
+      ? ["Ask the account owner: was this you?", "If it was not, change the password and turn on 2FA.", "Keep watching the next few logins."]
+      : ["No action needed.", "Keep 2FA on for extra safety."] };
+}
+function fmtTime(minutes){
+  const h24 = Math.floor(minutes / 60) % 24, m = minutes % 60;
+  const suffix = h24 >= 12 ? "PM" : "AM";
+  const h = h24 % 12 === 0 ? 12 : h24 % 12;
+  return h + ":" + String(m).padStart(2,"0") + " " + suffix;
+}
+window.LogSentinelCore = { analyze, bandOf, cleanText, fmtTime, PROFILE };
+
+/* ---------- demo data ---------- */
+const L = (city, device, time, result) => {
+  const [h,m] = time.split(":").map(Number);
+  return { city, device, minutes:h*60+m, result, dayOffset:0 };
+};
+const SCENARIOS = {
+  normal: [
+    L("Jaipur","Android phone","08:12","success"),
+    L("Jaipur","Android phone","09:03","failed"),
+    L("Jaipur","Android phone","09:04","success"),
+    L("Jaipur","Android phone","13:26","success"),
+    L("Jaipur","Android phone","18:47","success"),
+    L("Jaipur","Android phone","21:15","success")
+  ],
+  newcity: [
+    L("Jaipur","Android phone","09:10","success"),
+    L("Jaipur","Android phone","12:40","success"),
+    L("Jaipur","Android phone","17:05","success"),
+    L("Dubai","Unknown device","02:37","success"),
+    L("Jaipur","Android phone","08:20","success")
+  ],
+  brute: [
+    L("Jaipur","Android phone","10:02","success"),
+    L("Mumbai","Windows laptop","14:01","failed"),
+    L("Mumbai","Windows laptop","14:03","failed"),
+    L("Mumbai","Windows laptop","14:05","failed"),
+    L("Mumbai","Windows laptop","14:08","failed"),
+    L("Mumbai","Windows laptop","14:11","failed"),
+    L("Mumbai","Windows laptop","14:14","failed"),
+    L("Mumbai","Windows laptop","14:17","success")
+  ]
+};
+/* new-city story crosses midnight: the Dubai login is the next night,
+   and the last Jaipur login is the morning after that. */
+SCENARIOS.newcity[3].dayOffset = 1;
+SCENARIOS.newcity[4].dayOffset = 1;
+
+/* ---------- simulated API layer ---------- */
+const api = {
+  calls: [],
+  busy: false,
+  analyzeAll(logins){
+    const now = Date.now();
+    this.calls = this.calls.filter(t => now - t < 60000);
+    if (this.calls.length >= RATE_LIMIT){
+      return { ok:false, status:429, body:{ error:"Too many requests. Please wait a minute and try again." } };
+    }
+    this.calls.push(now);
+    const results = logins.map((login,i) => {
+      const r = analyze(login, logins.slice(0,i));
+      return { ...login, ...r };
+    });
+    return { ok:true, status:200, body:{
+      endpoint:"POST /api/v1/logins/analyze",
+      account_pattern:{ usual_city:PROFILE.city, usual_device:PROFILE.device, usual_hours:"08:00-23:00" },
+      total: results.length,
+      danger: results.filter(r => r.band === "danger").length,
+      caution: results.filter(r => r.band === "caution").length,
+      safe: results.filter(r => r.band === "safe").length,
+      logins: results.map(r => ({
+        time: fmtTime(r.minutes), city: cleanText(r.city), device: cleanText(r.device),
+        result: r.result, risk_score: r.score, band: r.label,
+        reasons: r.reasons.filter(x => x.points > 0).map(x => x.title)
+      }))
+    }, results };
+  }
+};
+
+/* ---------- UI ---------- */
+const $ = id => document.getElementById(id);
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let current = [], selected = -1;
+const auditLog = [];
+
+function el(tag, cls, text){
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function audit(msg){
+  auditLog.unshift(new Date().toLocaleTimeString("en-IN") + "  " + msg);
+  const box = $("audit"); box.replaceChildren();
+  auditLog.slice(0,12).forEach(line => box.appendChild(el("div", null, line)));
+}
+function countUp(node, target){
+  if (reduced){ node.textContent = target; return; }
+  const start = performance.now(), dur = 650;
+  const step = t => {
+    const p = Math.min(1, (t - start) / dur);
+    node.textContent = Math.round(target * (1 - Math.pow(1-p,3)));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function renderStats(){
+  countUp($("stat-total"), current.length);
+  countUp($("stat-safe"), current.filter(r => r.band === "safe").length);
+  countUp($("stat-caution"), current.filter(r => r.band === "caution").length);
+  countUp($("stat-danger"), current.filter(r => r.band === "danger").length);
+}
+function renderList(){
+  const list = $("login-list"); list.replaceChildren();
+  current.forEach((r,i) => {
+    const b = el("button", "login" + (i === selected ? " selected" : ""));
+    b.type = "button";
+    b.style.animationDelay = (i * 45) + "ms";
+    b.setAttribute("aria-label", "Login from " + cleanText(r.city) + " at " + fmtTime(r.minutes) + ", risk " + r.score + ", " + r.label);
+    b.appendChild(el("span", "dot " + r.band));
+    const mid = el("span");
+    const who = el("span", "who", cleanText(r.city) + " · " + cleanText(r.device) + "  ");
+    const tag = el("span", "tag " + r.result, r.result === "success" ? "Success" : "Failed");
+    who.appendChild(tag);
+    mid.appendChild(who);
+    mid.appendChild(el("div", "meta", fmtTime(r.minutes) + (r.dayOffset ? " · next day" : "")));
+    b.appendChild(mid);
+    b.appendChild(el("span", "pill " + r.band, r.score + " · " + r.label));
+    b.addEventListener("click", () => select(i));
+    list.appendChild(b);
+  });
+}
+function select(i){
+  selected = i;
+  const r = current[i];
+  renderList();
+  const colors = { safe:"#5fd68f", caution:"#f5b04c", danger:"#ff7a6e" };
+  const ring = $("ring"), C = 351.86;
+  ring.setAttribute("stroke", colors[r.band]);
+  ring.style.transition = reduced ? "none" : "stroke-dashoffset .8s cubic-bezier(.22,.9,.28,1), stroke .3s";
+  ring.setAttribute("stroke-dashoffset", String(C * (1 - r.score / 100)));
+  countUp($("ring-num"), r.score);
+  $("verdict").textContent = r.verdict;
+  $("verdict-sub").textContent = cleanText(r.city) + " · " + cleanText(r.device) + " · " +
+    fmtTime(r.minutes) + " · " + (r.result === "success" ? "Password correct" : "Password wrong");
+  const box = $("reasons"); box.replaceChildren();
+  r.reasons.forEach((reason, idx) => {
+    const row = el("div", "reason" + (reason.points === 0 ? " good" : ""));
+    row.style.animationDelay = (idx * 70) + "ms";
+    row.appendChild(el("span", null, reason.points === 0 ? "✓" : "⚠"));
+    const mid = el("div");
+    mid.appendChild(el("p", null, reason.title));
+    mid.appendChild(el("p", "why", reason.why));
+    row.appendChild(mid);
+    row.appendChild(el("span", "pts", reason.points === 0 ? "+0" : "+" + reason.points));
+    box.appendChild(row);
+  });
+  const ns = $("next-steps"); ns.hidden = false;
+  const ol = $("next-list"); ol.replaceChildren();
+  r.next.forEach(step => ol.appendChild(el("li", null, step)));
+}
+function showApi(res){
+  $("api-status").textContent = "→ " + res.status + (res.ok ? " OK" : " Error");
+  $("api-out").textContent = JSON.stringify(res.body, null, 2);
+}
+function loadScenario(name, logins){
+  try {
+    const res = api.analyzeAll(logins);
+    showApi(res);
+    if (!res.ok){ audit("Rate limit hit — request blocked"); return; }
+    current = res.results;
+    renderStats();
+    const worst = current.reduce((best,r,i) => r.score > current[best].score ? i : best, 0);
+    select(worst);
+    audit("Analyzed scenario '" + name + "' — " + current.length + " logins, " +
+      current.filter(r => r.band === "danger").length + " danger");
+  } catch (err) {
+    showApi({ ok:false, status:500, body:{ error:"Something went wrong. Please try again." } });
+    audit("Analysis failed — generic error shown");
+  }
+}
+
+document.querySelectorAll(".scenario").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".scenario").forEach(b => b.setAttribute("aria-pressed","false"));
+    btn.setAttribute("aria-pressed","true");
+    loadScenario(btn.dataset.scenario, SCENARIOS[btn.dataset.scenario].map(x => ({...x})));
+  });
+});
+
+/* add-your-own login, with validation + duplicate-submit guard */
+let submitting = false;
+$("add-form").addEventListener("submit", ev => {
+  ev.preventDefault();
+  if (submitting) return;
+  const err = $("form-error");
+  err.classList.remove("show"); err.textContent = "";
+  const city = cleanText($("f-city").value);
+  const device = cleanText($("f-device").value);
+  const timeVal = $("f-time").value;
+  const result = $("f-result").value === "failed" ? "failed" : "success";
+  if (!city){
+    err.textContent = "Please enter a city name.";
+    err.classList.add("show"); $("f-city").focus(); return;
+  }
+  if (!/^\d{2}:\d{2}$/.test(timeVal)){
+    err.textContent = "Please pick a valid time.";
+    err.classList.add("show"); $("f-time").focus(); return;
+  }
+  const [h,m] = timeVal.split(":").map(Number);
+  if (h > 23 || m > 59){
+    err.textContent = "Please pick a valid time.";
+    err.classList.add("show"); return;
+  }
+  submitting = true;
+  const btn = $("add-btn"); btn.disabled = true;
+  const last = current[current.length - 1];
+  const login = { city, device, minutes:h*60+m, result,
+    dayOffset: last && h*60+m < last.minutes ? (last.dayOffset || 0) + 1 : (last ? last.dayOffset || 0 : 0) };
+  const base = current.map(({city,device,minutes,result,dayOffset}) => ({city,device,minutes,result,dayOffset}));
+  loadScenario("custom", [...base, login]);
+  select(current.length - 1);
+  document.getElementById("dashboard").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  setTimeout(() => { submitting = false; btn.disabled = false; }, 600);
+});
+
+/* button ripple */
+document.querySelectorAll(".btn").forEach(btn => {
+  btn.addEventListener("click", ev => {
+    if (reduced) return;
+    const rect = btn.getBoundingClientRect();
+    const s = el("span", "ripple");
+    const size = Math.max(rect.width, rect.height);
+    s.style.width = s.style.height = size + "px";
+    s.style.left = (ev.clientX - rect.left - size/2) + "px";
+    s.style.top = (ev.clientY - rect.top - size/2) + "px";
+    btn.appendChild(s);
+    setTimeout(() => s.remove(), 600);
+  });
+});
+
+/* tile 3D tilt (pointer devices only) */
+if (window.matchMedia("(hover:hover)").matches && !reduced){
+  document.querySelectorAll(".tile").forEach(tile => {
+    tile.addEventListener("pointermove", ev => {
+      const r = tile.getBoundingClientRect();
+      const x = (ev.clientX - r.left) / r.width - .5;
+      const y = (ev.clientY - r.top) / r.height - .5;
+      tile.style.transform = "perspective(700px) rotateY(" + (x*7) + "deg) rotateX(" + (-y*7) + "deg) translateY(-3px)";
+    });
+    tile.addEventListener("pointerleave", () => { tile.style.transform = ""; });
+  });
+}
+
+/* scroll progress + reveal + nav highlight */
+const sections = ["dashboard","try","rules","api"].map(id => document.getElementById(id));
+function onScroll(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("progress").style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+}
+addEventListener("scroll", onScroll, { passive:true }); onScroll();
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting){
+      e.target.classList.add("in");
+      document.querySelectorAll(".nav-links a").forEach(a =>
+        a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+    }
+  });
+}, { threshold:.12 });
+document.querySelectorAll(".reveal").forEach(s => io.observe(s));
+
+loadScenario("normal", SCENARIOS.normal.map(x => ({...x})));
+</script>
+</body>
+</html>
